@@ -88,12 +88,14 @@ test('closed vacancies move to a 90-day archive, then are purged (date-manipulat
   assert.deepEqual(await titles('?closed=1'), ['Archive A']);
   assert.equal(rows('Archive B'), 0); assert.equal(rows('Archive A'), 1);   // B purged, A kept
 
-  // Test closed vacancy display
-  const { page, close } = await newPage({ width: 1280 }); await page.goto('/jobs/'); await page.click('[data-jb-history]'); await page.waitForSelector('.jb-card.jb-closed');
-  const c = page.locator('.jb-card.jb-closed');
-  assert.equal(await c.count(), 1);
-  assert.match(await c.allTextContents().then(a => a.join(' ')), /Archive A/);
-  assert.equal(await c.locator('[data-jb-apply]').count(), 0);
+  // Retention is independent of the public board, including old archive URLs.
+  const {page, close} = await newPage({width:1280});
+  await page.goto('/jobs/?closed=1');
+  await page.waitForSelector('.jb-card[data-jb-id]');
+  assert.equal(await page.locator('[data-jb-history],.jb-closed').count(),0);
+  assert.doesNotMatch(await page.locator('[data-jb-out]').innerText(),/Archive A|Archive B|Closed Cashier/);
+  assert.match(await page.locator('[data-jb-out]').innerText(),/Archive C/);
+  assert.doesNotMatch(page.url(), /closed=1/);
   await close();
 });
 

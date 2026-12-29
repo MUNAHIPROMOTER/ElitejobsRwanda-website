@@ -105,7 +105,8 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
     <small class="ej-r">Rwanda</small>
   </div>
 </a><span class="nav-title" aria-hidden="true"></span>
-  <nav class="nav-links" aria-label="Main">
+  <nav class="nav-links" data-local-aria-label="ui.Main" aria-label="Main">
+    <a href="/" data-i18n="nav.home">Home</a>
     <a href="/urgent/" class="urgent-link" data-urgent-link><i class="live" aria-hidden="true"></i><span data-i18n="nav.urgent">Urgent Hiring</span></a>
     <a href="/jobs/" data-i18n="nav.jobs">Jobs</a>
     
@@ -152,15 +153,13 @@ ${body}
     <a class="ft-line" href="mailto:${site.hr_email}">${icon('inbox')}<span><b class="cn-break">${site.hr_email}</b><small data-i18n="ft.hr">CVs and job seekers</small></span></a>
     <a class="ft-line" href="tel:${site.phones[0].raw}">${I.phone}<span><b>${site.phones[0].display}</b><small data-i18n="c.call">Call</small></span></a>
   </div>
-  <nav class="ft-col" aria-label="Footer"><h2 class="ft-h" data-i18n="ft.site">Explore</h2>
-    <a href="/jobs/" data-i18n="nav.jobs">Jobs</a><a href="/training/" data-i18n="nav.training">Training</a><a href="/employers/" data-i18n="nav.employers">For employers</a><a href="/abroad/" data-i18n="ab.nav2">Jobs abroad</a><a href="/contact/" data-i18n="nav.contact">Contact</a><a href="/saved/" data-i18n="nav.saved">Saved</a><a href="/status/" data-i18n="nav.status">My application</a><a href="/privacy/" data-i18n="nav.privacy">Privacy</a><a href="/terms/" data-i18n="nav.terms">Terms</a>
-  </nav>
+  
   <div class="ft-col"><h2 class="ft-h" data-i18n="ft.follow">Follow us</h2>
     <div class="ft-soc"><a class="icon-btn" href="${site.social.instagram}" rel="noopener" target="_blank" aria-label="Instagram">${I.ig}</a><a class="icon-btn" href="${site.social.tiktok}" rel="noopener" target="_blank" aria-label="TikTok">${I.tt}</a>${site.social.channel.url ? `<a class="icon-btn" href="${site.social.channel.url}" rel="noopener" target="_blank" aria-label="WhatsApp channel: ${esc(site.social.channel.name)}">${icon('channel')}</a>` : ''}</div>
     ${site.social.channel.url ? `<a class="ft-line" href="${site.social.channel.url}" rel="noopener" target="_blank">${icon('channel')}<span><b>${esc(site.social.channel.name)}</b><small data-i18n="ft.channel">WhatsApp channel</small></span></a>` : ''}
     <button type="button" class="btn btn-g btn-s install" data-install data-i18n="install">Install the app</button>
   </div>
-  <p class="ft-copy">© ${new Date().getFullYear()} ${esc(site.name)} · ${esc(site.address)}</p>
+  <p class="ft-copy"><a href="/privacy/" data-i18n="nav.privacy">Privacy</a> · <a href="/terms/" data-i18n="nav.terms">Terms</a> · © ${new Date().getFullYear()} ${esc(site.name)} · ${esc(site.address)}</p>
 </div></footer>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-bg" data-close></div><div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheet-t"><h2 id="sheet-t"></h2><div id="sheet-list"></div><button class="btn btn-g close" type="button" data-close data-i18n="close">Close</button></div></div>
 <div class="ua" id="ua" aria-hidden="true"><div class="ua-bg" data-ua-close></div>
@@ -238,7 +237,7 @@ function jobCard(j, i, options = {}) {
     <div class="job-cat">${esc(catName(j.category))}</div>
     <h3><a href="${jobUrl}">${esc(j.title)}</a></h3>${j.gender ? `<span class="job-g">${j.gender === 'f' ? 'Women only' : 'Men only'} · employer's requirement</span>` : ''}
     <p class="job-summary">${esc(j.summary)}</p>
-    <div class="job-meta"><span class="job-loc">${I.loc}<span>${esc(j.location)}</span></span></div>
+    <div class="job-meta"><span class="job-loc">${icon("pin")}<span>${esc(j.location)}</span></span></div>
     <div class="job-actions">
       ${showDetails ? `<button class="btn btn-g job-details" type="button" data-job-details="${esc(j.id)}" data-i18n="job.details">Details</button>` : ''}
       ${showApply ? `<button class="btn btn-p job-apply" type="button" data-inq="${esc(j.title)}">${I.msg}<span data-i18n="apply">Apply</span></button>` : ''}
@@ -325,7 +324,7 @@ function home() {
 <section class="hero ej-hero${heroBg() ? ' has-bgimg' : ''}" data-eh data-eh-i="0" aria-label="Elite Jobs Rwanda">
   ${heroBg()}
   <div class="wrap ej-wrap">
-    <div class="ej-tabs" role="tablist" aria-label="Who are you?">
+    <div class="ej-tabs" role="tablist" data-local-aria-label="ui.Who are you?" aria-label="Who are you?">
       <button class="ej-tab" role="tab" id="eh-t0" type="button" aria-selected="true" aria-controls="eh-p0" data-eh-tab="0" data-i18n="hero.seek">Job seekers</button>
       <button class="ej-tab" role="tab" id="eh-t1" type="button" aria-selected="false" aria-controls="eh-p1" tabindex="-1" data-eh-tab="1" data-i18n="nav.employers">For employers</button>
     </div>
@@ -358,12 +357,13 @@ function home() {
       </div>
     </div>
     <div class="ej-ctl"><button class="ej-arr" type="button" data-eh-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="sr" data-i18n="ctl.prev">Previous</span></button><button class="ej-arr ej-pp" type="button" data-eh-play aria-pressed="true"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="sr l-pause" data-i18n="ctl.pause">Pause</span><span class="sr l-play" data-i18n="ctl.play">Play</span></button><button class="ej-arr" type="button" data-eh-step="1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="sr" data-i18n="ctl.next">Next</span></button></div>
-    <ul class="ej-stats" role="list" aria-label="Elite Jobs Rwanda in numbers"><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v11H4z"/><path d="M9 8V6h6v2M4 13h16"/></svg><div><b data-ej-n="${totalPos}">${totalPos}</b><span >Kinds of work</span></div></li><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5h9v15M14 10h5v10M3 20h18M8 9h3M8 13h3"/></svg><div><b data-ej-n="${careers.length}">${careers.length}</b><span >Fields</span></div></li><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6"/><circle cx="17" cy="9" r="2.400"/><path d="M16 14.200c3 .2 5 2.200 5 5.200"/></svg><div><b data-ej-n="17102">17,102</b><span data-i18n="st.seekers">Job seekers</span></div></li><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="m8.200 12.300 2.700 2.700 5-5.300"/></svg><div><b data-ej-n="1200">1,200</b><span data-i18n="st.hired">People hired</span></div></li></ul>
+    <ul class="ej-stats" role="list" data-local-aria-label="ui.Elite Jobs Rwanda in numbers" aria-label="Elite Jobs Rwanda in numbers"><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v11H4z"/><path d="M9 8V6h6v2M4 13h16"/></svg><div><b data-ej-n="${totalPos}">${totalPos}</b><span data-i18n="ui.Kinds of work">Kinds of work</span></div></li><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5h9v15M14 10h5v10M3 20h18M8 9h3M8 13h3"/></svg><div><b data-ej-n="${careers.length}">${careers.length}</b><span data-i18n="ui.Fields">Fields</span></div></li><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6"/><circle cx="17" cy="9" r="2.400"/><path d="M16 14.200c3 .2 5 2.200 5 5.200"/></svg><div><b data-ej-n="17102">17,102</b><span data-i18n="st.seekers">Job seekers</span></div></li><li class="ej-stat"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="m8.200 12.300 2.700 2.700 5-5.300"/></svg><div><b data-ej-n="1200">1,200</b><span data-i18n="st.hired">People hired</span></div></li></ul>
   </div>
 </section>
 
-${workRail()}
 ${urgentBlock()}
+${workRail()}
+<div class="wrap pathways"><section><img loading="lazy" src="/img/hero/job-seekers-640.avif" alt=""><div><small data-i18n="nav.training">Training</small><h2 data-i18n="learn">Build practical skills</h2><p data-i18n="learnp">Compare courses, dates and fees before choosing a training session.</p><a class="btn" href="/training/"><span data-i18n="learnb">Explore training</span> <span aria-hidden="true">→</span></a></div></section><section><img loading="lazy" src="/img/hero/employers-640.avif" alt=""><div><small data-i18n="nav.employers">For employers</small><h2 data-i18n="hire">Recruit for your team</h2><p data-i18n="hirep">Describe the role, location and skills you need. Our Kigali team will help you find candidates.</p><a class="btn" href="/employers/"><span data-i18n="hireb">Request staff</span> <span aria-hidden="true">→</span></a></div></section></div>
 <section class="sec" aria-labelledby="c-h"><div class="wrap">${contactBlock('c-h')}</div></section>`;
   return page({ rel: 'index.html', pageId: 'home', canonical: '/', title: `${site.name} — Jobs in Kigali, Rwanda`, desc: `Open jobs in Kigali: ${jobs.slice(0, 6).map(j => j.title.toLowerCase()).join(', ')} and more. Apply in minutes on WhatsApp, by phone or by email.`, body,
     ld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }] });
@@ -374,8 +374,8 @@ ${urgentBlock()}
 function urgentBlock() {
   return `<section class="sec urgent" id="urgent" aria-labelledby="u-h" data-urgent><div class="wrap">
   <div class="sec-head"><div><p class="live-tag"><i class="live" aria-hidden="true"></i><span data-i18n="u.tag">Hiring today</span></p><h2 id="u-h" data-i18n="u.h">Urgent hiring</h2></div><p class="muted" data-i18n="u.p">Employers need people now. These vacancies are actively hiring — apply in 4 short chapters.</p></div>
-  <div class="jb-grid" data-urgent-grid aria-live="polite" aria-label="Urgent job vacancies"></div>
-  <p class="urgent-note" hidden data-urgent-note><span data-i18n="u.none">No urgent vacancies right now.</span> <a href="/jobs/" data-i18n="u.alljobs">View all open jobs</a> or <button class="btn btn-p btn-s" type="button" data-inq="" style="margin-left:8px"><span data-i18n="cta.msg">Message us</span></button> what you're looking for.</p>
+  <div class="jb-grid" data-urgent-grid aria-live="polite" data-local-aria-label="ui.Urgent job vacancies" aria-label="Urgent job vacancies"></div>
+  <p class="urgent-note" hidden data-urgent-note><span data-i18n="u.none">No urgent vacancies right now.</span> <a href="/jobs/" data-i18n="u.alljobs">View all open jobs</a> or <button class="btn btn-p btn-s" type="button" data-inq="" style="margin-left:8px"><span data-i18n="cta.msg">Message us</span></button>.</p>
 </div></section>`;
 }
 
@@ -455,22 +455,62 @@ function fieldCard(c, i, h = 3, directory = false) {
   <div class="kc-name"><span class="kc-nic" aria-hidden="true">${icon(c.ic)}</span><h${h} class="kc-h">${esc(c.name)}</h${h}><p>${open ? `<b>${open}</b> open now · ` : ''}${n} <span data-i18n="kc.k">kinds of work</span></p></div>
 </a>`;
 }
+const fieldText = {
+  "field.hospitality": "Hospitality & Food Service",
+  "desc.hospitality": "Prepare meals, serve guests and run hotel services.",
+  "field.cleaning": "Cleaning & Home Services",
+  "desc.cleaning": "Keep homes, offices and guest rooms clean and organised.",
+  "field.security": "Security & Protection",
+  "desc.security": "Monitor entrances, patrol sites and protect people and property.",
+  "field.driving-logistics": "Transport & Logistics",
+  "desc.driving-logistics": "Drive passengers, deliver goods or coordinate stock and shipments.",
+  "field.it-technology": "Technology & IT Support",
+  "desc.it-technology": "Build software, maintain networks and help users solve technical problems.",
+  "field.finance": "Finance & Accounting",
+  "desc.finance": "Manage payments, keep accounts and prepare financial reports.",
+  "field.sales-marketing": "Sales & Marketing",
+  "desc.sales-marketing": "Find new customers, manage sales and promote products.",
+  "field.health-care": "Health & Care Services",
+  "desc.health-care": "Support patients, deliver clinical care and assist families.",
+  "field.construction-trades": "Construction & Skilled Trades",
+  "desc.construction-trades": "Build and repair structures, install equipment and finish interiors.",
+  "field.education-childcare": "Education & Childcare",
+  "desc.education-childcare": "Teach, tutor and care for children at school or at home.",
+  "field.office-admin": "Administration & Office Support",
+  "desc.office-admin": "Welcome visitors, organise records and coordinate office work.",
+  "field.agriculture-environment": "Agriculture & Environment",
+  "desc.agriculture-environment": "Grow crops, care for livestock and protect natural resources.",
+  "field.manufacturing": "Manufacturing & Production",
+  "desc.manufacturing": "Operate machinery, assemble products and check quality.",
+  "field.tourism-beauty-media": "Tourism, Beauty & Media",
+  "desc.tourism-beauty-media": "Guide visitors, provide beauty services or create media content.",
+  "field.ngo-public": "Community & Public Services",
+  "desc.ngo-public": "Coordinate local projects, support communities and deliver public services.",
+  "field.energy-mining": "Energy & Mining",
+  "desc.energy-mining": "Install power systems, maintain equipment and support mining operations.",
+  "field.property": "Real Estate & Facilities",
+  "desc.property": "Manage buildings, arrange viewings and support tenants.",
+  "field.sports-fitness": "Sports & Fitness",
+  "desc.sports-fitness": "Coach teams, lead exercise classes and manage sports facilities.",
+  "field.other": "Other Specialties",
+  "desc.other": "Explore roles that span several fields or require specialist skills."
+};
 function workRail(directory = false) {
   return `<section class="work wrap" id="fields" data-work aria-labelledby="work-h">
-  <div class="work-top"><div><h2 id="work-h">${directory ? "Roles we recruit for" : "Explore work by field"}</h2>
-  <p>${totalPos} kinds of work across ${careers.length} fields. ${directory ? 'These are kinds of work, not open vacancies. Check the listings above for current openings.' : 'Choose a role and apply in four short chapters.'}</p></div>
-  <div class="work-nav"><button type="button" aria-label="Previous cards" data-move="-1">←</button><button type="button" data-motion>Pause</button><button type="button" aria-label="Next cards" data-move="1">→</button></div></div>
+  <div class="work-top"><div><h2 id="work-h" data-i18n="${directory ? 'directory' : 'explore'}">${directory ? "Roles we recruit for" : "Explore work by field"}</h2>
+  <p data-i18n="intro">These are types of work, not open vacancies. Select a role to express interest.</p></div>
+  <div class="work-nav"><button type="button" data-local-aria-label="ui.Previous cards" aria-label="Previous cards" data-move="-1">←</button><button type="button" data-motion>Pause</button><button type="button" data-local-aria-label="ui.Next cards" aria-label="Next cards" data-move="1">→</button></div></div>
   <div class="work-tools"><input type="search" class="work-search" aria-label="Search any job or field" placeholder="Search any job or field" data-work-query>
-  <button type="button" data-roles aria-pressed="false">All roles</button>
-  <a href="/jobs/#vacancies">Open jobs ↗</a></div>
-  <div class="work-row" tabindex="0" aria-label="Fields and roles">${careers.map(c=>{
-    const list = posOf(c), open = careerJobs(c);
+  <button type="button" data-roles data-i18n="allroles" aria-pressed="false">All roles</button>
+  <a href="/jobs/#vacancies" data-i18n="jobs.h">Open jobs</a></div>
+  <div class="work-row" tabindex="0" data-local-aria-label="ui.Fields and roles" aria-label="Fields and roles">${careers.map(c=>{
+    const list = posOf(c);
     return `<a class="work-card" href="/jobs/field/${c.slug}/" data-field="${esc(c.name)}" style="--tone:${c.c[0]}">
-      <span class="work-icon">${icon(c.ic)}</span><h3>${esc(c.name)}</h3>
-      <p>${fieldExamples(c).slice(0,3).map(esc).join(' · ')}</p>
-      <span class="work-foot">${open.length ? '<strong>'+open.length+' listed roles</strong> · ' : ''}${list.length} kinds of work <b>→</b></span></a>`
+      <span class="work-cover"><span class="work-icon">${icon(c.ic)}</span><img hidden alt="" loading="lazy" decoding="async" class="work-photo" data-fp="fp:field:${c.slug}:0"></span><h3 data-i18n="field.${c.slug}">${esc(fieldText["field."+c.slug])}</h3>
+      <p data-i18n="desc.${c.slug}">${esc(fieldText["desc."+c.slug])}</p>
+      <span class="work-foot">${list.length} <span data-i18n="kc.k">kinds of work</span> <b>→</b></span></a>`
   }).join('')}</div>
-  <p data-no-work role="status" hidden>No matches. Try another job title or field.</p>
+  <p data-no-work data-i18n="noresult" role="status" hidden>No matches. Try another job title or field.</p>
   </section>`;
 }
 
@@ -481,28 +521,28 @@ function jobsPage() {
     <div data-jb></div>
   </div></section>
   ${workRail(true)}`;
-  return page({ pageId: 'jobs', canonical: '/jobs/', title: `Open jobs in Kigali and Rwanda — ${careers.length} fields — ${site.name}`, desc: `${careers.length} fields and ${total} kinds of work: ${careers.slice(0, 6).map(c => c.name).join(', ')} and more. ${jobs.length} open now. Apply in four short chapters.`, body,
+  return page({ pageId: 'jobs', canonical: '/jobs/', title: `Open jobs in Kigali and Rwanda — ${careers.length} fields — ${site.name}`, desc: `${careers.length} fields and ${total} kinds of work: ${careers.slice(0, 6).map(c => c.name).join(', ')} and more. View the latest published vacancies.`, body,
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: careers.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/jobs/field/${c.slug}/`, name: c.name })) } });
 }
 function fieldPage(c, i) {
   const open = careerJobs(c), pos = posOf(c).slice().sort((a, b) => a.localeCompare(b)), ph = fieldPhotos(c);
   const prev = careers[(i - 1 + careers.length) % careers.length], next = careers[(i + 1) % careers.length];
-  const body = `<div class="wrap cf-top"><nav class="crumbs" aria-label="Breadcrumb"><a href="/jobs/" data-i18n="jobs.h">Open jobs</a><span aria-hidden="true">/</span><span>${esc(c.name)}</span></nav></div>
+  const body = `<div class="wrap cf-top"><nav class="crumbs" aria-label="Breadcrumb"><a href="/jobs/" data-i18n="jobs.h">Open jobs</a><span aria-hidden="true">/</span><span data-i18n="field.${c.slug}">${esc(fieldText["field."+c.slug])}</span></nav></div>
 <section class="kf-hero" style="${tileStyle(c)}"><div class="wrap kf-in">
-  <div><span class="kc-nic kf-ic" aria-hidden="true">${icon(c.ic)}</span><h1 class="kf-title">${esc(c.name)}</h1><p class="kf-intro">${esc(c.intro)}</p>
-  <p class="cf-stats">${open.length ? `<span><b>${open.length}</b> open now</span>` : ''}<span><b>${pos.length}</b> <span data-i18n="kc.k">kinds of work</span></span><span><a href="#requirements">What employers ask for ↓</a></span></p>
+  <div><span class="kc-nic kf-ic" aria-hidden="true">${icon(c.ic)}</span><h1 class="kf-title" data-i18n="field.${c.slug}">${esc(fieldText["field."+c.slug])}</h1><p class="kf-intro" data-i18n="desc.${c.slug}">${esc(fieldText["desc."+c.slug])}</p>
+  <p class="cf-stats"><span><b>${pos.length}</b> <span data-i18n="kc.k">kinds of work</span></span><span><a href="#requirements" data-i18n="asks">What employers ask for</a></span></p>
   <button class="kf-savef" type="button" data-save="f:${c.slug}" aria-pressed="false">${I.heart}<span class="kf-s0" data-i18n="kf.save">Save this field</span><span class="kf-s1" data-i18n="kf.saved">Saved</span></button></div>
   ${ph.length ? `<div class="kf-photos" aria-hidden="true">${ph.slice(0, 3).map(u => `<img alt="" loading="lazy" src="${PX}" data-fp="${u}">`).join('')}</div>` : ''}
 </div></section>
 <section class="sec" style="padding-top:28px" aria-labelledby="kf-o"><div class="wrap">
-  ${open.length ? `<div class="sec-head"><h2 id="kf-o" class="h3" data-i18n="kf.open">Open now</h2><p class="muted" data-i18n="kf.openp">Apply in four short chapters. We call you back.</p></div><div class="grid">${open.map(jobCard).join('')}</div>` : `<h2 id="kf-o" class="sr">Open now</h2><div class="kf-none"><b>Nothing posted in ${esc(c.name.toLowerCase())} right now.</b><span class="muted">Apply for the kind of work you do below — we call you as soon as an employer asks.</span></div>`}
-  <div class="sec-head" style="margin-top:28px"><h2 class="h3">${pos.length} <span data-i18n="kc.k">kinds of work</span></h2><p class="muted" data-i18n="kf.allp">Tap one to apply. We keep your application and call you when it opens.</p></div>
+  <h2 id="kf-o" class="h3" data-i18n="kf.open">Open now</h2><div data-live-field="${c.slug}" aria-live="polite"><div class="jb-card jb-sk"></div></div>
+  <div class="sec-head" style="margin-top:28px"><h2 class="h3">${pos.length} <span data-i18n="kc.k">kinds of work</span></h2><p data-i18n="intro">Browse roles and tell us what you do. Only published vacancies are open for applications.</p></div>
   <label id="role-list" class="cx-search cx-sm">${I.search}<span class="sr">Filter</span><input type="search" data-kf-q placeholder="Filter ${esc(c.name.toLowerCase())}" autocomplete="off"></label>
-  <details id="requirements"><summary>What employers ask for</summary><ul>${c.asks.map(item=>`<li>${esc(item)}</li>`).join("")}</ul></details><div class="kf-grid" data-kf-list>${pos.map(p => `<div class="kf-cell"><button type="button" class="kf-pos" data-inq="${esc(p)}" data-inq-kind="position" data-kf-p="${esc(p.toLowerCase())}"><span class="kf-pic" aria-hidden="true">${icon(c.ic)}</span><b>${esc(p)}</b><span class="kf-go">${I.msg}<span data-i18n="apply">Apply</span></span></button><button type="button" class="kf-heart" data-save="${esc('p:' + c.slug + '|' + p)}" aria-pressed="false" aria-label="Save ${esc(p)}">${I.heart}</button></div>`).join('')}</div>
-  <p class="muted" data-kf-none hidden>Nothing with that name here. <a href="/jobs/">Look in the other fields</a>.</p>
+  <details id="requirements"><summary data-i18n="asks">What employers ask for</summary><ul>${c.asks.map((item,i)=>`<li data-i18n="ask.${c.slug}.${i}">${esc(item)}</li>`).join("")}</ul></details><div class="kf-grid" data-kf-list>${pos.map(p => `<div class="kf-cell"><button type="button" class="kf-pos" data-inq="${esc(p)}" data-inq-kind="position" data-kf-p="${esc(p.toLowerCase())}"><span class="kf-pic" aria-hidden="true">${icon(c.ic)}</span><b data-i18n="role.${esc(p)}">${esc(p)}</b><span class="kf-go">${I.msg}<span data-i18n="interest">Express interest</span></span></button><button type="button" class="kf-heart" data-save="${esc('p:' + c.slug + '|' + p)}" aria-pressed="false" aria-label="Save ${esc(p)}">${I.heart}</button></div>`).join('')}</div>
+  <p data-kf-none hidden data-i18n="noresult">No matches.</p>
 </div></section>
-<nav class="wrap cf-nav" aria-label="Other fields"><a href="/jobs/field/${prev.slug}/" style="${tileStyle(prev)}"><small>← <span data-i18n="kf.prev">Previous field</span></small><b>${icon(prev.ic)} ${esc(prev.name)}</b></a><a href="/jobs/field/${next.slug}/" style="${tileStyle(next)}"><small><span data-i18n="kf.next">Next field</span> →</small><b>${icon(next.ic)} ${esc(next.name)}</b></a></nav>`;
-  return page({ pageId: 'field', canonical: `/jobs/field/${c.slug}/`, image: `${site.url}/og/field/${c.slug}.jpg`, title: `${c.name} jobs in Kigali and Rwanda — ${site.name}`, desc: `${open.length ? open.length + ' open now. ' : ''}${pos.length} kinds of ${c.name.toLowerCase()} work: ${pos.slice(0, 5).join(', ')} and more. Apply in four short chapters.`, body,
+<nav class="wrap cf-nav" aria-label="Other fields"><a href="/jobs/field/${prev.slug}/" style="${tileStyle(prev)}"><small>← <span data-i18n="kf.prev">Previous field</span></small><b>${icon(prev.ic)} <span data-i18n="field.${prev.slug}">${esc(fieldText["field."+prev.slug])}</span></b></a><a href="/jobs/field/${next.slug}/" style="${tileStyle(next)}"><small><span data-i18n="kf.next">Next field</span> →</small><b>${icon(next.ic)} <span data-i18n="field.${next.slug}">${esc(fieldText["field."+next.slug])}</span></b></a></nav>`;
+  return page({ pageId: 'field', canonical: `/jobs/field/${c.slug}/`, image: `${site.url}/og/field/${c.slug}.jpg`, title: `${c.name} jobs in Kigali and Rwanda — ${site.name}`, desc: `${pos.length} kinds of ${c.name.toLowerCase()} work: ${pos.slice(0, 5).join(', ')} and more. Apply in four short chapters.`, body,
     ld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Open jobs', item: site.url + '/jobs/' }, { '@type': 'ListItem', position: 2, name: c.name, item: `${site.url}/jobs/field/${c.slug}/` }] } });
 }
 
@@ -581,25 +621,25 @@ function builderBlock() {
   <div class="sec-head"><h2 id="b-h" data-i18n="b.h">Build your staff request</h2><p class="muted" data-i18n="b.p">Choose the roles and how many people you need. Your message writes itself; send it on WhatsApp or by email.</p></div>
   <div class="builder" data-builder>
     <div>
-      <input type="search" class="work-search" placeholder="Find a role" aria-label="Find a role" data-role-search><p hidden data-role-none>No matching roles. Try a different name.</p><div class="roles">${roles.map(r => `<div class="role-row"><span>${esc(r)}</span><div class="stepper"><button type="button" class="icon-btn" data-step-role="${esc(r)}" data-d="-1" aria-label="One less ${esc(r)}">${I.minus}</button><output data-count="${esc(r)}">0</output><button type="button" class="icon-btn" data-step-role="${esc(r)}" data-d="1" aria-label="One more ${esc(r)}">${I.plus}</button></div></div>`).join('')}</div>
+      <select class="work-search" data-field-filter data-local-aria-label="ui.All fields" aria-label="All fields"><option value="" data-i18n="ui.All fields">All fields</option>${careers.map(c=>`<option value="${esc(c.name)}" data-i18n="field.${c.slug}">${esc(fieldText["field."+c.slug])}</option>`).join("")}</select><input type="search" class="work-search" data-local-placeholder="ui.Find a role" placeholder="Find a role" data-local-aria-label="ui.Find a role" aria-label="Find a role" data-role-search><p hidden data-role-none data-i18n="ui.No matching roles. Try a different name.">No matching roles. Try a different name.</p><div class="roles">${roles.map(r => `<div class="role-row"><span data-i18n="role.${esc(r)}">${esc(r)}</span><div class="stepper"><button type="button" class="icon-btn" data-step-role="${esc(r)}" data-d="-1" aria-label="One less ${esc(r)}">${I.minus}</button><output data-count="${esc(r)}">0</output><button type="button" class="icon-btn" data-step-role="${esc(r)}" data-d="1" aria-label="One more ${esc(r)}">${I.plus}</button></div></div>`).join('')}</div>
       <div class="fields">
-        <label><span data-i18n="b.biz">Business name</span><input name="biz" autocomplete="organization" placeholder="For example, Kigali Lodge"></label>
-        <label><span data-i18n="b.where">Where</span><input name="where" placeholder="For example, Kimihurura, Kigali"></label>
+        <label><span data-i18n="b.biz">Business name</span><input name="biz" autocomplete="organization" data-local-placeholder="ui.For example, Kigali Lodge" placeholder="For example, Kigali Lodge"></label>
+        <label><span data-i18n="b.where">Where</span><input name="where" data-local-placeholder="ui.For example, Kimihurura, Kigali" placeholder="For example, Kimihurura, Kigali"></label>
         <label><span data-i18n="b.when">Start date</span><input name="when" type="date"></label>
-        <label><span>Contract</span><select name="contract"><option value="">Choose a type</option><option>Full-time</option><option>Part-time</option><option>Temporary</option><option>Internship</option></select></label><label><span>Pay and period</span><input name="pay" maxlength="70" placeholder="Amount, currency and period"></label>
-        <label class="wide"><span data-i18n="b.notes">Anything else</span><textarea name="notes" maxlength="700" rows="3" placeholder="Shifts, languages, experience…"></textarea></label>
+        <label><span data-i18n="ui.Contract">Contract</span><select name="contract"><option value="" data-i18n="ui.Choose a type">Choose a type</option><option data-i18n="ui.Full-time">Full-time</option><option data-i18n="ui.Part-time">Part-time</option><option data-i18n="ui.Temporary">Temporary</option><option data-i18n="ui.Internship">Internship</option></select></label><label><span data-i18n="ui.Pay and period">Pay and period</span><input name="pay" maxlength="70" data-local-placeholder="ui.Amount, currency and period" placeholder="Amount, currency and period"></label>
+        <label class="wide"><span data-i18n="b.notes">Anything else</span><textarea name="notes" maxlength="700" rows="3" data-local-placeholder="ui.Shifts, languages, experience…" placeholder="Shifts, languages, experience…"></textarea></label>
       </div>
     </div>
     <div class="preview">
-      <h3>Staff request <output data-headcount></output></h3><div class="bubble" data-preview aria-live="polite"></div>
+      <h3><span data-i18n="ui.Staff request">Staff request</span> <output data-headcount></output></h3><div class="bubble" data-preview aria-live="polite"></div>
       <div class="cta-row"><button class="btn btn-wa" type="button" data-send="wa" disabled>${I.wa}<span data-i18n="b.wa">Send on WhatsApp</span></button><a class="btn btn-g" data-send="mail" href="#" aria-disabled="true">${I.mail}<span data-i18n="b.mail">Send by email</span></a></div>
-      <button class="btn btn-g" type="button" data-copy-brief disabled>Copy request</button><p role="status" data-copy-status></p><p class="muted" style="font-size:14px" data-b-hint data-i18n="b.hint">Add at least one person to send your request.</p>
+      <button class="btn btn-g" type="button" data-copy-brief disabled data-i18n="ui.Copy request">Copy request</button><p role="status" data-copy-status></p><p class="muted" style="font-size:14px" data-b-hint data-i18n="b.hint">Add at least one person to send your request.</p>
     </div>
   </div>
 </div></section>`;
 }
 function employersPage() {
-  const body = `<section class="sec" style="padding-top:92px"><div class="wrap"><div class="hire-intro"><p>Employer services</p><h1>Build your team in Rwanda.</h1><p class="hire-lead">Choose roles, set your requirements and send a brief to our recruitment team for review.</p><div class="cta-row"><a class="btn btn-p" href="#b-h">Create a hiring request ↓</a><a class="btn btn-g" href="/employers/toolkit/">Hiring toolkit</a></div></div><div class="hire-help"><img src="/img/hero/employers-640.avif" width="640" height="480" alt=""><div><h2>Need help hiring?</h2><p>We screen candidates and prepare a shortlist for you. Tell us about one position or a whole team.</p><div class="cta-row"><button class="btn btn-wa" data-wa-text="Hello Elite Jobs Rwanda, I need help hiring staff.">${I.wa} WhatsApp</button><a class="btn btn-g" href="mailto:${site.email}?subject=Staff%20request">${I.mail} Email us</a></div></div></div></div></section>
+  const body = `<section class="sec" style="padding-top:92px"><div class="wrap"><div class="hire-intro"><p data-i18n="ui.Employer services">Employer services</p><h1 data-i18n="ui.Build your team in Rwanda.">Build your team in Rwanda.</h1><p class="hire-lead" data-i18n="ui.Choose roles, set your requirements and send a brief to our recruitment team for review.">Choose roles, set your requirements and send a brief to our recruitment team for review.</p><div class="cta-row"><a class="btn btn-p" href="#b-h" data-i18n="ui.Create a hiring request ↓">Create a hiring request ↓</a><a class="btn btn-g" href="/employers/toolkit/" data-i18n="ui.Hiring toolkit">Hiring toolkit</a></div></div><div class="hire-help"><img src="/img/hero/employers-640.avif" width="640" height="480" alt=""><div><h2 data-i18n="ui.Need help hiring?">Need help hiring?</h2><p data-i18n="ui.We screen candidates and prepare a shortlist for you. Tell us about one position or a whole team.">We screen candidates and prepare a shortlist for you. Tell us about one position or a whole team.</p><div class="cta-row"><button class="btn btn-wa" data-wa-text="Hello Elite Jobs Rwanda, I need help hiring staff.">${I.wa} WhatsApp</button><a class="btn btn-g" href="mailto:${site.email}?subject=Staff%20request">${I.mail} <span data-i18n="ui.Email us">Email us</span></a></div></div></div></div></section>
 ${builderBlock()}
 <section class="sec" style="padding-top:0"><div class="wrap">${contactBlock('ch')}</div></section>`;
   return page({ pageId: 'employers', canonical: '/employers/', title: `Hire staff in Kigali — ${site.name}`, desc: 'Need bar, restaurant, hotel, office, sales or driving staff in Kigali? Tell us who you need and we send you checked candidates.', body, ld: orgLd });
@@ -690,9 +730,9 @@ function abroadPage() {
     <div class="ab-cta"><a class="btn ab-b1" href="#ab-jobs" data-i18n="ab.c1">See jobs abroad</a><a class="btn ab-b2" href="#ab-ask" data-i18n="ab.c2">Tell us where you want to work</a></div></div>
 
   <div id="ab-jobs" class="ab-anchor"></div>
-  <div class="ab-head"><div><h2 class="ab-h2" data-i18n="ab.now">Hiring abroad now</h2><p class="ab-sub" data-i18n="ab.nowp">Each job is a ticket: where it is, what it pays and when it closes. Tap one to read all of it before you apply.</p></div></div>
+  <div class="ab-head"><div><h2 class="ab-h2" data-i18n="ab.now">Hiring abroad now</h2><p class="ab-sub" data-i18n="ab.nowp">Select Details to check the location, pay and deadline before applying.</p></div></div>
   <div class="ab-chips" data-ab-chips role="toolbar" aria-label="Countries" hidden></div>
-  <div class="ab-passes" data-ab-list hidden></div>
+  <div class="jb-grid" data-ab-list hidden></div>
   <div class="ab-none" data-ab-empty hidden><b data-i18n="ab.none">No jobs abroad are open right now.</b> <span data-i18n="ab.nonep2">New jobs abroad appear here first. Tell us below where you would like to work, and we call you when a job there opens.</span></div>
 
   <h2 class="ab-h2" data-i18n="ab.where2">Where you could work</h2><p class="ab-sub" data-i18n="ab.where2p">The time there right now, the money you are paid in and the language at work. Tap a country to see its jobs.</p>
@@ -1030,8 +1070,23 @@ const urls = ['/', '/jobs/', '/abroad/', '/training/', '/urgent/', '/employers/'
 // Kinyarwanda and French copies of every page (/rw/…, /fr/…): the same page with its interface words translated,
 // so Google can show each language to the people searching in it. Words without a translation stay in English.
 const T18 = (() => { const m = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8').match(/const T = (\{[\s\S]*?\n\});/); return require('vm').runInNewContext('(' + m[1] + ')'); })();
-const LOCAL = new Set(urls);
+const LOCAL = new Set([...urls,'/join/','/saved/','/account/','/me/','/status/']);
+// Pre-render exact text translations. Keep the English source so the switcher can round-trip.
+const staticCopy = JSON.parse(fs.readFileSync(path.join(ROOT,'public/app.js'),'utf8').match(/const COPY = (\{[\s\S]*?\n\});/)[1]);
+function localLeaves(html,L) {
+  const dict=T18[L],index=L==='fr'?0:1;
+  const lookup=k=>staticCopy[k]?.[index] || dict['role.'+k] || dict['ui.'+k];
+  return html.replace(/<(span|p|h[1-6]|li|dt|dd|label|small|strong|summary|button|a|b|th|legend|option|title)\b([^>]*)>([^<>]+)<\/\1>/gi,(all,tag,attrs,raw)=>{
+    if(/data-i18n=/.test(attrs)||tag==='option'&&!/\bvalue=/.test(attrs))return all;
+    const key=raw.trim().replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ');
+    const target=lookup(key);
+    if(!target)return all;
+    return '<'+tag+attrs+' data-i18n="copy" data-en="'+raw.replace(/"/g,'&quot;')+'">'+raw.replace(/\S[\s\S]*\S|\S/,()=>esc(target))+'</'+tag+'>';
+  });
+}
+
 function translate(html, L, u) {
+  html=localLeaves(html,L);
   const T = T18[L], abs = site.url + u;
   return html
     .replace('<html lang="en">', `<html lang="${L}">`)
@@ -1042,7 +1097,7 @@ function translate(html, L, u) {
       T[k] && typeof T[k] === 'string' ? `${a} data-en="${txt.replace(/"/g, '&quot;')}"${b}${esc(T[k])}${end}` : m)
     .replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (m, p, rest) => LOCAL.has(p) ? `href="/${L}${p}${rest || ''}"` : m);
 }
-for (const L of ['rw', 'fr']) write(`${L}/me/index.html`, translate(fs.readFileSync(path.join(OUT, 'me/index.html'), 'utf8'), L, '/me/'));   // My Elite in each language (not in the sitemap)
+for (const L of ['rw','fr']) for(const u of LOCAL) {const f=path.join(OUT,u,'index.html');if(!urls.includes(u)&&fs.existsSync(f))write(L+u+'index.html',translate(fs.readFileSync(f,'utf8'),L,u))}
 for (const L of ['rw', 'fr']) for (const u of urls) {
   const rel = u === '/' ? 'index.html' : u.slice(1) + 'index.html';
   write(`${L}/${rel}`, translate(fs.readFileSync(path.join(OUT, rel), 'utf8'), L, u));

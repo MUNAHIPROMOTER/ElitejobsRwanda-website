@@ -28,6 +28,661 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 // Kinyarwanda and French texts should be checked by a native speaker before launch.
 const T = {
   rw: {
+    "role.Counterlady": "Umukozi wo kuri kontwari",
+    "role.Data Entry": "Kwinjiza amakuru",
+    "role.Sales Officer": "Ushinzwe kugurisha",
+    "job.details": "Ibisobanuro",
+    "st.h": "Ubusabe bwanjye bugeze he?",
+    "st.p": "Andika nimero wakoresheje usaba akazi n’imibare ine ya nyuma y’indangamuntu. Niba utarayitanze, andika umwaka wavukiyemo.",
+    "st.phone": "Nimero ya telefoni",
+    "st.code": "Imibare 4 ya nyuma cyangwa umwaka w’amavuko",
+    "st.go": "Reba",
+    "st.note": "Abakozi bacu i Kigali bavugurura amakuru akenshi mu minota mike. Hagaragazwa ubusabe bw’amezi atanu ashize.",
+    "ask.hospitality.0": "Kwakira abakiriya neza kandi utuje",
+    "ask.hospitality.1": "Kugira isuku ku mubiri no ku myambaro",
+    "ask.hospitality.2": "Gushobora gukora nimugoroba, mu mpera z’icyumweru no gukora uhagaze",
+    "ask.cleaning.0": "Kwizerwa no kubahiriza igihe",
+    "ask.cleaning.1": "Kwitondera ibikoresho n’imiti y’isuku",
+    "ask.cleaning.2": "Kuba inyangamugayo mu ngo no mu biro",
+    "ask.security.0": "Kuba maso, kugira ikinyabupfura no kugira imbaraga",
+    "ask.security.1": "Gushobora gukora nijoro",
+    "ask.security.2": "Kuba utarakatiwe n’inkiko. Hari imyanya isaba icyemezo cy’amahugurwa",
+    "ask.driving-logistics.0": "Uruhushya rwo gutwara ikinyabiziga rujyanye n’icyiciro cyacyo kandi rugifite agaciro",
+    "ask.driving-logistics.1": "Kumenya neza imihanda n’uduce twa Kigali",
+    "ask.driving-logistics.2": "Kwitondera ibinyabiziga no kubahiriza igihe",
+    "ask.it-technology.0": "Ubumenyi ngiro ushobora kugaragaza",
+    "ask.it-technology.1": "Gukemura ibibazo no kwihanganira abakoresha",
+    "ask.it-technology.2": "Kumenya Icyongereza gikoreshwa mu nyandiko no mu bikoresho",
+    "ask.finance.0": "Kutibeshya mu mibare no mu mafaranga",
+    "ask.finance.1": "Kumenya gukoresha mudasobwa n’impapuro z’ibaruramari",
+    "ask.finance.2": "Ubunyangamugayo. Akenshi babaza abakuzi",
+    "ask.sales-marketing.0": "Kuganira nta bwoba n’abo utazi",
+    "ask.sales-marketing.1": "Gukora ugendeye ku ntego no ku gihembo gishingiye ku byo wagurishije",
+    "ask.sales-marketing.2": "Kumenya Ikinyarwanda n’Icyongereza cyangwa Igifaransa",
+    "ask.health-care.0": "Impamyabushobozi cyangwa uruhushya bisabwa",
+    "ask.health-care.1": "Kwihangana no kwita ku barwayi",
+    "ask.health-care.2": "Gushobora gukora mu byiciro by’amasaha",
+    "ask.construction-trades.0": "Ubumenyi bw’umwuga. Amahugurwa ya TVET ni ingirakamaro",
+    "ask.construction-trades.1": "Kumenya kwirinda impanuka ku kazi",
+    "ask.construction-trades.2": "Kugira imbaraga no kwizerwa",
+    "ask.education-childcare.0": "Kwihangana no gukunda abana",
+    "ask.education-childcare.1": "Impamyabushobozi yo kwigisha ku myanya yo mu mashuri",
+    "ask.education-childcare.2": "Abantu bakuzi mu miryango cyangwa mu mashuri",
+    "ask.office-admin.0": "Gira gahunda kandi ubane neza n’abandi",
+    "ask.office-admin.1": "Kumenya gukoresha imeli, Word na Excel",
+    "ask.office-admin.2": "Kwambara no kwitwara neza ku kazi",
+    "ask.agriculture-environment.0": "Gukorera hanze nta kibazo",
+    "ask.agriculture-environment.1": "Kumenya ibihingwa cyangwa amatungo ku myanya isaba ubuhanga",
+    "ask.agriculture-environment.2": "Kwemera gukorera hanze ya Kigali",
+    "ask.manufacturing.0": "Kwitondera imashini no kubahiriza amabwiriza y’umutekano",
+    "ask.manufacturing.1": "Gushobora gukora mu byiciro by’amasaha",
+    "ask.manufacturing.2": "Kwitondera buri kantu mu kugenzura ubuziranenge",
+    "ask.tourism-beauty-media.0": "Ingero z’ibyo wakoze",
+    "ask.tourism-beauty-media.1": "Kumenya kubana neza n’abantu",
+    "ask.tourism-beauty-media.2": "Kumenya indimi ku mirimo y’ubukerarugendo",
+    "ask.ngo-public.0": "Kwitangira abaturage",
+    "ask.ngo-public.1": "Kumenya kwandika no gutegura raporo ku myanya ibisaba",
+    "ask.ngo-public.2": "Kwemera gukorera ingendo mu turere",
+    "ask.energy-mining.0": "Amahugurwa ya tekiniki cyangwa impamyabushobozi",
+    "ask.energy-mining.1": "Kubahiriza byimazeyo amabwiriza y’umutekano",
+    "ask.energy-mining.2": "Gushobora gukorera hanze ya Kigali",
+    "ask.property.0": "Kubana neza n’abantu no kumenya kuganira ku biciro",
+    "ask.property.1": "Kumenya uduce twa Kigali",
+    "ask.property.2": "Kugira ubunyangamugayo na gahunda",
+    "ask.sports-fitness.0": "Kugira imbaraga n’umwete",
+    "ask.sports-fitness.1": "Impamyabushobozi ku batoza n’abatabazi bo mu mazi",
+    "ask.sports-fitness.2": "Kumenya gushishikariza abandi",
+    "ask.other.0": "Kugira ubushake bwo kwiga",
+    "ask.other.1": "Kwizerwa no kubahiriza igihe",
+    "ask.other.2": "Kumenya neza akazi ushaka",
+
+    "role.Waiter": "Umukozi wo kwakira no kugaburira abakiriya",
+    "role.Waitress": "Umukobwa ugaburira abakiriya",
+    "role.Barman": "Umukozi wo mu kabari",
+    "role.Barmaid": "Umukobwa wo mu kabari",
+    "role.Bartender": "Utegura ibinyobwa mu kabari",
+    "role.Barista": "Utegura ikawa",
+    "role.Chef": "Umutetsi wabigize umwuga",
+    "role.Head chef": "Umutetsi mukuru",
+    "role.Sous chef": "Umwungiriza w’umutetsi mukuru",
+    "role.Cook": "Umutetsi",
+    "role.Kitchen assistant": "Umufasha mu gikoni",
+    "role.Kitchen porter": "Umukozi w’isuku mu gikoni",
+    "role.Dishwasher": "Uwoza ibikoresho byo mu gikoni",
+    "role.Host / Hostess": "Uwakira abashyitsi",
+    "role.Restaurant manager": "Umuyobozi wa resitora",
+    "role.Catering assistant": "Umufasha mu gutegura amafunguro",
+    "role.Caterer": "Utegura amafunguro mu birori",
+    "role.Baker": "Umutetsi w’imigati",
+    "role.Pastry chef": "Umutetsi wa keke",
+    "role.Butcher": "Umubazi w’inyama",
+    "role.Room attendant": "Ushinzwe ibyumba",
+    "role.Hotel receptionist": "Uwakira abashyitsi muri hoteli",
+    "role.Front desk agent": "Uwakira abakiriya",
+    "role.Concierge": "Umufasha w’abashyitsi",
+    "role.Bellboy": "Utwarira abashyitsi imitwaro",
+    "role.Banquet server": "Ugabura mu birori",
+    "role.Food runner": "Ugeza amafunguro ku meza",
+    "role.Cafe attendant": "Umukozi wo mu nzu y’ikawa",
+    "role.Juice maker": "Ukora imitobe",
+    "role.Pizza maker": "Uteka pizza",
+    "role.Grill cook": "Utara inyama ku cyokezo",
+    "role.Mixologist": "Uvanga ibinyobwa",
+    "role.Sommelier": "Impuguke muri divayi",
+    "role.Hotel manager": "Umuyobozi wa hoteli",
+    "role.Lodge manager": "Umuyobozi w’icumbi",
+    "role.Food and beverage manager": "Ushinzwe amafunguro n’ibinyobwa",
+    "role.Night auditor": "Umugenzuzi w’imari wa nijoro",
+    "role.Laundry attendant (hotel)": "Umesa muri hoteli",
+    "role.Cleaner": "Umukozi w’isuku",
+    "role.Janitor": "Ushinzwe isuku y’inyubako",
+    "role.Housekeeper": "Ushinzwe isuku mu rugo",
+    "role.Housekeeping supervisor": "Umugenzuzi w’isuku mu byumba",
+    "role.Laundry attendant": "Umesa imyenda",
+    "role.Ironing attendant": "Utera ipasi",
+    "role.Window cleaner": "Uwoza amadirishya",
+    "role.Cleaning supervisor": "Umugenzuzi w’isuku",
+    "role.Gardener": "Umukozi wo mu busitani",
+    "role.Groundskeeper": "Ushinzwe isuku yo hanze",
+    "role.Pest control technician": "Ushinzwe kurwanya udukoko",
+    "role.Waste collector": "Ukusanya imyanda",
+    "role.Domestic worker": "Umukozi wo mu rugo",
+    "role.Houseboy": "Umuhungu ukora mu rugo",
+    "role.Housegirl": "Umukobwa ukora mu rugo",
+    "role.Home cook": "Umutetsi wo mu rugo",
+    "role.Home caretaker": "Ushinzwe kwita ku rugo",
+    "role.Nanny": "Umurezi w’abana mu rugo",
+    "role.Babysitter": "Umuntu usigarana abana",
+    "role.Elderly caregiver": "Uwita ku bageze mu zabukuru",
+    "role.Car washer": "Uwoza imodoka",
+    "role.Carpet cleaner": "Uwoza amatapi",
+    "role.Security guard": "Umurinzi",
+    "role.Night guard": "Umuzamu wa nijoro",
+    "role.Day guard": "Umuzamu wo ku manywa",
+    "role.Security supervisor": "Umugenzuzi w’abarinzi",
+    "role.Security manager": "Umuyobozi w’umutekano",
+    "role.Bouncer": "Ushinzwe umutekano ku muryango",
+    "role.CCTV operator": "Ugenzura kamera z’umutekano",
+    "role.Bodyguard": "Umurinzi wihariye",
+    "role.Watchman": "Umuzamu",
+    "role.Gatekeeper": "Umurinzi w’irembo",
+    "role.Patrol officer": "Ushinzwe amarondo",
+    "role.Store detective": "Ugenzura umutekano mu iduka",
+    "role.Alarm technician": "Ushyiraho impuruza",
+    "role.Fire safety officer": "Ushinzwe gukumira inkongi",
+    "role.Event security": "Umurinzi mu birori",
+    "role.Driver": "Umushoferi",
+    "role.Truck driver": "Umushoferi w’ikamyo",
+    "role.Bus driver": "Umushoferi wa bisi",
+    "role.Taxi driver": "Umushoferi wa tagisi",
+    "role.Moto rider": "Umumotari",
+    "role.Delivery rider": "Utanga ibicuruzwa kuri moto",
+    "role.Courier": "Intumwa itwara ubutumwa",
+    "role.Chauffeur": "Umushoferi wihariye",
+    "role.Van driver": "Umushoferi w’imodoka nto itwara imizigo",
+    "role.Forklift operator": "Utwarira imizigo imashini iyiterura",
+    "role.Warehouse keeper": "Umubitsi wo mu bubiko",
+    "role.Storekeeper": "Umubitsi w’ibicuruzwa",
+    "role.Loader": "Upakira imizigo",
+    "role.Dispatcher": "Ushinzwe kohereza imizigo",
+    "role.Logistics officer": "Ushinzwe ibikoresho n’ubwikorezi",
+    "role.Fleet manager": "Ushinzwe ibinyabiziga",
+    "role.Turn boy": "Umufasha w’umushoferi",
+    "role.Bus conductor": "Uwakira amafaranga muri bisi",
+    "role.Heavy equipment operator": "Utwarira imashini nini",
+    "role.Excavator operator": "Ukoresha imashini icukura",
+    "role.Crane operator": "Ukoresha imashini iterura",
+    "role.Tractor driver": "Umushoferi wa traktori",
+    "role.Ambulance driver": "Umushoferi w’imbangukiragutabara",
+    "role.Pilot": "Umupilote",
+    "role.Cabin crew": "Ushinzwe abagenzi mu ndege",
+    "role.Ground handler": "Umukozi wo ku kibuga cy’indege",
+    "role.Customs clerk": "Umwanditsi wa gasutamo",
+    "role.Clearing agent": "Ushinzwe imenyekanisha muri gasutamo",
+    "role.Supply chain officer": "Ushinzwe uruhererekane rw’ibicuruzwa",
+    "role.Procurement officer": "Ushinzwe amasoko",
+    "role.Inventory clerk": "Ubarura ibicuruzwa",
+    "role.Mechanic assistant": "Umufasha w’umukanishi",
+    "role.Tyre fitter": "Utera amapine",
+    "role.Car mechanic": "Umukanishi w’imodoka",
+    "role.Driving school instructor": "Umwarimu wo gutwara imodoka",
+    "role.Software developer": "Ukora porogaramu",
+    "role.Web developer": "Ukora imbuga za interineti",
+    "role.Mobile app developer": "Ukora porogaramu za telefoni",
+    "role.Frontend developer": "Ukora igice cya porogaramu kigaragarira umukoresha",
+    "role.Backend developer": "Ukora serivisi za porogaramu",
+    "role.Full-stack developer": "Ukora ibice byose bya porogaramu",
+    "role.UI/UX designer": "Ushushanya imikoreshereze ya porogaramu",
+    "role.Graphic designer": "Umushushanyi w’amashusho",
+    "role.Data analyst": "Umusesenguzi w’amakuru",
+    "role.Data scientist": "Impuguke mu bumenyi bw’amakuru",
+    "role.Database administrator": "Ushinzwe ububiko bw’amakuru",
+    "role.Network engineer": "Injeniyeri w’imiyoboro",
+    "role.System administrator": "Ushinzwe sisitemu za mudasobwa",
+    "role.IT support": "Ushinzwe ubufasha mu ikoranabuhanga",
+    "role.Helpdesk agent": "Ushinzwe gufasha abakoresha",
+    "role.Cybersecurity analyst": "Umusesenguzi w’umutekano mu ikoranabuhanga",
+    "role.DevOps engineer": "Injeniyeri wa DevOps",
+    "role.Cloud engineer": "Injeniyeri wa serivisi zo kuri interineti",
+    "role.QA tester": "Ugerageza porogaramu",
+    "role.Product manager": "Ushinzwe igicuruzwa",
+    "role.Scrum master": "Umuhuza wa Scrum",
+    "role.IT manager": "Umuyobozi w’ikoranabuhanga",
+    "role.Computer technician": "Umutekinisiye wa mudasobwa",
+    "role.Digital marketer": "Uwamamaza kuri interineti",
+    "role.SEO specialist": "Impuguke mu ishakisha kuri interineti",
+    "role.Social media manager": "Ushinzwe imbuga nkoranyambaga",
+    "role.Video editor": "Utunganya amashusho",
+    "role.Photographer": "Umufotozi",
+    "role.Videographer": "Ufata amashusho",
+    "role.Animator": "Ukora amashusho agenda",
+    "role.Content creator": "Uhanga ibikubiye mu bitangazamakuru",
+    "role.Copywriter": "Umwanditsi w’amamaza",
+    "role.Website administrator": "Ushinzwe urubuga",
+    "role.ICT officer": "Ushinzwe ikoranabuhanga",
+    "role.Software engineer": "Injeniyeri wa porogaramu",
+    "role.Machine learning engineer": "Injeniyeri mu kwigisha imashini",
+    "role.AI engineer": "Injeniyeri mu bwenge buhangano",
+    "role.Phone repair technician": "Usana telefoni",
+    "role.Electronics technician": "Umutekinisiye w’ibikoresho bya elegitoroniki",
+    "role.Telecom technician": "Umutekinisiye w’itumanaho",
+    "role.Accountant": "Umubaruramari",
+    "role.Senior accountant": "Umubaruramari mukuru",
+    "role.Accounts assistant": "Umufasha mu ibaruramari",
+    "role.Bookkeeper": "Uwandika ibitabo by’imari",
+    "role.Cashier": "Umukesiyeri",
+    "role.Bank teller": "Umukozi wo kuri kontwari ya banki",
+    "role.Auditor": "Umugenzuzi w’imari",
+    "role.Tax officer": "Ushinzwe imisoro",
+    "role.Payroll officer": "Ushinzwe imishahara",
+    "role.Finance manager": "Umuyobozi w’imari",
+    "role.Financial analyst": "Umusesenguzi w’imari",
+    "role.Credit officer": "Ushinzwe inguzanyo",
+    "role.Loan officer": "Ushinzwe gutanga inguzanyo",
+    "role.Banker": "Umukozi wa banki",
+    "role.Insurance agent": "Umukozi w’ubwishingizi",
+    "role.Underwriter": "Usuzuma ibyishingirwa",
+    "role.Microfinance officer": "Umukozi w’ikigo cy’imari iciriritse",
+    "role.Mobile money agent": "Umukozi w’ihererekanya ry’amafaranga kuri telefoni",
+    "role.Treasury officer": "Ushinzwe isanduku y’imari",
+    "role.Budget officer": "Ushinzwe ingengo y’imari",
+    "role.Cost accountant": "Umubaruramari w’ibiciro",
+    "role.Revenue officer": "Ushinzwe kwinjiza imisoro",
+    "role.Bank manager": "Umuyobozi wa banki",
+    "role.Investment analyst": "Umusesenguzi w’ishoramari",
+    "role.Actuary": "Impuguke mu mibare y’ubwishingizi",
+    "role.Compliance officer": "Ushinzwe iyubahirizwa ry’amabwiriza",
+    "role.Risk officer": "Ushinzwe gucunga ingaruka",
+    "role.Finance officer": "Ushinzwe imari",
+    "role.Procurement assistant": "Umufasha mu masoko",
+    "role.Sales representative": "Uhagarariye igurisha",
+    "role.Sales executive": "Ushinzwe igurisha",
+    "role.Sales manager": "Umuyobozi w’igurisha",
+    "role.Shop attendant": "Umukozi wo mu iduka",
+    "role.Shop assistant": "Umufasha mu iduka",
+    "role.Retail assistant": "Umufasha mu bucuruzi budandaza",
+    "role.Merchandiser": "Utunganya ibicuruzwa mu iduka",
+    "role.Promoter": "Umenyekanisha ibicuruzwa",
+    "role.Brand ambassador": "Intumwa y’ikirango",
+    "role.Marketing officer": "Ushinzwe kwamamaza",
+    "role.Marketing manager": "Umuyobozi ushinzwe kwamamaza",
+    "role.Business development officer": "Ushinzwe iterambere ry’ubucuruzi",
+    "role.Account manager": "Ushinzwe abakiriya",
+    "role.Telesales agent": "Ugurisha kuri telefoni",
+    "role.Customer service agent": "Uwakira abakiriya",
+    "role.Call center agent": "Uwakira telefoni z’abakiriya",
+    "role.Customer care officer": "Ushinzwe kwita ku bakiriya",
+    "role.Field agent": "Umukozi ukorera hanze y’ibiro",
+    "role.Distributor": "Ukwirakwiza ibicuruzwa",
+    "role.Market researcher": "Umushakashatsi w’isoko",
+    "role.Public relations officer": "Ushinzwe umubano n’abaturage",
+    "role.Communications officer": "Ushinzwe itumanaho",
+    "role.Event planner": "Utegura ibirori",
+    "role.Event staff": "Umukozi mu birori",
+    "role.Usher": "Uyakira abashyitsi mu birori",
+    "role.Supermarket attendant": "Umukozi wo mu iduka rinini",
+    "role.Fashion consultant": "Umujyanama mu myambarire",
+    "role.Pharmacy sales assistant": "Umufasha mu igurisha muri farumasi",
+    "role.Shopkeeper": "Umucuruzi wo mu iduka",
+    "role.Stock clerk": "Umwanditsi w’ibiri mu bubiko",
+    "role.Shelf stacker": "Utondeka ibicuruzwa",
+    "role.Market vendor": "Umucuruzi wo mu isoko",
+    "role.Street vendor": "Umucuruzi wo ku muhanda",
+    "role.Airtime seller": "Ucuruza amakarita yo guhamagara",
+    "role.Phone seller": "Ucuruza telefoni",
+    "role.Fishmonger": "Ucuruza amafi",
+    "role.Greengrocer": "Ucuruza imboga n’imbuto",
+    "role.Nurse": "Umuforomo",
+    "role.Midwife": "Umubyaza",
+    "role.Doctor": "Muganga",
+    "role.General practitioner": "Muganga rusange",
+    "role.Surgeon": "Umuganga ubaga",
+    "role.Dentist": "Umuganga w’amenyo",
+    "role.Pharmacist": "Umufarumasiye",
+    "role.Pharmacy assistant": "Umufasha muri farumasi",
+    "role.Pharmacy technician": "Umutekinisiye wa farumasi",
+    "role.Laboratory technician": "Umutekinisiye wa laboratwari",
+    "role.Laboratory scientist": "Impuguke ya laboratwari",
+    "role.Radiographer": "Ushinzwe gufata amashusho y’umubiri",
+    "role.Physiotherapist": "Umuvuzi ukoresha imyitozo",
+    "role.Clinical officer": "Umukozi w’ivuriro",
+    "role.Community health worker": "Umujyanama w’ubuzima",
+    "role.Caregiver": "Uwita ku barwayi",
+    "role.Nursing assistant": "Umufasha w’umuforomo",
+    "role.Paramedic": "Ushinzwe ubutabazi bwihuse",
+    "role.Veterinarian": "Umuganga w’amatungo",
+    "role.Veterinary assistant": "Umufasha w’umuganga w’amatungo",
+    "role.Optician": "Impuguke mu ndorerwamo z’amaso",
+    "role.Nutritionist": "Impuguke mu mirire",
+    "role.Psychologist": "Inzobere mu mitekerereze",
+    "role.Counsellor": "Umujyanama",
+    "role.Social worker": "Ushinzwe imibereho myiza",
+    "role.Hospital administrator": "Umuyobozi w’ibitaro",
+    "role.Medical receptionist": "Uwakira abarwayi",
+    "role.Medical records clerk": "Ushinzwe dosiye z’abarwayi",
+    "role.Health inspector": "Umugenzuzi w’ubuzima",
+    "role.Dental assistant": "Umufasha w’umuganga w’amenyo",
+    "role.Anaesthetist": "Umuganga utera ikinya",
+    "role.Pediatrician": "Umuganga w’abana",
+    "role.Gynaecologist": "Umuganga w’indwara z’abagore",
+    "role.Traditional healer assistant": "Umufasha w’umuvuzi gakondo",
+    "role.Mason": "Umwubatsi",
+    "role.Bricklayer": "Umwubatsi w’amatafari",
+    "role.Carpenter": "Umubaji",
+    "role.Plumber": "Umukanishi w’amazi",
+    "role.Electrician": "Umukozi w’amashanyarazi",
+    "role.Welder": "Umusuderi",
+    "role.Painter": "Umusizi w’irangi",
+    "role.Tiler": "Utera amakaro",
+    "role.Plasterer": "Uhomesha sima",
+    "role.Steel fixer": "Ushyiraho ibyuma by’ubwubatsi",
+    "role.Roofer": "Usakara",
+    "role.Foreman": "Umukuru w’abakozi b’ubwubatsi",
+    "role.Site supervisor": "Umugenzuzi w’ubwubatsi",
+    "role.Site engineer": "Injeniyeri wo ku bwubatsi",
+    "role.Civil engineer": "Injeniyeri w’ubwubatsi",
+    "role.Architect": "Umuhanga mu gushushanya inyubako",
+    "role.Quantity surveyor": "Ubara ibikoresho n’ikiguzi cy’ubwubatsi",
+    "role.Land surveyor": "Umupimyi w’ubutaka",
+    "role.Draughtsman": "Umushushanyi wa tekiniki",
+    "role.Mechanic": "Umukanishi",
+    "role.Auto electrician": "Umukanishi w’amashanyarazi y’imodoka",
+    "role.Panel beater": "Ugorora imodoka",
+    "role.Motorcycle mechanic": "Umukanishi wa moto",
+    "role.Technician": "Umutekinisiye",
+    "role.HVAC technician": "Umutekinisiye w’ibyuma bitanga umwuka",
+    "role.Solar technician": "Umutekinisiye w’ingufu z’izuba",
+    "role.Machine operator": "Ukoresha imashini",
+    "role.Scaffolder": "Ushyiraho inkingi z’agateganyo",
+    "role.Glazier": "Ushyiramo ibirahure",
+    "role.Handyman": "Umukozi w’imirimo itandukanye",
+    "role.Labourer": "Umuyede",
+    "role.Mine worker": "Umukozi wo mu kirombe",
+    "role.Tailor": "Umudozi",
+    "role.Seamstress": "Umudozikazi",
+    "role.Cobbler": "Umudozi w’inkweto",
+    "role.Furniture maker": "Umubaji w’ibikoresho byo mu nzu",
+    "role.Upholsterer": "Utwikiriza intebe imyenda",
+    "role.Fabricator": "Ukora ibikoresho mu byuma",
+    "role.Interior designer": "Ushariza imbere mu nzu",
+    "role.Landscaper": "Utunganya ubusitani",
+    "role.Water technician": "Umutekinisiye w’amazi",
+    "role.Teacher": "Umwarimu",
+    "role.Primary school teacher": "Umwarimu wo mu mashuri abanza",
+    "role.Secondary school teacher": "Umwarimu wo mu mashuri yisumbuye",
+    "role.Nursery teacher": "Umwarimu w’incuke",
+    "role.Teaching assistant": "Umufasha w’umwarimu",
+    "role.Tutor": "Umwarimu wihariye",
+    "role.Lecturer": "Umwarimu wa kaminuza",
+    "role.Head teacher": "Umuyobozi w’ishuri",
+    "role.School administrator": "Ushinzwe imiyoborere y’ishuri",
+    "role.School librarian": "Umukozi w’isomero ry’ishuri",
+    "role.Librarian": "Umukozi w’isomero",
+    "role.Trainer": "Umutoza",
+    "role.Instructor": "Umwigisha",
+    "role.Driving instructor": "Umwigisha wo gutwara imodoka",
+    "role.Music teacher": "Umwarimu wa muzika",
+    "role.Language teacher": "Umwarimu w’indimi",
+    "role.Daycare attendant": "Umurezi mu irerero",
+    "role.School bus attendant": "Uherekeza abana muri bisi",
+    "role.Education officer": "Ushinzwe uburezi",
+    "role.Researcher": "Umushakashatsi",
+    "role.Early childhood educator": "Umurezi w’abana bato",
+    "role.Special needs teacher": "Umwarimu w’abafite ibyo bakeneye byihariye",
+    "role.Principal": "Umuyobozi w’ikigo cy’amashuri",
+    "role.Receptionist": "Uwakira abantu",
+    "role.Secretary": "Umunyamabanga",
+    "role.Personal assistant": "Umufasha wihariye",
+    "role.Executive assistant": "Umufasha w’umuyobozi",
+    "role.Office assistant": "Umufasha mu biro",
+    "role.Office manager": "Umuyobozi w’ibiro",
+    "role.Administrative assistant": "Umufasha mu buyobozi",
+    "role.Data entry clerk": "Uwinjiza amakuru muri mudasobwa",
+    "role.Clerk": "Umwanditsi",
+    "role.Records officer": "Ushinzwe inyandiko",
+    "role.Filing clerk": "Ushinzwe kubika dosiye",
+    "role.HR officer": "Ushinzwe abakozi",
+    "role.HR manager": "Umuyobozi ushinzwe abakozi",
+    "role.Recruiter": "Ushinzwe gushaka abakozi",
+    "role.Talent acquisition officer": "Ushinzwe gushaka abanyempano",
+    "role.Operations manager": "Umuyobozi w’ibikorwa",
+    "role.Manager": "Umuyobozi",
+    "role.General manager": "Umuyobozi mukuru",
+    "role.Project manager": "Umuyobozi w’umushinga",
+    "role.Supervisor": "Umugenzuzi",
+    "role.Team leader": "Umukuru w’itsinda",
+    "role.Coordinator": "Umuhuzabikorwa",
+    "role.Programme officer": "Ushinzwe gahunda",
+    "role.Monitoring and evaluation officer": "Ushinzwe gukurikirana no gusuzuma ibikorwa",
+    "role.Legal officer": "Ushinzwe amategeko",
+    "role.Lawyer": "Umunyamategeko",
+    "role.Paralegal": "Umufasha mu by’amategeko",
+    "role.Notary": "Noteri",
+    "role.Translator": "Umuhinduzi w’inyandiko",
+    "role.Interpreter": "Umusemuzi",
+    "role.Office cleaner": "Ushinzwe isuku y’ibiro",
+    "role.Messenger": "Intumwa",
+    "role.Executive director": "Umuyobozi nshingwabikorwa",
+    "role.Business analyst": "Umusesenguzi w’ubucuruzi",
+    "role.Chief executive": "Umuyobozi mukuru w’ikigo",
+    "role.Director": "Umuyobozi w’ishami",
+    "role.Farm worker": "Umukozi wo mu murima",
+    "role.Farm manager": "Umuyobozi w’umurima",
+    "role.Agronomist": "Umuhinzi w’inzobere",
+    "role.Agricultural extension officer": "Umujyanama w’ubuhinzi",
+    "role.Livestock keeper": "Umworozi",
+    "role.Dairy farmer": "Umworozi w’inka z’amata",
+    "role.Poultry attendant": "Umukozi wo mu bworozi bw’inkoko",
+    "role.Fish farmer": "Umworozi w’amafi",
+    "role.Irrigation technician": "Umutekinisiye wo kuhira",
+    "role.Greenhouse worker": "Umukozi wo mu nzu y’ubuhinzi",
+    "role.Tea picker": "Usoroma icyayi",
+    "role.Coffee processor": "Utunganya ikawa",
+    "role.Forestry officer": "Ushinzwe amashyamba",
+    "role.Environmental officer": "Ushinzwe ibidukikije",
+    "role.Park ranger": "Umurinzi wa pariki",
+    "role.Beekeeper": "Umuvumvu",
+    "role.Food processor": "Utunganya ibiribwa",
+    "role.Quality controller": "Umugenzuzi w’ubuziranenge",
+    "role.Horticulturist": "Umuhinzi w’imboga n’imbuto",
+    "role.Veterinary officer": "Ushinzwe ubuvuzi bw’amatungo",
+    "role.Cooperative officer": "Ushinzwe amakoperative",
+    "role.Production worker": "Umukozi mu musaruro",
+    "role.Factory worker": "Umukozi wo mu ruganda",
+    "role.Production supervisor": "Umugenzuzi w’umusaruro",
+    "role.Quality control inspector": "Umugenzuzi w’ubuziranenge",
+    "role.Packer": "Upakira ibicuruzwa",
+    "role.Packaging operator": "Ukoresha imashini ipakira",
+    "role.Assembler": "Uteranya ibikoresho",
+    "role.Line leader": "Ushinzwe umurongo w’umusaruro",
+    "role.Plant manager": "Umuyobozi w’uruganda",
+    "role.Maintenance technician": "Umutekinisiye ushinzwe gusana",
+    "role.Industrial engineer": "Injeniyeri w’inganda",
+    "role.Printer": "Umucapyi",
+    "role.Print operator": "Ukoresha imashini icapa",
+    "role.Textile worker": "Umukozi mu myenda",
+    "role.Brewery operator": "Ukorera mu ruganda rw’inzoga",
+    "role.Bottling operator": "Ukoresha imashini yuzuza amacupa",
+    "role.Cement worker": "Umukozi mu ruganda rwa sima",
+    "role.Recycling worker": "Umukozi mu gutunganya imyanda",
+    "role.Machine technician": "Umutekinisiye w’imashini",
+    "role.Welder (factory)": "Umusuderi mu ruganda",
+    "role.Tour guide": "Umuyobozi wa ba mukerarugendo",
+    "role.Travel agent": "Utegura ingendo",
+    "role.Reservation agent": "Ushinzwe kubika imyanya",
+    "role.Ticketing agent": "Ugurisha amatike",
+    "role.Safari guide": "Uyobora ingendo muri pariki",
+    "role.Driver guide": "Umushoferi uyobora ba mukerarugendo",
+    "role.Journalist": "Umunyamakuru",
+    "role.Reporter": "Umunyamakuru utara amakuru",
+    "role.Presenter": "Umutangizi w’ikiganiro",
+    "role.Radio presenter": "Umunyamakuru wa radiyo",
+    "role.TV producer": "Utunganya ibiganiro bya televiziyo",
+    "role.Camera operator": "Ufata amashusho",
+    "role.Sound engineer": "Injeniyeri w’amajwi",
+    "role.DJ": "Umuvangamiziki",
+    "role.MC": "Umusangiza w’amagambo",
+    "role.Musician": "Umucuranzi",
+    "role.Dancer": "Umubyinnyi",
+    "role.Actor": "Umukinnyi w’ikinamico",
+    "role.Artist": "Umuhanzi",
+    "role.Sculptor": "Umunyabugeni ubaza",
+    "role.Makeup artist": "Utunganya isura",
+    "role.Hairdresser": "Umutunganya imisatsi",
+    "role.Barber": "Umwogoshi",
+    "role.Beautician": "Impuguke mu bwiza",
+    "role.Nail technician": "Umutunganya inzara",
+    "role.Masseuse": "Umukandaji",
+    "role.Spa therapist": "Ushinzwe ubuvuzi bwo kuruhura umubiri",
+    "role.Fashion designer": "Uhanga imyambaro",
+    "role.Model": "Umunyamideri",
+    "role.Stylist": "Ushinzwe imyambarire",
+    "role.Florist": "Utunganya indabo",
+    "role.Event decorator": "Ushariza ahabera ibirori",
+    "role.Editor": "Umwanditsi mukuru",
+    "role.Producer": "Utunganya ibiganiro",
+    "role.Voice-over artist": "Utanga ijwi mu mashusho",
+    "role.Project officer": "Ushinzwe umushinga",
+    "role.Programme manager": "Umuyobozi wa gahunda",
+    "role.Field officer": "Umukozi ukorera mu baturage",
+    "role.Community mobilizer": "Umukangurambaga",
+    "role.Protection officer": "Ushinzwe kurengera abantu",
+    "role.Humanitarian officer": "Ushinzwe ubutabazi",
+    "role.Policy analyst": "Umusesenguzi wa politiki",
+    "role.Grants officer": "Ushinzwe inkunga",
+    "role.Fundraiser": "Ukusanya inkunga",
+    "role.Volunteer coordinator": "Umuhuza w’abakorerabushake",
+    "role.Local government officer": "Umukozi w’inzego z’ibanze",
+    "role.Customs officer": "Umukozi wa gasutamo",
+    "role.Immigration officer": "Ushinzwe abinjira n’abasohoka",
+    "role.Census enumerator": "Umukozi w’ibarura",
+    "role.Survey enumerator": "Umubazamakuru",
+    "role.Data collector": "Ukusanya amakuru",
+    "role.Research assistant": "Umufasha mu bushakashatsi",
+    "role.Livelihoods officer": "Ushinzwe imibereho y’abaturage",
+    "role.Gender officer": "Ushinzwe uburinganire",
+    "role.Electrical engineer": "Injeniyeri w’amashanyarazi",
+    "role.Mechanical engineer": "Injeniyeri w’ubukanishi",
+    "role.Power technician": "Umutekinisiye w’ingufu",
+    "role.Lineman": "Ushyiraho insinga z’amashanyarazi",
+    "role.Solar installer": "Ushyiraho imirasire y’izuba",
+    "role.Meter reader": "Usoma mubazi",
+    "role.Gas station attendant": "Umukozi wo kuri sitasiyo ya lisansi",
+    "role.Fuel attendant": "Ushyira lisansi mu modoka",
+    "role.Petroleum engineer": "Injeniyeri w’ibikomoka kuri peteroli",
+    "role.Geologist": "Impuguke mu bumenyi bw’isi",
+    "role.Miner": "Umucukuzi",
+    "role.Drill operator": "Ukoresha imashini itobora",
+    "role.Safety officer": "Ushinzwe kwirinda impanuka",
+    "role.HSE officer": "Ushinzwe ubuzima, umutekano n’ibidukikije",
+    "role.Environmental engineer": "Injeniyeri w’ibidukikije",
+    "role.Water engineer": "Injeniyeri w’amazi",
+    "role.Biogas technician": "Umutekinisiye wa biyogazi",
+    "role.Real estate agent": "Umuhuza mu by’imitungo itimukanwa",
+    "role.Property manager": "Umucungamutungo w’inyubako",
+    "role.Caretaker": "Umuzamu w’inyubako",
+    "role.Estate manager": "Umuyobozi w’imitungo",
+    "role.Building supervisor": "Umugenzuzi w’inyubako",
+    "role.Leasing agent": "Ushinzwe ubukode",
+    "role.Valuer": "Umugenagaciro",
+    "role.Facility manager": "Ushinzwe inyubako n’ibikoresho",
+    "role.House broker": "Umuranga w’amazu",
+    "role.Landlord assistant": "Umufasha wa nyir’inzu",
+    "role.Football coach": "Umutoza w’umupira w’amaguru",
+    "role.Gym instructor": "Umutoza w’imyitozo ngororamubiri",
+    "role.Personal trainer": "Umutoza wihariye",
+    "role.Referee": "Umusifuzi",
+    "role.Lifeguard": "Umutabazi wo mu mazi",
+    "role.Sports manager": "Ushinzwe siporo",
+    "role.Swimming instructor": "Umutoza wo koga",
+    "role.Yoga instructor": "Umutoza wa yoga",
+    "role.Sports analyst": "Umusesenguzi wa siporo",
+    "role.Groundsman": "Ushinzwe ikibuga",
+    "role.Intern": "Uwimenyereza umwuga",
+    "role.Volunteer": "Umukorerabushake",
+    "role.Apprentice": "Uwiga umwuga",
+    "role.Casual worker": "Nyakabyizi",
+    "role.Any available job": "Akazi ako ari ko kose",
+    "ui.Kinds of work": "Imyuga",
+    "ui.Fields": "Ibyiciro",
+    "ui.Employer services": "Serivisi z’abakoresha",
+    "ui.Build your team in Rwanda.": "Shaka abakozi mu Rwanda.",
+    "ui.Choose roles, set your requirements and send a brief to our recruitment team for review.": "Hitamo imyuga, uvuge ibyo usaba maze ubyoherereze itsinda ryacu.",
+    "ui.Create a hiring request ↓": "Saba abakozi ↓",
+    "ui.Hiring toolkit": "Ibikoresho byo gushaka abakozi",
+    "ui.Need help hiring?": "Ukeneye ubufasha mu gushaka abakozi?",
+    "ui.We screen candidates and prepare a shortlist for you. Tell us about one position or a whole team.": "Turagenzura abashaka akazi tukaguhitiramo abujuje ibisabwa. Tubwire abakozi ukeneye.",
+    "ui.Email us": "Twandikire",
+    "ui.Find a role": "Shakisha umwuga",
+    "ui.No matching roles. Try a different name.": "Nta mwuga ubonetse. Gerageza irindi zina.",
+    "ui.Contract": "Amasezerano",
+    "ui.Choose a type": "Hitamo ubwoko",
+    "ui.Full-time": "Akazi k’igihe cyose",
+    "ui.Part-time": "Akazi k’igihe gito ku munsi",
+    "ui.Temporary": "Akazi k’agateganyo",
+    "ui.Internship": "Kwimenyereza umwuga",
+    "ui.Pay and period": "Umushahara n’igihe uhemberwa",
+    "ui.Amount, currency and period": "Umubare, ifaranga n’igihe",
+    "ui.Staff request": "Ubusabe bw’abakozi",
+    "ui.Copy request": "Koporora ubusabe",
+    "ui.For example, Kigali Lodge": "Urugero, Kigali Lodge",
+    "ui.For example, Kimihurura, Kigali": "Urugero, Kimihurura, Kigali",
+    "ui.Shifts, languages, experience…": "Amasaha y’akazi, indimi, uburambe…",
+    "ui.Request copied.": "Ubusabe bwakoporowe.",
+    "ui.Select the preview text to copy it manually.": "Hitamo amagambo uyakoporore.",
+    "ui.Your message will appear here as you choose roles.": "Ubutumwa bwawe buragaragara hano uko uhitamo imyuga.",
+    "ui.All fields": "Ibyiciro byose",
+    "ui.Previous cards": "Ibyabanjirije",
+    "ui.Next cards": "Ibikurikira",
+    "ui.Fields and roles": "Ibyiciro n’imyuga",
+    "ui.Main": "Ibikubiye ku rubuga",
+    "ui.Urgent job vacancies": "Akazi kihutirwa",
+    "ui.Who are you?": "Uri nde?",
+    "ui.Elite Jobs Rwanda in numbers": "Elite Jobs Rwanda mu mibare",
+
+    "nav.home": "Ahabanza",
+    "nav.acct": "Konti yanjye",
+    "nav.status": "Ubusabe bwanjye",
+    "directory": "Imyuga dushakiramo abakozi",
+    "explore": "Shaka akazi ukurikije umwuga",
+    "intro": "Reba imyuga utubwire ibyo ukora. Saba akazi ku myanya yatangajwe gusa.",
+    "learn": "Ongera ubumenyi ngiro",
+    "learnp": "Gereranya amasomo, amatariki n’ibiciro mbere yo guhitamo amahugurwa.",
+    "learnb": "Reba amahugurwa",
+    "hire": "Shaka abakozi",
+    "hirep": "Tubwire umwanya, aho akazi kari n’ubumenyi bukenewe. Ikipe yacu i Kigali iragufasha kubona abakozi.",
+    "hireb": "Saba abakozi",
+    "allroles": "Imyuga yose",
+    "fields": "Reba ibyiciro",
+    "viewrole": "Reba umwuga",
+    "pause": "Hagarika",
+    "play": "Komeza",
+    "noresult": "Nta bihuye n’ibyo ushaka. Ongera ushakishe.",
+    "searchrole": "Shakisha umwuga cyangwa icyiciro",
+    "interest": "Menyesha ko ubishaka",
+    "nofield": "Nta kazi gahari muri iki cyiciro ubu.",
+    "asks": "Ibyo abakoresha basaba",
+    "u.alljobs": "Reba akazi kose",
+    "u.none": "Nta kazi gahari ubu.",
+    "field.hospitality": "Amahoteri n’amafunguro",
+    "desc.hospitality": "Tegura amafunguro, wakire abashyitsi kandi utange serivisi mu mahoteri.",
+    "field.cleaning": "Isuku n’imirimo yo mu rugo",
+    "desc.cleaning": "Girira isuku ingo, ibiro n’ibyumba by’abashyitsi.",
+    "field.security": "Umutekano n’uburinzi",
+    "desc.security": "Genzura abinjira n’abasohoka, urinde abantu n’ibintu.",
+    "field.driving-logistics": "Ubwikorezi n’ibikoresho",
+    "desc.driving-logistics": "Twara abantu n’ibicuruzwa cyangwa ucunge ububiko.",
+    "field.it-technology": "Ikoranabuhanga",
+    "desc.it-technology": "Kora porogaramu, wite ku miyoboro kandi ufashe abakoresha mudasobwa.",
+    "field.finance": "Imari n’ibaruramari",
+    "desc.finance": "Cunga ubwishyu, ukore ibaruramari na raporo z’imari.",
+    "field.sales-marketing": "Igurisha no kwamamaza",
+    "desc.sales-marketing": "Shaka abakiriya, ucuruze kandi wamamaze ibicuruzwa.",
+    "field.health-care": "Ubuzima no kwita ku bantu",
+    "desc.health-care": "Fasha abarwayi, utange ubuvuzi kandi ushyigikire imiryango.",
+    "field.construction-trades": "Ubwubatsi n’ubukorikori",
+    "desc.construction-trades": "Ubaka kandi usane inyubako, ushyiremo ibikoresho ukore n’imitako.",
+    "field.education-childcare": "Uburezi no kwita ku bana",
+    "desc.education-childcare": "Igisha kandi wite ku bana ku ishuri cyangwa mu rugo.",
+    "field.office-admin": "Imiyoborere n’imirimo y’ibiro",
+    "desc.office-admin": "Akira abagana ibiro, ubike inyandiko kandi uhuze imirimo.",
+    "field.agriculture-environment": "Ubuhinzi, ubworozi n’ibidukikije",
+    "desc.agriculture-environment": "Hinga, worore kandi urinde umutungo kamere.",
+    "field.manufacturing": "Inganda n’umusaruro",
+    "desc.manufacturing": "Koresha imashini, ukore ibicuruzwa kandi ugenzure ubuziranenge.",
+    "field.tourism-beauty-media": "Ubukerarugendo, ubwiza n’itangazamakuru",
+    "desc.tourism-beauty-media": "Yobora ba mukerarugendo, utange serivisi z’ubwiza cyangwa ukore ibiganiro.",
+    "field.ngo-public": "Imirimo rusange n’iterambere",
+    "desc.ngo-public": "Huza imishinga kandi utange serivisi zifasha abaturage.",
+    "field.energy-mining": "Ingufu n’ubucukuzi",
+    "desc.energy-mining": "Shyiraho imiyoboro y’amashanyarazi, usane ibikoresho cyangwa ukore mu bucukuzi.",
+    "field.property": "Imitungo itimukanwa",
+    "desc.property": "Cunga inyubako, uzereke abakiriya kandi ufashe abakodesha.",
+    "field.sports-fitness": "Siporo n’imyitozo",
+    "desc.sports-fitness": "Toza amakipe, uyobore imyitozo kandi ucunge ibibuga.",
+    "field.other": "Indi myuga",
+    "desc.other": "Reba imirimo ihuza ibyiciro bitandukanye cyangwa isaba ubumenyi bwihariye.",
+
     'bo.badge': 'Byihutirwa', 'bo.apply': 'Saba ubu', 'bo.until': 'birangira {d}', 'bo.banner': 'Uyu mwanya urashaka abakozi byihuse', 'bo.places': 'imyanya {n}',
     'nav.training': 'Amahugurwa', 'tr.eye': 'Amahugurwa n’amasomo', 'tr.h': 'Iga ubumenyi. Ubone akazi.', 'tr.p': 'Amasomo magufi kandi ngiro ku kazi abakoresha badusaba. Iyandikishe mu munota umwe — umuntu wo mu itsinda ryacu araguhamagara akwemeze umwanya.', 'tr.c1': 'Reba amasomo', 'tr.now': 'Amasomo afunguye kwiyandikisha', 'tr.load': 'Amasomo arimo kuza…', 'tr.soon': 'Amasomo mashya arimo gutegurwa', 'tr.soonp': 'Tubwire icyo wifuza kwiga. Tuzaguhamagara isomo rikimara gufungura.', 'tr.what': 'Wifuza kwiga iki?', 'tr.ok': 'Itsinda ryacu rishobora kumpamagara ku masomo.', 'tr.tell': 'Mbwira isomo nirifungura', 'tr.s1': 'Hitamo isomo', 'tr.s1p': 'Reba ibyo uziga, igihe ritangira n’aho ribera.', 'tr.s2': 'Iyandikishe', 'tr.s2p': 'Kuri konti yawe, mu munota umwe.', 'tr.s3': 'Turaguhamagara', 'tr.s3p': 'Itsinda ryacu rikwemeza umwanya rigasubiza ibibazo byawe.', 'tr.s4': 'Iga, ubone akazi', 'tr.s4p': 'Soza isomo; tukugeza ku kazi kabikeneye.',
     'ab.c1': 'Reba akazi ko mu mahanga', 'ab.c2': 'Tubwire aho wifuza gukorera', 'ab.nowp': 'Buri kazi ni itike: aho kari, umushahara n’igihe karangirira. Kanda ku kazi ugasome kose mbere yo gusaba.', 'ab.nonep2': 'Akazi gashya ko mu mahanga kagaragara hano mbere. Tubwire hepfo aho wifuza gukorera, tuzaguhamagara akazi kaho nigafunguka.', 'ab.where2': 'Aho ushobora gukorera', 'ab.where2p': 'Isaha yaho ubu, amafaranga bishyuramo n’ururimi rukoreshwa ku kazi. Kanda ku gihugu urebe akazi kaho.', 'ab.how': 'Uko bigenda', 'ab.howp': 'Intambwe zimwe n’iz’akazi ko i Kigali — ariko hari byinshi byo gutegura mbere yo kugenda.', 'ab.s1': 'Saba hano', 'ab.s1p': 'Hitamo akazi ko mu mahanga wohereze ifishi ngufi, hamwe n’amafoto yawe.', 'ab.s2': 'Turaguhamagara', 'ab.s2p': 'Umuntu wo mu ikipe yacu araguhamagara muganire ku kazi n’igihugu.', 'ab.s3': 'Ikiganiro cy’akazi', 'ab.s3p': 'Ngwino mu kiganiro ku biro byacu, BK Arena, i Kigali.', 'ab.s4': 'Tegura impapuro zawe', 'ab.s4p': 'Pasiporo, icyemezo cy’uko utakatiwe, isuzuma ry’ubuzima — urutonde ruri hepfo.', 'ab.s5': 'Soma amasezerano, hanyuma ugende', 'ab.s5p': 'Umushahara, amasaha, icumbi n’itike byanditse mu rurimi wumva.', 'ab.real': 'Akazi nyakuri cyangwa ak’ikinyoma?', 'ab.realp': 'Akazi kenshi ko mu mahanga ni nyakuri. Ibi ni ibimenyetso bibitandukanya.', 'ab.okh': 'Akazi nyakuri', 'ab.ok1': 'Amasezerano yanditse mbere yo kugenda, mu rurimi wumva', 'ab.ok2': 'Izina n’aderesi by’umukoresha, ushobora kugenzura', 'ab.ok3': 'Umushahara, amasaha, icumbi n’itike byanditse', 'ab.ok4': 'Viza y’akazi — si viza y’ubukerarugendo — ku kazi', 'ab.ok5': 'Ugumana pasiporo yawe', 'ab.noh': 'Ibimenyetso byo kwitondera', 'ab.no1': 'Umuntu agusaba amafaranga ngo akubonere akazi', 'ab.no2': 'Amasezerano y’umunwa gusa — nta yanditse', 'ab.no3': 'Bakubwira kugenda na viza y’ubukerarugendo “ukazashaka akazi uri yo”', 'ab.no4': 'Umushahara uri hejuru cyane, no kukwihutisha kugenda', 'ab.no5': 'Umuntu ushaka kugumana pasiporo yawe', 'ab.readyp2': 'Kanda kuri buri kimwe iyo cyiteguye. Ibyo wakanzeho biguma kuri iyi telefoni.', 'ab.askh': 'Tubwire aho wifuza gukorera', 'ab.emph': 'Urashaka abakozi bo mu Rwanda?', 'ab.empp': 'Abakoresha n’ibigo byo mu mahanga: tubwire akazi, igihugu n’umubare w’abantu mukeneye. Tubashakira, tukabagenzura kandi tukabakoresha ikiganiro i Kigali.', 'ab.empm': 'Twandikire', 
@@ -48,6 +703,661 @@ const T = {
     'sheet.wa': 'Hitamo nimero ya WhatsApp', 'sheet.call': 'Hitamo nimero yo guhamagara'
   },
   fr: {
+    "role.Counterlady": "Employée de comptoir",
+    "role.Data Entry": "Saisie de données",
+    "role.Sales Officer": "Agent commercial",
+    "job.details": "Détails",
+    "st.h": "Où en est ma candidature ?",
+    "st.p": "Indiquez le téléphone utilisé pour postuler et les quatre derniers chiffres de votre carte d’identité ou, à défaut, votre année de naissance.",
+    "st.phone": "Numéro de téléphone",
+    "st.code": "4 derniers chiffres de la carte ou année de naissance",
+    "st.go": "Vérifier",
+    "st.note": "Notre équipe à Kigali met à jour les étapes en quelques minutes en général. Les candidatures des cinq derniers mois sont affichées.",
+    "ask.hospitality.0": "Accueil aimable et calme",
+    "ask.hospitality.1": "Tenue propre et bonne hygiène",
+    "ask.hospitality.2": "Disponibilité le soir et le week-end et aptitude au travail debout",
+    "ask.cleaning.0": "Fiabilité et ponctualité",
+    "ask.cleaning.1": "Manipulation soigneuse du matériel et des produits",
+    "ask.cleaning.2": "Discrétion et intégrité à domicile et au bureau",
+    "ask.security.0": "Vigilance, discipline et bonne condition physique",
+    "ask.security.1": "Disponibilité de nuit",
+    "ask.security.2": "Casier judiciaire vierge. Certains postes exigent une attestation de formation",
+    "ask.driving-logistics.0": "Permis de conduire valide pour la catégorie concernée",
+    "ask.driving-logistics.1": "Bonne connaissance des routes et quartiers de Kigali",
+    "ask.driving-logistics.2": "Prudence, ponctualité et entretien responsable des véhicules",
+    "ask.it-technology.0": "Compétences pratiques démontrables",
+    "ask.it-technology.1": "Résolution de problèmes et patience avec les utilisateurs",
+    "ask.it-technology.2": "Anglais pour la documentation et les outils",
+    "ask.finance.0": "Précision dans les calculs et la gestion des espèces",
+    "ask.finance.1": "Aisance avec les ordinateurs et les tableurs",
+    "ask.finance.2": "Honnêteté. Les références sont souvent vérifiées",
+    "ask.sales-marketing.0": "Aisance avec de nouveaux interlocuteurs",
+    "ask.sales-marketing.1": "Travail sur objectifs et à la commission",
+    "ask.sales-marketing.2": "Kinyarwanda et anglais ou français",
+    "ask.health-care.0": "Diplôme ou autorisation exigés pour le poste",
+    "ask.health-care.1": "Patience et attention aux patients",
+    "ask.health-care.2": "Disponibilité pour les horaires tournants",
+    "ask.construction-trades.0": "Maîtrise d’un métier. Une formation technique est utile",
+    "ask.construction-trades.1": "Connaissance des règles de sécurité sur chantier",
+    "ask.construction-trades.2": "Bonne condition physique et fiabilité",
+    "ask.education-childcare.0": "Patience et goût du travail avec les enfants",
+    "ask.education-childcare.1": "Qualification pédagogique pour les postes en école",
+    "ask.education-childcare.2": "Références de familles ou d’écoles",
+    "ask.office-admin.0": "Organisation et aisance relationnelle",
+    "ask.office-admin.1": "Maîtrise du courrier électronique, de Word et d’Excel",
+    "ask.office-admin.2": "Présentation et comportement professionnels",
+    "ask.agriculture-environment.0": "Aisance en plein air",
+    "ask.agriculture-environment.1": "Connaissance des cultures ou des animaux pour les postes spécialisés",
+    "ask.agriculture-environment.2": "Mobilité hors de Kigali",
+    "ask.manufacturing.0": "Prudence avec les machines et respect des règles de sécurité",
+    "ask.manufacturing.1": "Disponibilité pour les horaires tournants",
+    "ask.manufacturing.2": "Souci du détail pour les postes de contrôle qualité",
+    "ask.tourism-beauty-media.0": "Dossier de réalisations ou exemples de travaux",
+    "ask.tourism-beauty-media.1": "Excellent relationnel",
+    "ask.tourism-beauty-media.2": "Compétences linguistiques pour le tourisme",
+    "ask.ngo-public.0": "Engagement auprès de la population",
+    "ask.ngo-public.1": "Compétences rédactionnelles et préparation de rapports selon le poste",
+    "ask.ngo-public.2": "Disponibilité pour des déplacements dans les districts",
+    "ask.energy-mining.0": "Formation technique ou certificats",
+    "ask.energy-mining.1": "Respect strict des règles de sécurité",
+    "ask.energy-mining.2": "Disponibilité pour des missions hors de Kigali",
+    "ask.property.0": "Aisance relationnelle et sens de la négociation",
+    "ask.property.1": "Connaissance des quartiers de Kigali",
+    "ask.property.2": "Honnêteté et organisation",
+    "ask.sports-fitness.0": "Bonne condition physique et dynamisme",
+    "ask.sports-fitness.1": "Certificats pour les entraîneurs et les maîtres-nageurs",
+    "ask.sports-fitness.2": "Capacité à motiver les autres",
+    "ask.other.0": "Volonté d’apprendre",
+    "ask.other.1": "Fiabilité et ponctualité",
+    "ask.other.2": "Idée claire du travail souhaité",
+
+    "role.Waiter": "Serveur",
+    "role.Waitress": "Serveuse",
+    "role.Barman": "Barman",
+    "role.Barmaid": "Barmaid",
+    "role.Bartender": "Responsable du bar",
+    "role.Barista": "Barista",
+    "role.Chef": "Chef de cuisine",
+    "role.Head chef": "Chef exécutif",
+    "role.Sous chef": "Sous-chef",
+    "role.Cook": "Cuisinier",
+    "role.Kitchen assistant": "Aide de cuisine",
+    "role.Kitchen porter": "Commis de cuisine",
+    "role.Dishwasher": "Plongeur",
+    "role.Host / Hostess": "Hôte ou hôtesse",
+    "role.Restaurant manager": "Responsable de restaurant",
+    "role.Catering assistant": "Aide-traiteur",
+    "role.Caterer": "Traiteur",
+    "role.Baker": "Boulanger",
+    "role.Pastry chef": "Chef pâtissier",
+    "role.Butcher": "Boucher",
+    "role.Room attendant": "Personnel d’étage",
+    "role.Hotel receptionist": "Réceptionniste d’hôtel",
+    "role.Front desk agent": "Agent d’accueil",
+    "role.Concierge": "Concierge",
+    "role.Bellboy": "Bagagiste",
+    "role.Banquet server": "Serveur de banquet",
+    "role.Food runner": "Commis de salle",
+    "role.Cafe attendant": "Employé de café",
+    "role.Juice maker": "Préparateur de jus",
+    "role.Pizza maker": "Pizzaïolo",
+    "role.Grill cook": "Grillardin",
+    "role.Mixologist": "Mixologue",
+    "role.Sommelier": "Sommelier",
+    "role.Hotel manager": "Directeur d’hôtel",
+    "role.Lodge manager": "Gérant de lodge",
+    "role.Food and beverage manager": "Responsable de la restauration",
+    "role.Night auditor": "Réceptionniste de nuit",
+    "role.Laundry attendant (hotel)": "Employé de blanchisserie en hôtel",
+    "role.Cleaner": "Agent de nettoyage",
+    "role.Janitor": "Agent d’entretien",
+    "role.Housekeeper": "Employé de maison",
+    "role.Housekeeping supervisor": "Responsable d’étage",
+    "role.Laundry attendant": "Agent de blanchisserie",
+    "role.Ironing attendant": "Repasseur",
+    "role.Window cleaner": "Laveur de vitres",
+    "role.Cleaning supervisor": "Responsable du nettoyage",
+    "role.Gardener": "Jardinier",
+    "role.Groundskeeper": "Agent d’entretien des espaces verts",
+    "role.Pest control technician": "Technicien antiparasitaire",
+    "role.Waste collector": "Éboueur",
+    "role.Domestic worker": "Aide à domicile",
+    "role.Houseboy": "Employé de maison",
+    "role.Housegirl": "Employée de maison",
+    "role.Home cook": "Cuisinier à domicile",
+    "role.Home caretaker": "Gardien de maison",
+    "role.Nanny": "Nounou",
+    "role.Babysitter": "Garde d’enfants",
+    "role.Elderly caregiver": "Auxiliaire de vie pour seniors",
+    "role.Car washer": "Laveur de voitures",
+    "role.Carpet cleaner": "Nettoyeur de tapis",
+    "role.Security guard": "Agent de sécurité",
+    "role.Night guard": "Gardien de nuit",
+    "role.Day guard": "Gardien de jour",
+    "role.Security supervisor": "Superviseur de sécurité",
+    "role.Security manager": "Responsable de la sécurité",
+    "role.Bouncer": "Agent de sécurité à l’entrée",
+    "role.CCTV operator": "Opérateur de vidéosurveillance",
+    "role.Bodyguard": "Garde du corps",
+    "role.Watchman": "Veilleur",
+    "role.Gatekeeper": "Portier",
+    "role.Patrol officer": "Agent de patrouille",
+    "role.Store detective": "Inspecteur de magasin",
+    "role.Alarm technician": "Technicien en alarmes",
+    "role.Fire safety officer": "Agent de sécurité incendie",
+    "role.Event security": "Agent de sécurité événementielle",
+    "role.Driver": "Chauffeur",
+    "role.Truck driver": "Chauffeur poids lourd",
+    "role.Bus driver": "Conducteur de bus",
+    "role.Taxi driver": "Chauffeur de taxi",
+    "role.Moto rider": "Conducteur de moto",
+    "role.Delivery rider": "Livreur à moto",
+    "role.Courier": "Coursier",
+    "role.Chauffeur": "Chauffeur privé",
+    "role.Van driver": "Conducteur de fourgonnette",
+    "role.Forklift operator": "Cariste",
+    "role.Warehouse keeper": "Responsable d’entrepôt",
+    "role.Storekeeper": "Magasinier",
+    "role.Loader": "Manutentionnaire",
+    "role.Dispatcher": "Agent de répartition",
+    "role.Logistics officer": "Chargé de logistique",
+    "role.Fleet manager": "Gestionnaire de flotte",
+    "role.Turn boy": "Aide-chauffeur",
+    "role.Bus conductor": "Receveur de bus",
+    "role.Heavy equipment operator": "Conducteur d’engins lourds",
+    "role.Excavator operator": "Pelleteur",
+    "role.Crane operator": "Grutier",
+    "role.Tractor driver": "Tractoriste",
+    "role.Ambulance driver": "Ambulancier",
+    "role.Pilot": "Pilote",
+    "role.Cabin crew": "Personnel de cabine",
+    "role.Ground handler": "Agent de piste",
+    "role.Customs clerk": "Employé de douane",
+    "role.Clearing agent": "Déclarant en douane",
+    "role.Supply chain officer": "Chargé de la chaîne logistique",
+    "role.Procurement officer": "Chargé des achats",
+    "role.Inventory clerk": "Agent d’inventaire",
+    "role.Mechanic assistant": "Aide-mécanicien",
+    "role.Tyre fitter": "Monteur de pneus",
+    "role.Car mechanic": "Mécanicien automobile",
+    "role.Driving school instructor": "Moniteur d’auto-école",
+    "role.Software developer": "Développeur de logiciels",
+    "role.Web developer": "Développeur web",
+    "role.Mobile app developer": "Développeur mobile",
+    "role.Frontend developer": "Développeur front-end",
+    "role.Backend developer": "Développeur back-end",
+    "role.Full-stack developer": "Développeur full-stack",
+    "role.UI/UX designer": "Concepteur UI/UX",
+    "role.Graphic designer": "Graphiste",
+    "role.Data analyst": "Analyste de données",
+    "role.Data scientist": "Spécialiste en science des données",
+    "role.Database administrator": "Administrateur de bases de données",
+    "role.Network engineer": "Ingénieur réseau",
+    "role.System administrator": "Administrateur système",
+    "role.IT support": "Support informatique",
+    "role.Helpdesk agent": "Agent d’assistance",
+    "role.Cybersecurity analyst": "Analyste en cybersécurité",
+    "role.DevOps engineer": "Ingénieur DevOps",
+    "role.Cloud engineer": "Ingénieur cloud",
+    "role.QA tester": "Testeur logiciel",
+    "role.Product manager": "Chef de produit",
+    "role.Scrum master": "Scrum master",
+    "role.IT manager": "Responsable informatique",
+    "role.Computer technician": "Technicien informatique",
+    "role.Digital marketer": "Spécialiste en marketing numérique",
+    "role.SEO specialist": "Spécialiste en référencement",
+    "role.Social media manager": "Responsable des réseaux sociaux",
+    "role.Video editor": "Monteur vidéo",
+    "role.Photographer": "Photographe",
+    "role.Videographer": "Vidéaste",
+    "role.Animator": "Animateur",
+    "role.Content creator": "Créateur de contenu",
+    "role.Copywriter": "Rédacteur publicitaire",
+    "role.Website administrator": "Administrateur web",
+    "role.ICT officer": "Chargé des TIC",
+    "role.Software engineer": "Ingénieur logiciel",
+    "role.Machine learning engineer": "Ingénieur en apprentissage automatique",
+    "role.AI engineer": "Ingénieur en IA",
+    "role.Phone repair technician": "Réparateur de téléphones",
+    "role.Electronics technician": "Électronicien",
+    "role.Telecom technician": "Technicien télécom",
+    "role.Accountant": "Comptable",
+    "role.Senior accountant": "Comptable principal",
+    "role.Accounts assistant": "Assistant comptable",
+    "role.Bookkeeper": "Aide-comptable",
+    "role.Cashier": "Caissier",
+    "role.Bank teller": "Guichetier de banque",
+    "role.Auditor": "Auditeur",
+    "role.Tax officer": "Agent fiscal",
+    "role.Payroll officer": "Gestionnaire de paie",
+    "role.Finance manager": "Responsable financier",
+    "role.Financial analyst": "Analyste financier",
+    "role.Credit officer": "Agent de crédit",
+    "role.Loan officer": "Chargé de prêts",
+    "role.Banker": "Banquier",
+    "role.Insurance agent": "Agent d’assurance",
+    "role.Underwriter": "Souscripteur",
+    "role.Microfinance officer": "Agent de microfinance",
+    "role.Mobile money agent": "Agent de paiement mobile",
+    "role.Treasury officer": "Trésorier",
+    "role.Budget officer": "Chargé du budget",
+    "role.Cost accountant": "Comptable analytique",
+    "role.Revenue officer": "Agent de recouvrement",
+    "role.Bank manager": "Directeur de banque",
+    "role.Investment analyst": "Analyste en investissement",
+    "role.Actuary": "Actuaire",
+    "role.Compliance officer": "Chargé de conformité",
+    "role.Risk officer": "Gestionnaire des risques",
+    "role.Finance officer": "Chargé des finances",
+    "role.Procurement assistant": "Assistant achats",
+    "role.Sales representative": "Représentant commercial",
+    "role.Sales executive": "Cadre commercial",
+    "role.Sales manager": "Responsable des ventes",
+    "role.Shop attendant": "Employé de magasin",
+    "role.Shop assistant": "Assistant de vente",
+    "role.Retail assistant": "Vendeur au détail",
+    "role.Merchandiser": "Marchandiseur",
+    "role.Promoter": "Promoteur",
+    "role.Brand ambassador": "Ambassadeur de marque",
+    "role.Marketing officer": "Chargé de marketing",
+    "role.Marketing manager": "Responsable marketing",
+    "role.Business development officer": "Chargé du développement commercial",
+    "role.Account manager": "Chargé de clientèle",
+    "role.Telesales agent": "Télévendeur",
+    "role.Customer service agent": "Agent du service client",
+    "role.Call center agent": "Téléconseiller",
+    "role.Customer care officer": "Chargé des relations clients",
+    "role.Field agent": "Agent de terrain",
+    "role.Distributor": "Distributeur",
+    "role.Market researcher": "Chargé d’études de marché",
+    "role.Public relations officer": "Chargé des relations publiques",
+    "role.Communications officer": "Chargé de communication",
+    "role.Event planner": "Organisateur d’événements",
+    "role.Event staff": "Personnel événementiel",
+    "role.Usher": "Agent d’accueil",
+    "role.Supermarket attendant": "Employé de supermarché",
+    "role.Fashion consultant": "Conseiller en mode",
+    "role.Pharmacy sales assistant": "Vendeur en pharmacie",
+    "role.Shopkeeper": "Commerçant",
+    "role.Stock clerk": "Employé de stock",
+    "role.Shelf stacker": "Employé de rayon",
+    "role.Market vendor": "Vendeur au marché",
+    "role.Street vendor": "Vendeur ambulant",
+    "role.Airtime seller": "Vendeur de crédit téléphonique",
+    "role.Phone seller": "Vendeur de téléphones",
+    "role.Fishmonger": "Poissonnier",
+    "role.Greengrocer": "Primeur",
+    "role.Nurse": "Infirmier",
+    "role.Midwife": "Sage-femme",
+    "role.Doctor": "Médecin",
+    "role.General practitioner": "Médecin généraliste",
+    "role.Surgeon": "Chirurgien",
+    "role.Dentist": "Dentiste",
+    "role.Pharmacist": "Pharmacien",
+    "role.Pharmacy assistant": "Assistant en pharmacie",
+    "role.Pharmacy technician": "Préparateur en pharmacie",
+    "role.Laboratory technician": "Technicien de laboratoire",
+    "role.Laboratory scientist": "Scientifique de laboratoire",
+    "role.Radiographer": "Manipulateur en radiologie",
+    "role.Physiotherapist": "Kinésithérapeute",
+    "role.Clinical officer": "Agent clinique",
+    "role.Community health worker": "Agent de santé communautaire",
+    "role.Caregiver": "Auxiliaire de vie",
+    "role.Nursing assistant": "Aide-soignant",
+    "role.Paramedic": "Secouriste médical",
+    "role.Veterinarian": "Vétérinaire",
+    "role.Veterinary assistant": "Assistant vétérinaire",
+    "role.Optician": "Opticien",
+    "role.Nutritionist": "Nutritionniste",
+    "role.Psychologist": "Psychologue",
+    "role.Counsellor": "Conseiller",
+    "role.Social worker": "Travailleur social",
+    "role.Hospital administrator": "Administrateur hospitalier",
+    "role.Medical receptionist": "Secrétaire médical",
+    "role.Medical records clerk": "Agent des dossiers médicaux",
+    "role.Health inspector": "Inspecteur sanitaire",
+    "role.Dental assistant": "Assistant dentaire",
+    "role.Anaesthetist": "Anesthésiste",
+    "role.Pediatrician": "Pédiatre",
+    "role.Gynaecologist": "Gynécologue",
+    "role.Traditional healer assistant": "Assistant en médecine traditionnelle",
+    "role.Mason": "Maçon",
+    "role.Bricklayer": "Poseur de briques",
+    "role.Carpenter": "Menuisier",
+    "role.Plumber": "Plombier",
+    "role.Electrician": "Électricien",
+    "role.Welder": "Soudeur",
+    "role.Painter": "Peintre",
+    "role.Tiler": "Carreleur",
+    "role.Plasterer": "Plâtrier",
+    "role.Steel fixer": "Ferrailleur",
+    "role.Roofer": "Couvreur",
+    "role.Foreman": "Contremaître",
+    "role.Site supervisor": "Chef de chantier",
+    "role.Site engineer": "Ingénieur de chantier",
+    "role.Civil engineer": "Ingénieur civil",
+    "role.Architect": "Architecte",
+    "role.Quantity surveyor": "Métreur",
+    "role.Land surveyor": "Géomètre",
+    "role.Draughtsman": "Dessinateur technique",
+    "role.Mechanic": "Mécanicien",
+    "role.Auto electrician": "Électricien automobile",
+    "role.Panel beater": "Carrossier",
+    "role.Motorcycle mechanic": "Mécanicien moto",
+    "role.Technician": "Technicien",
+    "role.HVAC technician": "Technicien en climatisation",
+    "role.Solar technician": "Technicien solaire",
+    "role.Machine operator": "Opérateur de machine",
+    "role.Scaffolder": "Échafaudeur",
+    "role.Glazier": "Vitrier",
+    "role.Handyman": "Agent polyvalent",
+    "role.Labourer": "Manœuvre",
+    "role.Mine worker": "Ouvrier minier",
+    "role.Tailor": "Tailleur",
+    "role.Seamstress": "Couturière",
+    "role.Cobbler": "Cordonnier",
+    "role.Furniture maker": "Ébéniste",
+    "role.Upholsterer": "Tapissier",
+    "role.Fabricator": "Fabricant de structures métalliques",
+    "role.Interior designer": "Décorateur d’intérieur",
+    "role.Landscaper": "Paysagiste",
+    "role.Water technician": "Technicien de l’eau",
+    "role.Teacher": "Enseignant",
+    "role.Primary school teacher": "Instituteur",
+    "role.Secondary school teacher": "Professeur du secondaire",
+    "role.Nursery teacher": "Enseignant de maternelle",
+    "role.Teaching assistant": "Assistant pédagogique",
+    "role.Tutor": "Tuteur",
+    "role.Lecturer": "Enseignant universitaire",
+    "role.Head teacher": "Directeur d’école",
+    "role.School administrator": "Administrateur scolaire",
+    "role.School librarian": "Bibliothécaire scolaire",
+    "role.Librarian": "Bibliothécaire",
+    "role.Trainer": "Formateur",
+    "role.Instructor": "Instructeur",
+    "role.Driving instructor": "Moniteur de conduite",
+    "role.Music teacher": "Professeur de musique",
+    "role.Language teacher": "Professeur de langues",
+    "role.Daycare attendant": "Employé de crèche",
+    "role.School bus attendant": "Accompagnateur de bus scolaire",
+    "role.Education officer": "Chargé de l’éducation",
+    "role.Researcher": "Chercheur",
+    "role.Early childhood educator": "Éducateur de la petite enfance",
+    "role.Special needs teacher": "Enseignant spécialisé",
+    "role.Principal": "Chef d’établissement",
+    "role.Receptionist": "Réceptionniste",
+    "role.Secretary": "Secrétaire",
+    "role.Personal assistant": "Assistant personnel",
+    "role.Executive assistant": "Assistant de direction",
+    "role.Office assistant": "Assistant de bureau",
+    "role.Office manager": "Responsable de bureau",
+    "role.Administrative assistant": "Assistant administratif",
+    "role.Data entry clerk": "Agent de saisie",
+    "role.Clerk": "Employé de bureau",
+    "role.Records officer": "Archiviste",
+    "role.Filing clerk": "Agent de classement",
+    "role.HR officer": "Chargé des ressources humaines",
+    "role.HR manager": "Responsable RH",
+    "role.Recruiter": "Recruteur",
+    "role.Talent acquisition officer": "Chargé du recrutement",
+    "role.Operations manager": "Responsable des opérations",
+    "role.Manager": "Responsable",
+    "role.General manager": "Directeur général",
+    "role.Project manager": "Chef de projet",
+    "role.Supervisor": "Superviseur",
+    "role.Team leader": "Chef d’équipe",
+    "role.Coordinator": "Coordinateur",
+    "role.Programme officer": "Chargé de programme",
+    "role.Monitoring and evaluation officer": "Chargé du suivi et de l’évaluation",
+    "role.Legal officer": "Juriste",
+    "role.Lawyer": "Avocat",
+    "role.Paralegal": "Assistant juridique",
+    "role.Notary": "Notaire",
+    "role.Translator": "Traducteur",
+    "role.Interpreter": "Interprète",
+    "role.Office cleaner": "Agent de nettoyage de bureaux",
+    "role.Messenger": "Coursier",
+    "role.Executive director": "Directeur exécutif",
+    "role.Business analyst": "Analyste métier",
+    "role.Chief executive": "Président-directeur général",
+    "role.Director": "Directeur",
+    "role.Farm worker": "Ouvrier agricole",
+    "role.Farm manager": "Chef d’exploitation agricole",
+    "role.Agronomist": "Agronome",
+    "role.Agricultural extension officer": "Conseiller agricole",
+    "role.Livestock keeper": "Éleveur",
+    "role.Dairy farmer": "Producteur laitier",
+    "role.Poultry attendant": "Employé avicole",
+    "role.Fish farmer": "Pisciculteur",
+    "role.Irrigation technician": "Technicien d’irrigation",
+    "role.Greenhouse worker": "Ouvrier serriste",
+    "role.Tea picker": "Cueilleur de thé",
+    "role.Coffee processor": "Agent de transformation du café",
+    "role.Forestry officer": "Agent forestier",
+    "role.Environmental officer": "Chargé de l’environnement",
+    "role.Park ranger": "Garde de parc",
+    "role.Beekeeper": "Apiculteur",
+    "role.Food processor": "Agent de transformation alimentaire",
+    "role.Quality controller": "Contrôleur qualité",
+    "role.Horticulturist": "Horticulteur",
+    "role.Veterinary officer": "Agent vétérinaire",
+    "role.Cooperative officer": "Chargé des coopératives",
+    "role.Production worker": "Agent de production",
+    "role.Factory worker": "Ouvrier d’usine",
+    "role.Production supervisor": "Superviseur de production",
+    "role.Quality control inspector": "Inspecteur qualité",
+    "role.Packer": "Emballeur",
+    "role.Packaging operator": "Opérateur de conditionnement",
+    "role.Assembler": "Monteur",
+    "role.Line leader": "Chef de ligne",
+    "role.Plant manager": "Directeur d’usine",
+    "role.Maintenance technician": "Technicien de maintenance",
+    "role.Industrial engineer": "Ingénieur industriel",
+    "role.Printer": "Imprimeur",
+    "role.Print operator": "Opérateur d’impression",
+    "role.Textile worker": "Ouvrier textile",
+    "role.Brewery operator": "Opérateur de brasserie",
+    "role.Bottling operator": "Opérateur d’embouteillage",
+    "role.Cement worker": "Ouvrier de cimenterie",
+    "role.Recycling worker": "Agent de recyclage",
+    "role.Machine technician": "Technicien de machines",
+    "role.Welder (factory)": "Soudeur industriel",
+    "role.Tour guide": "Guide touristique",
+    "role.Travel agent": "Agent de voyage",
+    "role.Reservation agent": "Agent de réservation",
+    "role.Ticketing agent": "Agent de billetterie",
+    "role.Safari guide": "Guide de safari",
+    "role.Driver guide": "Chauffeur-guide",
+    "role.Journalist": "Journaliste",
+    "role.Reporter": "Reporter",
+    "role.Presenter": "Présentateur",
+    "role.Radio presenter": "Animateur radio",
+    "role.TV producer": "Producteur TV",
+    "role.Camera operator": "Cadreur",
+    "role.Sound engineer": "Ingénieur du son",
+    "role.DJ": "DJ",
+    "role.MC": "Maître de cérémonie",
+    "role.Musician": "Musicien",
+    "role.Dancer": "Danseur",
+    "role.Actor": "Comédien",
+    "role.Artist": "Artiste",
+    "role.Sculptor": "Sculpteur",
+    "role.Makeup artist": "Maquilleur",
+    "role.Hairdresser": "Coiffeur",
+    "role.Barber": "Barbier",
+    "role.Beautician": "Esthéticien",
+    "role.Nail technician": "Prothésiste ongulaire",
+    "role.Masseuse": "Masseuse",
+    "role.Spa therapist": "Praticien de spa",
+    "role.Fashion designer": "Créateur de mode",
+    "role.Model": "Mannequin",
+    "role.Stylist": "Styliste",
+    "role.Florist": "Fleuriste",
+    "role.Event decorator": "Décorateur événementiel",
+    "role.Editor": "Rédacteur en chef",
+    "role.Producer": "Producteur",
+    "role.Voice-over artist": "Artiste voix off",
+    "role.Project officer": "Chargé de projet",
+    "role.Programme manager": "Responsable de programme",
+    "role.Field officer": "Agent de terrain",
+    "role.Community mobilizer": "Mobilisateur communautaire",
+    "role.Protection officer": "Chargé de protection",
+    "role.Humanitarian officer": "Agent humanitaire",
+    "role.Policy analyst": "Analyste des politiques",
+    "role.Grants officer": "Chargé des subventions",
+    "role.Fundraiser": "Collecteur de fonds",
+    "role.Volunteer coordinator": "Coordinateur des bénévoles",
+    "role.Local government officer": "Agent des collectivités locales",
+    "role.Customs officer": "Douanier",
+    "role.Immigration officer": "Agent d’immigration",
+    "role.Census enumerator": "Agent recenseur",
+    "role.Survey enumerator": "Enquêteur",
+    "role.Data collector": "Collecteur de données",
+    "role.Research assistant": "Assistant de recherche",
+    "role.Livelihoods officer": "Chargé des moyens de subsistance",
+    "role.Gender officer": "Chargé de l’égalité des genres",
+    "role.Electrical engineer": "Ingénieur électricien",
+    "role.Mechanical engineer": "Ingénieur mécanicien",
+    "role.Power technician": "Technicien en énergie",
+    "role.Lineman": "Monteur de lignes",
+    "role.Solar installer": "Installateur solaire",
+    "role.Meter reader": "Releveur de compteurs",
+    "role.Gas station attendant": "Employé de station-service",
+    "role.Fuel attendant": "Pompiste",
+    "role.Petroleum engineer": "Ingénieur pétrolier",
+    "role.Geologist": "Géologue",
+    "role.Miner": "Mineur",
+    "role.Drill operator": "Foreur",
+    "role.Safety officer": "Agent de sécurité au travail",
+    "role.HSE officer": "Responsable hygiène, sécurité et environnement",
+    "role.Environmental engineer": "Ingénieur en environnement",
+    "role.Water engineer": "Ingénieur hydraulicien",
+    "role.Biogas technician": "Technicien en biogaz",
+    "role.Real estate agent": "Agent immobilier",
+    "role.Property manager": "Gestionnaire immobilier",
+    "role.Caretaker": "Gardien d’immeuble",
+    "role.Estate manager": "Gestionnaire de domaine",
+    "role.Building supervisor": "Superviseur d’immeuble",
+    "role.Leasing agent": "Agent de location",
+    "role.Valuer": "Expert immobilier",
+    "role.Facility manager": "Responsable des installations",
+    "role.House broker": "Courtier immobilier",
+    "role.Landlord assistant": "Assistant du propriétaire",
+    "role.Football coach": "Entraîneur de football",
+    "role.Gym instructor": "Moniteur de fitness",
+    "role.Personal trainer": "Coach personnel",
+    "role.Referee": "Arbitre",
+    "role.Lifeguard": "Maître-nageur sauveteur",
+    "role.Sports manager": "Responsable sportif",
+    "role.Swimming instructor": "Moniteur de natation",
+    "role.Yoga instructor": "Professeur de yoga",
+    "role.Sports analyst": "Analyste sportif",
+    "role.Groundsman": "Agent d’entretien des terrains",
+    "role.Intern": "Stagiaire",
+    "role.Volunteer": "Bénévole",
+    "role.Apprentice": "Apprenti",
+    "role.Casual worker": "Travailleur occasionnel",
+    "role.Any available job": "Tout emploi disponible",
+    "ui.Kinds of work": "Métiers",
+    "ui.Fields": "Secteurs",
+    "ui.Employer services": "Services aux employeurs",
+    "ui.Build your team in Rwanda.": "Constituez votre équipe au Rwanda.",
+    "ui.Choose roles, set your requirements and send a brief to our recruitment team for review.": "Choisissez les métiers, précisez vos critères et envoyez votre demande à nos recruteurs.",
+    "ui.Create a hiring request ↓": "Créer une demande ↓",
+    "ui.Hiring toolkit": "Outils de recrutement",
+    "ui.Need help hiring?": "Besoin d’aide pour recruter ?",
+    "ui.We screen candidates and prepare a shortlist for you. Tell us about one position or a whole team.": "Nous présélectionnons les candidats. Décrivez le poste ou l’équipe que vous recherchez.",
+    "ui.Email us": "Écrivez-nous",
+    "ui.Find a role": "Chercher un métier",
+    "ui.No matching roles. Try a different name.": "Aucun métier trouvé. Essayez un autre nom.",
+    "ui.Contract": "Contrat",
+    "ui.Choose a type": "Choisir un type",
+    "ui.Full-time": "Temps plein",
+    "ui.Part-time": "Temps partiel",
+    "ui.Temporary": "Travail temporaire",
+    "ui.Internship": "Stage",
+    "ui.Pay and period": "Rémunération et périodicité",
+    "ui.Amount, currency and period": "Montant, devise et période",
+    "ui.Staff request": "Demande de personnel",
+    "ui.Copy request": "Copier la demande",
+    "ui.For example, Kigali Lodge": "Exemple, Kigali Lodge",
+    "ui.For example, Kimihurura, Kigali": "Exemple, Kimihurura, Kigali",
+    "ui.Shifts, languages, experience…": "Horaires, langues, expérience…",
+    "ui.Request copied.": "Demande copiée.",
+    "ui.Select the preview text to copy it manually.": "Sélectionnez le texte à copier.",
+    "ui.Your message will appear here as you choose roles.": "Votre message apparaîtra ici au fil de vos choix.",
+    "ui.All fields": "Tous les secteurs",
+    "ui.Previous cards": "Cartes précédentes",
+    "ui.Next cards": "Cartes suivantes",
+    "ui.Fields and roles": "Secteurs et métiers",
+    "ui.Main": "Navigation principale",
+    "ui.Urgent job vacancies": "Offres urgentes",
+    "ui.Who are you?": "Qui êtes-vous ?",
+    "ui.Elite Jobs Rwanda in numbers": "Elite Jobs Rwanda en chiffres",
+
+    "nav.home": "Accueil",
+    "nav.acct": "Mon compte",
+    "nav.status": "Ma candidature",
+    "directory": "Métiers recherchés",
+    "explore": "Explorer les métiers par secteur",
+    "intro": "Explorez les métiers et indiquez votre spécialité. Seules les offres publiées sont ouvertes aux candidatures.",
+    "learn": "Développez vos compétences",
+    "learnp": "Comparez les formations, les dates et les tarifs avant de choisir une session.",
+    "learnb": "Voir les formations",
+    "hire": "Recrutez pour votre équipe",
+    "hirep": "Précisez le poste, le lieu et les compétences. Notre équipe à Kigali vous aidera à trouver des candidats.",
+    "hireb": "Demander du personnel",
+    "allroles": "Tous les métiers",
+    "fields": "Voir les secteurs",
+    "viewrole": "Voir le métier",
+    "pause": "Pause",
+    "play": "Reprendre",
+    "noresult": "Aucun résultat. Modifiez votre recherche.",
+    "searchrole": "Rechercher un métier ou un secteur",
+    "interest": "Signaler mon intérêt",
+    "nofield": "Aucune offre dans ce secteur pour le moment.",
+    "asks": "Critères de recrutement",
+    "u.alljobs": "Toutes les offres",
+    "u.none": "Aucune offre actuellement.",
+    "field.hospitality": "Hôtellerie et restauration",
+    "desc.hospitality": "Préparer les repas, servir les clients et assurer les services hôteliers.",
+    "field.cleaning": "Entretien et services à domicile",
+    "desc.cleaning": "Entretenir les logements, les bureaux et les chambres.",
+    "field.security": "Sécurité et gardiennage",
+    "desc.security": "Contrôler les accès et veiller à la sécurité des personnes et des biens.",
+    "field.driving-logistics": "Transport et logistique",
+    "desc.driving-logistics": "Transporter des passagers, livrer des marchandises et gérer les stocks.",
+    "field.it-technology": "Informatique et assistance",
+    "desc.it-technology": "Développer des logiciels, gérer les réseaux et assister les utilisateurs.",
+    "field.finance": "Finance et comptabilité",
+    "desc.finance": "Gérer les paiements, tenir les comptes et préparer les bilans.",
+    "field.sales-marketing": "Vente et marketing",
+    "desc.sales-marketing": "Prospecter, gérer les ventes et promouvoir les produits.",
+    "field.health-care": "Santé et soins",
+    "desc.health-care": "Accompagner les patients, assurer les soins et aider les familles.",
+    "field.construction-trades": "Bâtiment et métiers techniques",
+    "desc.construction-trades": "Construire, rénover et installer les équipements des bâtiments.",
+    "field.education-childcare": "Éducation et garde d’enfants",
+    "desc.education-childcare": "Enseigner, accompagner les élèves et garder les enfants.",
+    "field.office-admin": "Administration et secrétariat",
+    "desc.office-admin": "Accueillir les visiteurs, classer les dossiers et coordonner le bureau.",
+    "field.agriculture-environment": "Agriculture et environnement",
+    "desc.agriculture-environment": "Cultiver, élever des animaux et préserver les ressources naturelles.",
+    "field.manufacturing": "Industrie et production",
+    "desc.manufacturing": "Conduire des machines, assembler des produits et contrôler leur qualité.",
+    "field.tourism-beauty-media": "Tourisme, beauté et médias",
+    "desc.tourism-beauty-media": "Guider les visiteurs, proposer des soins de beauté ou créer des contenus.",
+    "field.ngo-public": "Services publics et associatifs",
+    "desc.ngo-public": "Coordonner des projets locaux et accompagner les populations.",
+    "field.energy-mining": "Énergie et mines",
+    "desc.energy-mining": "Installer les réseaux électriques et entretenir les équipements miniers.",
+    "field.property": "Immobilier et gestion de sites",
+    "desc.property": "Gérer les bâtiments, organiser les visites et accompagner les locataires.",
+    "field.sports-fitness": "Sport et remise en forme",
+    "desc.sports-fitness": "Entraîner des équipes, animer des cours et gérer des installations.",
+    "field.other": "Autres spécialités",
+    "desc.other": "Découvrir les métiers transversaux et les spécialités complémentaires.",
+
     'bo.badge': 'Urgent', 'bo.apply': 'Postuler', 'bo.until': 'clôture le {d}', 'bo.banner': 'Ce poste recrute en urgence', 'bo.places': '{n} postes',
     'nav.training': 'Formations', 'tr.eye': 'Formations et cours', 'tr.h': 'Apprenez le métier. Trouvez l’emploi.', 'tr.p': 'Des cours courts et pratiques pour les métiers que les employeurs nous demandent. Inscrivez-vous en une minute — une personne de notre équipe vous appelle pour confirmer votre place.', 'tr.c1': 'Voir les cours', 'tr.now': 'Inscriptions ouvertes', 'tr.load': 'Chargement des cours…', 'tr.soon': 'De nouveaux cours se préparent', 'tr.soonp': 'Dites-nous ce que vous voulez apprendre. Nous vous appellerons dès qu’un cours ouvre.', 'tr.what': 'Que voulez-vous apprendre ?', 'tr.ok': 'Notre équipe peut m’appeler au sujet des cours.', 'tr.tell': 'Prévenez-moi quand un cours ouvre', 'tr.s1': 'Choisissez un cours', 'tr.s1p': 'Voyez ce que vous apprendrez, quand et où.', 'tr.s2': 'Inscrivez-vous', 'tr.s2p': 'Depuis votre compte, en moins d’une minute.', 'tr.s3': 'Nous vous appelons', 'tr.s3p': 'Notre équipe confirme votre place et répond à vos questions.', 'tr.s4': 'Apprenez et soyez embauché', 'tr.s4p': 'Terminez le cours ; nous vous proposons aux emplois qui le demandent.',
     'ab.c1': 'Voir les offres à l’étranger', 'ab.c2': 'Dites-nous où vous voulez travailler', 'ab.nowp': 'Chaque offre est un billet : où, combien, et quand elle ferme. Touchez-en une pour tout lire avant de postuler.', 'ab.nonep2': 'Les nouvelles offres à l’étranger apparaissent ici en premier. Dites-nous plus bas où vous aimeriez travailler : nous vous appelons quand une offre s’y ouvre.', 'ab.where2': 'Où vous pourriez travailler', 'ab.where2p': 'L’heure là-bas maintenant, la monnaie du salaire et la langue au travail. Touchez un pays pour voir ses offres.', 'ab.how': 'Comment ça marche', 'ab.howp': 'Les mêmes étapes qu’un emploi à Kigali — avec plus à préparer avant de partir.', 'ab.s1': 'Postulez ici', 'ab.s1p': 'Choisissez une offre à l’étranger et envoyez le court formulaire, avec vos photos.', 'ab.s2': 'Nous vous appelons', 'ab.s2p': 'Une personne de notre équipe vous appelle pour parler du poste et du pays.', 'ab.s3': 'Entretien', 'ab.s3p': 'Venez pour l’entretien à notre bureau, BK Arena, Kigali.', 'ab.s4': 'Préparez vos papiers', 'ab.s4p': 'Passeport, casier judiciaire, visite médicale — la liste est plus bas.', 'ab.s5': 'Lisez le contrat, puis partez', 'ab.s5p': 'Salaire, horaires, logement et billet écrits dans une langue que vous comprenez.', 'ab.real': 'Vraie offre ou arnaque ?', 'ab.realp': 'La plupart des offres à l’étranger sont vraies. Voici les signes qui les distinguent.', 'ab.okh': 'Une vraie offre', 'ab.ok1': 'Un contrat écrit avant de partir, dans une langue que vous comprenez', 'ab.ok2': 'Le nom complet et l’adresse de l’employeur, que vous pouvez vérifier', 'ab.ok3': 'Salaire, horaires, logement et billet par écrit', 'ab.ok4': 'Un visa de travail — pas un visa touriste — pour un emploi', 'ab.ok5': 'Vous gardez votre passeport', 'ab.noh': 'Signaux d’alarme', 'ab.no1': 'On vous demande de l’argent pour obtenir le poste', 'ab.no2': 'Seulement des promesses — pas de contrat', 'ab.no3': 'On vous dit de partir avec un visa touriste et de « régler le travail sur place »', 'ab.no4': 'Un salaire trop beau, et la pression pour partir vite', 'ab.no5': 'Quelqu’un veut garder votre passeport', 'ab.readyp2': 'Cochez chaque élément quand il est prêt. Vos coches restent sur ce téléphone.', 'ab.askh': 'Dites-nous où vous voulez travailler', 'ab.emph': 'Vous recrutez au Rwanda ?', 'ab.empp': 'Employeurs et agences à l’étranger : dites-nous les postes, le pays et le nombre de personnes. Nous trouvons, vérifions et faisons passer l’entretien aux candidats à Kigali.', 'ab.empm': 'Écrivez-nous', 
@@ -75,20 +1385,727 @@ const PATH_LANG = (location.pathname.match(/^\/(rw|fr)(?=\/)/) || [])[1];
 let lang = PATH_LANG || (LANGS.includes(store.get('ej-lang')) ? store.get('ej-lang') : 'en');
 if (PATH_LANG) store.set('ej-lang', PATH_LANG);
 // the address of a page in the current language (only pages that have a translated copy)
-const LOC_OK = /^\/((jobs|careers|guides|employers|contact|privacy)\/.*)?$/;
+const LOC_OK = /^\/(urgent\/|(jobs|training|abroad|account|join|me|status|saved|terms|careers|guides|employers|contact|privacy)\/.*)?$/;
 const bare = p => p.replace(/^\/(rw|fr)(?=\/)/, '') || '/';
 function loc(href) {
   const u = new URL(href, location.href); if (u.origin !== location.origin) return href;
   const p = bare(u.pathname); u.pathname = lang !== 'en' && LOC_OK.test(p) ? '/' + lang + p : p; return u.href;
 }
 const t = k => (lang !== 'en' && T[lang][k]) || EN[k] || k;
+// Approved translations are display-only. Never rewrite the underlying application values or feed.
+const COPY = {
+  "Level": ["Niveau","Urwego"],
+  "Where": ["Lieu","Aho akazi kari"],
+  "Type": ["Type","Ubwoko"],
+  "Tips": ["Conseils","Inama"],
+  "HOME PRIVATE CHEFF": ["Chef à domicile","Umutetsi wo mu rugo","Private chef"],
+  "SECURITY GUARD": ["Agent de sécurité","Umuzamu","Security guard"],
+  "DISC BANNER(DJ)": ["Disc-jockey (DJ)","Umuvangamiziki (DJ)","DJ"],
+  "WAITRESS": ["Serveuse","Umugaburirakazi","Waitress"],
+  "WAITER": ["Serveur","Umugaburira abakiliya","Waiter"],
+  "BARMAN": ["Barman","Umukozi wo mu kabari","Barman"],
+  "NANNY": ["Garde d’enfants","Umurezi w’abana","Nanny"],
+  "BLOCK MASONS": ["Maçons spécialisés en parpaings","Abafundi bubakisha amabuye ya sima","Block masons"],
+  "HEAD BARISTA & STAFF TRAINER": ["Chef barista et formateur du personnel","Umuyobozi w’abategura ikawa akaba n’umutoza w’abakozi","Head barista & staff trainer"],
+  "CONSTRUCTION WORKERS IN UAE": ["Ouvriers du bâtiment aux Émirats arabes unis","Abakozi b’ubwubatsi muri Leta Zunze Ubumwe z’Abarabu","Construction workers in the UAE"],
+  "AKAZI MURI QATAR": ["Emploi au Qatar","Akazi muri Qatar","Work in Qatar"],
+  "ACCOMODATION PROVIDED": ["Logement fourni","Uhabwa aho kuba","Accommodation provided"],
+  "NIGHT SHIFT": ["Travail de nuit","Akazi ka nijoro","Night shift"],
+  "LOUNGE BAR": ["Bar lounge","Akabari k’uruganiriro","Lounge bar"],
+  "FREE VISA FREE TICKET": ["Visa et billet gratuits","Viza n’itike ni ubuntu","Free visa and ticket"],
+  "FREE VISA FREE TICKET FREE ACCOMODATION FREE TRANSPORTATION": ["Visa, billet, logement et transport gratuits","Viza, itike, icumbi n’ingendo ni ubuntu","Free visa, ticket, accommodation and transport"],
+  "BRING PASSPORT FREE VISA FREE TICKETS": ["Apportez votre passeport. Visa et billets gratuits.","Zana pasiporo. Viza n’amatike ni ubuntu.","Bring your passport. Free visa and tickets."],
+  "BRING PASSPORT": ["Apportez votre passeport.","Zana pasiporo.","Bring your passport."],
+  "change language": ["changer de langue","hindura ururimi"],
+  "— change language": ["— changer de langue","— hindura ururimi"],
+  "Pause": ["Pause","Hagarika gato"],
+  "Vibration": ["Vibration","Kunyeganyega"],
+  "Position you are applying for *": ["Poste souhaité *","Umwanya usaba *"],
+  "Nothing like that in the list — type it below.": ["Aucun résultat. Saisissez le poste ci-dessous.","Nta wuwo tubonye. Wandike hasi."],
+  "Not in the list? Type your position": ["Poste absent de la liste ? Saisissez-le","Niba utawubonye, wandike hano"],
+  "Full name *": ["Nom complet *","Amazina yose *"],
+  "Phone *": ["Téléphone *","Telefoni *"],
+  "WhatsApp, if different": ["WhatsApp si différent","Nimero ya WhatsApp niba itandukanye"],
+  "Gender *": ["Sexe *","Igitsina *"],
+  "Female": ["Femme","Gore"],
+  "Male": ["Homme","Gabo"],
+  "Email, if you have one": ["Adresse e-mail si disponible","Imeyili niba uyifite"],
+  "National ID number": ["Numéro de carte d’identité","Nimero y’indangamuntu"],
+  "Year you were born": ["Année de naissance","Umwaka wavukiyeho"],
+  "Where you live (district, sector) *": ["Domicile (district, secteur) *","Aho utuye (akarere, umurenge) *"],
+  "I am already a member of Elite Jobs Rwanda": ["Je suis déjà membre d’Elite Jobs Rwanda","Ndi umunyamuryango wa Elite Jobs Rwanda"],
+  "Member number, if you know it": ["Numéro de membre si connu","Nimero y’umunyamuryango niba uyizi"],
+  "Experience in this kind of work *": ["Expérience dans ce domaine *","Uburambe muri aka kazi *"],
+  "Choose": ["Choisir","Hitamo"],
+  "None yet": ["Aucune","Nta bwo"],
+  "Less than 1 year": ["Moins d’un an","Munsi y’umwaka"],
+  "1–2 years": ["1 à 2 ans","Umwaka 1 kugeza kuri 2"],
+  "3–5 years": ["3 à 5 ans","Imyaka 3 kugeza kuri 5"],
+  "More than 5 years": ["Plus de 5 ans","Imyaka irenga 5"],
+  "Last place you worked": ["Dernier lieu de travail","Aho uheruka gukora"],
+  "Education": ["Études","Amashuri"],
+  "Primary": ["Primaire","Abanza"],
+  "Secondary": ["Secondaire","Ayisumbuye"],
+  "TVET or diploma": ["Formation technique ou diplôme","Amashuri y’imyuga cyangwa impamyabumenyi"],
+  "Bachelor's degree": ["Licence","Icyiciro cya kabiri cya kaminuza"],
+  "Other": ["Autres spécialités","Indi myuga"],
+  "When can you start? *": ["Quand pouvez-vous commencer ? *","Watangira ryari? *"],
+  "Today": ["Aujourd’hui","Uyu munsi"],
+  "Tomorrow": ["Demain","Ejo"],
+  "This week": ["Cette semaine","Iki cyumweru"],
+  "Next week": ["La semaine prochaine","Icyumweru gitaha"],
+  "Languages you speak": ["Langues parlées","Indimi uvuga"],
+  "Kinyarwanda": ["Kinyarwanda","Ikinyarwanda"],
+  "English": ["Anglais","Icyongereza"],
+  "French": ["Français","Igifaransa"],
+  "Swahili": ["Swahili","Igiswahili"],
+  "A few words about you": ["Parlez-nous de vous","Twiratire muri make"],
+  "A clear photo of you": ["Photo nette de vous","Ifoto yawe igaragara neza"],
+  "Your national ID (front)": ["Carte d’identité (recto)","Indangamuntu (imbere)"],
+  "Your national ID (back)": ["Carte d’identité (verso)","Indangamuntu (inyuma)"],
+  "Your CV": ["Votre CV","Umwirondoro wawe"],
+  "PDF, Word or a photo — up to 2 MB": ["PDF, Word ou photo de 2 Mo maximum","PDF, Word cyangwa ifoto itarengeje MB 2"],
+  "Diploma or certificate": ["Diplôme ou certificat","Impamyabumenyi cyangwa icyemezo"],
+  "I agree that Elite Jobs Rwanda uses these details and photos only to place me in this job.": ["J’accepte qu’Elite Jobs Rwanda utilise ces informations et photos uniquement pour ce recrutement.","Nemeye ko Elite Jobs Rwanda ikoresha aya makuru n’amafoto muri ubu busabe bw’akazi gusa."],
+  "Privacy": ["Confidentialité","Ibanga ry’amakuru"],
+  "Search jobs and pages": ["Rechercher des postes et des pages","Shakisha akazi n’impapuro"],
+  "to move,": ["pour naviguer,","kwimuka,"],
+  "to open,": ["pour ouvrir,","gufungura,"],
+  "to close": ["pour fermer","gufunga"],
+  "Turn on JavaScript to use your account.": ["Activez JavaScript pour accéder à votre compte.","Fungura JavaScript kugira ngo ukoreshe konti yawe."],
+  "Explore fields": ["Explorer les secteurs","Reba ibyiciro"],
+  "Turn on JavaScript to register.": ["Activez JavaScript pour vous inscrire.","Fungura JavaScript kugira ngo wiyandikishe."],
+  "Turn on JavaScript to use My Elite.": ["Activez JavaScript pour utiliser My Elite.","Fungura JavaScript kugira ngo ukoreshe My Elite."],
+  "Open now": ["Postes ouverts","Akazi gahari"],
+  "kinds of work": ["métiers","imyuga"],
+  "Kind of work": ["Métier","Umwuga"],
+  "Filter": ["Filtrer","Yungurura"],
+  "Copy": ["Copier","Koporora"],
+  "Urgent Hiring in Rwanda": ["Recrutement urgent au Rwanda","Akazi kihutirwa mu Rwanda"],
+  "Open jobs": ["Postes ouverts","Akazi gahari"],
+  "Back": ["Retour","Subira inyuma"],
+  "Next": ["Suivant","Komeza"],
+  "Submit": ["Envoyer","Ohereza"],
+  "Apply": ["Postuler","Saba akazi"],
+  "Save": ["Enregistrer","Bika"],
+  "Share": ["Partager","Sangiza"],
+  "Search": ["Rechercher","Shakisha"],
+  "Close": ["Fermer","Funga"],
+  "Menu": ["Menu","Ibikubiyemo"],
+  "Home": ["Accueil","Ahabanza"],
+  "Phone number": ["Numéro de téléphone","Nimero ya telefoni"],
+  "Password": ["Mot de passe","Ijambo ry’ibanga"],
+  "Email": ["E-mail","Imeyili"],
+  "Show password": ["Afficher le mot de passe","Erekana ijambo ry’ibanga"],
+  "Hide password": ["Masquer le mot de passe","Hisha ijambo ry’ibanga"],
+  "Forgot password?": ["Mot de passe oublié ?","Wibagiwe ijambo ry’ibanga?"],
+  "Continue with Google": ["Continuer avec Google","Komeza ukoresheje Google"],
+  "Sign in": ["Se connecter","Injira"],
+  "Create account": ["Créer un compte","Fungura konti"],
+  "This page explains what Elite Jobs Rwanda does with information you share with us when you look for work or hire staff.": ["Cette page explique comment Elite Jobs Rwanda utilise les données que vous partagez pour trouver un emploi ou recruter.","Hano turasobanura uko Elite Jobs Rwanda ikoresha amakuru mutanga mushaka akazi cyangwa abakozi."],
+  "What we collect": ["Données collectées","Amakuru dukusanya"],
+  "When you apply on this website": ["Lorsque vous postulez ici","Iyo usabye akazi hano"],
+  ", we receive what you type and upload in the application: your name, phone and WhatsApp numbers, email, gender, date of birth, national ID number, where you live and where you want to work, the shifts and days you can work, the salary you expect, your education and work experience, three photos of you, and, if you add them, your CV and a certificate. Short applications for urgent jobs ask for less: your name, phone, where you live, your experience, when you can start, photos and, for some jobs, a CV.": [", nous recevons les données et pièces envoyées (nom, téléphone, WhatsApp, e-mail, sexe, date de naissance, numéro d’identité, domicile, lieu de travail souhaité, disponibilités, salaire souhaité, études, expérience, trois photos, CV et certificat éventuels). Pour une candidature urgente simplifiée, nous demandons le nom, le téléphone, le domicile, l’expérience, la date de disponibilité, des photos et parfois un CV.",", twakira amazina, telefoni, WhatsApp, imeyili, igitsina, itariki y’amavuko, nimero y’indangamuntu, aho utuye n’aho ushaka gukorera, amasaha n’iminsi waboneka, umushahara wifuza, amashuri, uburambe, amafoto atatu, umwirondoro n’icyemezo iyo ubyongeyeho. Ku kazi kihutirwa dusaba amazina, telefoni, aho utuye, uburambe, igihe watangira, amafoto ndetse rimwe na rimwe umwirondoro."],
+  "When you leave your number, message us on WhatsApp, call or email": ["Lorsque vous laissez votre numéro ou nous contactez par WhatsApp, téléphone ou e-mail","Iyo udusigiye nimero cyangwa utwandikiye kuri WhatsApp, udutelefonnye cyangwa utwoherereje imeyili"],
+  ", we receive what you choose to send.": [", nous recevons ce que vous nous transmettez.",", twakira ibyo uhisemo kohereza."],
+  "Your photos": ["Vos photos","Amafoto yawe"],
+  "are checked for the camera details saved inside the file (for example the camera model and the date taken), and noted for the person who reviews your application. An edited, filtered, resized or compressed photo is not refused for that reason. A person always makes the final decision, and uploading a photo does not verify your identity.": ["sont examinées pour relever les données de l’appareil et la date de prise de vue. Ces indications sont communiquées à la personne qui traite votre dossier. Une retouche, un filtre, un redimensionnement ou une compression ne justifient pas à eux seuls un refus. Une personne décide toujours et la photo ne prouve pas votre identité.","agenzurwa harebwa ubwoko bwa kamera n’itariki yafatiweho kugira ngo usuzuma dosiye abimenye. Kuyatunganya, guhindura ingano cyangwa kuyagabanya ntibihagije ngo yangwe. Umuntu ni we ufata icyemezo kandi ifoto yonyine ntiyemeza uwo uri we."],
+  "On your device": ["Sur votre appareil","Ku gikoresho cyawe"],
+  ", this site remembers a few things only in your own browser: the jobs you already applied for, your language, light or dark look, the ticks on a job's \"Before you apply\" list, and the details you typed in an application, so your next application is filled in for you. These stay on your device and are not sent to us; clearing your browser's data for this site removes them.": [", le navigateur mémorise vos candidatures, la langue, le thème, les cases cochées avant de postuler et les informations permettant de préremplir votre prochaine demande. Ces copies restent locales. Effacez les données du site pour les supprimer.",", mushakisha ibika imirimo wasabye, ururimi, uburyo bwo kugaragaza urubuga, ibyo washyizeho akamenyetso n’amakuru azuzuza ubundi busabe. Izo kopi ntituzakira. Siba amakuru y’urubuga muri mushakisha kugira ngo azimangane."],
+  "Saved jobs": ["Offres enregistrées","Akazi wabitse"],
+  ", if you sign in, your saved jobs are stored on your account and sync across all your devices (phones, tablets, computers). On each device, saved jobs appear in My Elite → Saved. You can save or unsave jobs from any device, and the change is reflected everywhere you're signed in.": [", une fois connecté, vous retrouvez ces offres dans My Elite sur chaque appareil. Tout ajout ou retrait est synchronisé avec votre compte.",", iyo winjiye muri konti ubona akazi wabitse muri My Elite ku bikoresho byawe byose. Ibyo ubika cyangwa ukuramo bihinduka hose."],
+  "If you make an account": ["Si vous créez un compte","Iyo ufunguye konti"],
+  ", we keep your name, your phone number, your password (stored scrambled, so nobody, not even our staff, can read it), the details you add to your profile and the CV you make or upload. To prove the phone is yours, our office sends you a code by SMS; the website forgets the code once it is used. Your account shows how far your applications have gone; the website only receives the step (for example \"interview\"), never notes about you.": [", nous conservons votre nom, téléphone, mot de passe sous forme illisible, profil et CV. Notre bureau vérifie votre numéro par un code SMS supprimé après utilisation. Le site reçoit uniquement l’étape de recrutement, par exemple l’entretien, jamais les notes internes.",", tubika izina, telefoni, ijambo ry’ibanga mu buryo budasomeka, amakuru n’umwirondoro. Ibiro byacu byemeza telefoni bikoresheje kode ya SMS isibwa imaze gukoreshwa. Urubuga rwakira gusa aho ubusabe bugeze, urugero nko ku kiganiro, ntirwakira ibyo abakozi banditse kuri wowe."],
+  "Cookies.": ["Cookies.","Udufayili twa cookies."],
+  "When you sign in, the website sets one cookie that keeps you signed in. It is needed for the account to work and is removed when you sign out. This website does not use advertising trackers or advertising cookies. We count visits with Cloudflare Web Analytics, which does not use cookies and does not follow you to other sites.": ["Un cookie indispensable maintient votre session et disparaît à la déconnexion. Aucun suivi publicitaire. Cloudflare Web Analytics compte les visites sans cookies et sans suivi sur les autres sites.","Akafayili kamwe gatuma uguma muri konti kandi gasibwa usohotse. Nta gukurikirana kwamamaza. Cloudflare Web Analytics ibara abasura nta cookies kandi ntigukurikirana ku zindi mbuga."],
+  "Visit statistics.": ["Statistiques de visite.","Imibare y’abasura."],
+  "We count visits with Google Analytics in its privacy mode. Until you choose, it sets no cookies and sends Google only an anonymous signal that a page was visited (with the kind of device and the rough area), so nobody can be recognised; Google estimates the rest. The website asks once whether we may count your visits in full detail. If you tap Allow, Google Analytics also uses its own cookies to tell us how people move around the site and whether they come back. If you tap No thanks, it stays in privacy mode with no cookies. It never tells us who you are, Google's advertising features are switched off, and we never use it for ads.": ["Par défaut, Google Analytics fonctionne sans cookies et reçoit un signal anonyme de visite, le type d’appareil et la zone approximative. Google estime le reste. Nous demandons votre choix une fois. Avec votre accord, des cookies mesurent aussi le parcours et les retours. En cas de refus, le mode privé reste actif. Votre identité ne nous est jamais communiquée et la publicité est désactivée.","Google Analytics itangira nta cookies, ikakira ikimenyetso kitagaragaza umwirondoro, ubwoko bw’igikoresho n’agace muri rusange. Ibindi irabigereranya. Tubaza rimwe. Wemeye, cookies zifasha kureba uko usura urubuga n’uko ugaruka. Wanze, uburyo bw’ibanga burakomeza. Ntiduhabwa umwirondoro wawe kandi ntitubyamamarizaho."],
+  "Change my choice": ["Modifier mon choix","Hindura amahitamo yanjye"],
+  "Why we use it": ["Finalités","Impamvu tuyakoresha"],
+  "Only to find you work: to check your application, call you, arrange interviews, and share your details with an employer for a job you applied for. We do not sell your information.": ["Uniquement pour étudier votre candidature, vous appeler, organiser des entretiens et transmettre votre dossier à l’employeur concerné. Nous ne vendons pas vos données.","Ni ukugushakira akazi gusa, gusuzuma ubusabe, kuguhamagara, gutegura ibiganiro no guha amakuru umukoresha wasabyeho akazi. Ntiducuruza amakuru yawe."],
+  "Who can see it": ["Accès aux données","Abayabona"],
+  "Our staff, in our own internal system, each only as far as their role needs (for example, the people who call applicants or run interviews). Opening a CV or certificate, and downloading personal details, is recorded. Employers see your details only for the jobs you applied for.": ["Seul le personnel habilité selon sa fonction y accède. Toute ouverture de CV ou certificat et tout téléchargement de données personnelles sont enregistrés. Les employeurs voient uniquement les candidatures qui les concernent.","Abakozi bayabona hakurikijwe inshingano zabo. Gufungura umwirondoro cyangwa icyemezo no gukuramo amakuru bwite birandikwa. Umukoresha abona gusa amakuru y’abamusabye akazi."],
+  "Services we use": ["Services utilisés","Serivisi dukoresha"],
+  "The website runs on Cloudflare, which carries the pages and the applications to us. Job photos come from Pixabay and are kept on this website, so no other service is contacted to show them. If you allowed visit statistics, your browser also connects to Google Analytics. If you contact us on WhatsApp, WhatsApp's own terms apply to that chat.": ["Cloudflare héberge le site et transmet les candidatures. Les photos Pixabay sont hébergées ici. Avec votre accord, le navigateur se connecte aussi à Google Analytics. Les conditions de WhatsApp régissent vos échanges sur WhatsApp.","Cloudflare yakira urubuga kandi ikatugezaho ubusabe. Amafoto ya Pixabay tuyabika hano. Iyo wemeye, mushakisha ihuza na Google Analytics. Amategeko ya WhatsApp akurikizwa mu biganiro bihakorerwa."],
+  "How long we keep it": ["Durée de conservation","Igihe tubika amakuru"],
+  "We keep your application in our records so we can contact you about this and future jobs. Ask us at any time to see, correct or delete what we hold about you, and we will. You can also delete your website account yourself, in My Elite → Me.": ["Nous conservons votre dossier pour vous contacter pour ce poste et de futurs emplois. À tout moment, demandez à consulter, rectifier ou supprimer vos données. Vous pouvez supprimer votre compte dans My Elite.","Tubika ubusabe kugira ngo tuguhamagare kuri aka kazi cyangwa akandi. Wasaba kureba, gukosora cyangwa gusiba amakuru yawe igihe cyose. Nawe wasiba konti muri My Elite."],
+  "Every application needs a website account. Your account keeps a short list of the applications you sent from it (the job, the date and your reference — not your photos, ID number or answers) so you can follow them in My Elite. The list lasts as long as your account; you can download it, or delete it together with your account, in My Elite → Me.": ["Un compte est requis pour postuler. My Elite conserve le poste, la date et la référence, sans photo, numéro d’identité ni réponses. Vous pouvez télécharger cette liste ou la supprimer avec votre compte.","Gusaba akazi bisaba konti. My Elite ibika umwanya, itariki na nimero y’ubusabe gusa, nta mafoto, nimero y’indangamuntu cyangwa ibisubizo. Urutonde rumara igihe konti imara. Warukurura cyangwa ukarusibana na konti."],
+  "Your rights": ["Vos droits","Uburenganzira bwawe"],
+  "Under Rwanda's law on the protection of personal data and privacy (Law No. 058/2021), you can ask to access, correct or delete your personal data, or object to how it is used. Email": ["La loi rwandaise nº 058/2021 vous permet de consulter, corriger ou supprimer vos données personnelles et de vous opposer à leur utilisation. Écrivez à","Itegeko ry’u Rwanda nº 058/2021 rikwemerera kureba, gukosora cyangwa gusiba amakuru yawe no kwanga uko akoreshwa. Andikira"],
+  "or call us.": ["ou appelez-nous.","cyangwa uduhamagare."],
+  "Terms of use": ["Conditions d’utilisation","Amabwiriza yo gukoresha urubuga"],
+  "These terms explain how Elite Jobs Rwanda works with the people who use this website: people looking for work and businesses looking for staff. By using the website you agree to them. If something here is unclear, call or write to us before you go on.": ["Ces conditions régissent vos relations avec Elite Jobs Rwanda, que vous cherchiez du travail ou du personnel. En utilisant ce site, vous les acceptez. En cas de doute, contactez-nous avant de continuer.","Aya mabwiriza agenga imikoranire ya Elite Jobs Rwanda n’abashaka akazi cyangwa abakozi. Iyo ukoresheje urubuga uba uyemeye. Niba hari icyo udasobanukiwe, tubaze mbere yo gukomeza."],
+  "Who we are": ["Qui sommes-nous ?","Abo turi bo"],
+  "Elite Jobs Rwanda is a recruitment agency in Kigali, Rwanda. We find work for job seekers and find staff for employers. Our office is at BK Arena, Kigali. You can reach us at": ["Elite Jobs Rwanda est une agence de recrutement à Kigali au Rwanda. Nous aidons les candidats et les employeurs à se rencontrer. Notre bureau se trouve à BK Arena, Kigali. Contactez-nous au","Elite Jobs Rwanda ni ikigo gihuza abashaka akazi n’abakoresha i Kigali mu Rwanda. Dukorera muri BK Arena, Kigali. Waduhamagara kuri"],
+  "Looking for work": ["Recherche d’emploi","Gushaka akazi"],
+  "Give true details. Your name, phone number, experience and documents must be your own and correct. Photos must be clear photos of you, not of another person, not an ID card or document and not a screenshot.": ["Donnez vos propres coordonnées, expériences et documents exacts. Envoyez des photos nettes de vous, sans capture d’écran, document ou photo d’un tiers.","Tanga amazina, telefoni, uburambe n’ibyangombwa byawe by’ukuri. Ohereza amafoto yawe agaragara neza, atari ay’undi, ay’ibyangombwa cyangwa ayafashwe kuri ekara."],
+  "We check what you send. If details are false, we can stop the application and close the account.": ["Nous vérifions vos informations. Toute fausse déclaration peut entraîner le rejet de la candidature et la fermeture du compte.","Turagenzura. Amakuru y’ibinyoma ashobora gutuma duhagarika ubusabe tugafunga konti."],
+  "Applying does not promise you a job. We call the people who fit, arrange interviews, and the employer makes the final choice.": ["Postuler ne garantit pas un emploi. Nous contactons les profils adaptés et organisons les entretiens. L’employeur décide.","Gusaba akazi ntibivuga ko ukabonye. Duhamagara abujuje ibisabwa tugategura ibiganiro. Umukoresha ni we uhitamo."],
+  "We may limit how many applications one person can send, so every application gets real attention. If you reach the limit, the website tells you, and our office explains what you can do.": ["Nous pouvons limiter le nombre de candidatures pour examiner chacune avec soin. Le site vous prévient et notre bureau vous indique les options.","Dushobora kugena umubare w’ubusabe kugira ngo buri dosiye isuzumwe neza. Urubuga rurakumenyesha, ibiro byacu bikakubwira icyo wakora."],
+  "Be on time for interviews we arrange, or tell us early if you cannot come.": ["Soyez à l’heure aux entretiens ou prévenez-nous à l’avance en cas d’empêchement.","Gerera ku gihe ku kiganiro cyangwa utumenyeshe hakiri kare niba utazaza."],
+  "Your account": ["Votre compte","Konti yawe"],
+  "One account per person, made with your own phone number.": ["Un seul compte par personne, avec votre propre numéro.","Umuntu agira konti imwe akoresheje nimero ye."],
+  "Keep your password to yourself. Nobody from Elite Jobs Rwanda will ever ask for it or for your SMS code.": ["Gardez votre mot de passe secret. Nous ne demanderons jamais votre mot de passe ni votre code SMS.","Gumana ijambo ry’ibanga. Nta mukozi uzagusaba iryo jambo cyangwa kode ya SMS."],
+  "Nobody may enter or use another person's account.": ["Il est interdit d’utiliser le compte d’autrui.","Birabujijwe kwinjira cyangwa gukoresha konti y’undi."],
+  "Every application needs an account. Each one you send is kept on your account so you can follow it in My Elite → Journey: only the job, the date and your reference — never your photos, ID number or answers, which go to our team as before.": ["Chaque candidature exige un compte. My Elite conserve uniquement le poste, la date et la référence pour le suivi. Photos, numéro d’identité et réponses sont transmis à notre équipe séparément.","Buri busabe busaba konti. My Elite ibika umwanya, itariki na nimero y’ubusabe kugira ngo ubukurikirane. Amafoto, indangamuntu n’ibisubizo bihabwa abakozi bacu ukwabyo."],
+  "That list stays as long as your account. In My Elite → Me you can download everything your account holds, sign out of every phone at once, or delete your account; deleting removes the list too.": ["La liste dure autant que le compte. Dans My Elite, téléchargez vos données, déconnectez tous vos appareils ou supprimez le compte et sa liste.","Urutonde rumara igihe konti imara. Muri My Elite, kura amakuru yawe kuri konti, sohoka ku bikoresho byose cyangwa usibe konti n’urutonde."],
+  "You can delete your account at any time in My Elite → Me.": ["Vous pouvez supprimer votre compte à tout moment depuis My Elite.","Wasiba konti igihe cyose muri My Elite."],
+  "Hiring staff": ["Recrutement","Gushaka abakozi"],
+  "Jobs you ask us to fill must be real, legal and paid as agreed with the person you hire.": ["Les postes doivent être réels, légaux et rémunérés selon votre accord avec la personne recrutée.","Akazi kagomba kubaho, kubahiriza amategeko no guhemberwa nk’uko mwabyumvikanyeho."],
+  "Use the details of the people we send you only to hire for that job. Do not share them or use them for anything else.": ["Utilisez les coordonnées fournies uniquement pour ce recrutement. Ne les communiquez à personne.","Koresha amakuru y’abakandida kuri uwo mwanya gusa. Ntuyasangize abandi."],
+  "We agree the details of our service with each employer before we start.": ["Nous convenons des modalités avec chaque employeur avant de commencer.","Twumvikana na buri mukoresha mbere yo gutangira."],
+  "Not allowed": ["Interdictions","Ibibujijwe"],
+  "Posting or sending fake jobs or fake applications.": ["Publier ou envoyer de fausses offres ou candidatures.","Gutanga cyangwa kohereza akazi cyangwa ubusabe by’ibinyoma."],
+  "Copying the website's job lists or people's details with programs, or trying to break into the website.": ["Extraire les offres ou les données personnelles par programme ou tenter de pénétrer dans le site.","Gukoresha porogaramu zikoporora akazi cyangwa amakuru bwite cyangwa kugerageza kwinjirira urubuga."],
+  "Using the Elite Jobs Rwanda name to ask anyone for money. We never ask for money through a phone number or account that is not on this website. If someone does, tell us.": ["Demander de l’argent au nom d’Elite Jobs Rwanda. Nous ne demandons jamais de paiement sur un numéro ou compte absent du site. Signalez-nous toute demande de ce genre.","Gusaba amafaranga mu izina rya Elite Jobs Rwanda. Ntituyasaba kuri nimero cyangwa konti itari ku rubuga. Tubimenyeshe niba bibaye."],
+  "The website": ["Le site","Urubuga"],
+  "We work to keep the jobs and information on this website correct and up to date, but a job can close or change before we update it. The Elite Jobs Rwanda name, logo and the words and pictures we made belong to us; job photos come from Pixabay under the Pixabay Content License.": ["Nous veillons à l’exactitude des offres, mais elles peuvent changer ou se clôturer avant leur mise à jour. Notre nom, logo, textes et créations visuelles nous appartiennent. Les photos des métiers relèvent de la licence de contenu Pixabay.","Duharanira amakuru y’ukuri ariko akazi gashobora guhinduka cyangwa gufungwa mbere y’uko tuvugurura urubuga. Izina, ikirango, inyandiko n’amashusho twakoze ni ibyacu. Amafoto y’imyuga agengwa n’uruhushya rwa Pixabay."],
+  "Your information": ["Vos données","Amakuru yawe"],
+  "How we collect and protect your information is explained on our": ["Pour savoir comment nous recueillons et protégeons vos données, consultez notre","Uko dukusanya kandi tukarinda amakuru yawe bisobanurwa kuri"],
+  "page.": [".","."],
+  "Changes and law": ["Modifications et droit applicable","Impinduka n’amategeko"],
+  "We may update these terms; the date below shows the latest version. These terms follow the laws of Rwanda.": ["Ces conditions peuvent évoluer. La date ci-dessous indique la dernière version. Le droit rwandais s’applique.","Aya mabwiriza ashobora guhinduka. Itariki iri hasi yerekana igihe aheruka kuvugururwa. Agengwa n’amategeko y’u Rwanda."],
+  "Hospitality": ["Hôtellerie","Ubwakiranyi"],
+  "Make and serve drinks at hotel and venue bars in Kigali.": ["Préparer et servir des boissons dans les hôtels et bars de Kigali.","Gutegura no gutanga ibinyobwa mu mahoteri n’utubari i Kigali."],
+  "Run the counter at busy bars: serving, restocking and keeping it clean.": ["Servir au bar, renouveler le stock et nettoyer le comptoir.","Gutanga ibinyobwa, kuzuza ububiko no gusukura aho bakirira abakiliya."],
+  "Welcome guests, take orders and serve tables in restaurants and hotels.": ["Accueillir et servir les clients des hôtels et restaurants.","Kwakira no kugaburira abakiliya mu mahoteri na resitora."],
+  "Look after diners from welcome to bill in restaurants and hotels.": ["Accompagner les clients de l’accueil à l’addition.","Kwakira abakiliya, kubagaburira no kubishyuriza."],
+  "Counterlady": ["Employée de comptoir","Umukozi wo kwakira abakiliya kuri kontwari"],
+  "Serve customers at the counter, handle orders and keep it organised.": ["Accueillir les clients et gérer les commandes au comptoir.","Kwakira abakiliya n’ibyo batumiza kuri kontwari."],
+  "Office": ["Administration","Ibiro"],
+  "Handle payments on the till, balance the register and give receipts.": ["Encaisser, délivrer les reçus et vérifier la caisse.","Kwakira ubwishyu, gutanga inyemezabwishyu no kugenzura isanduku."],
+  "Welcome visitors, answer calls and manage appointments.": ["Accueillir les visiteurs, répondre au téléphone et gérer les rendez-vous.","Kwakira abashyitsi, kwitaba telefoni no gutegura gahunda."],
+  "Lead a team, keep service standards high and meet business goals.": ["Diriger une équipe et atteindre les objectifs de qualité.","Kuyobora itsinda no kugera ku ntego z’ubuziranenge."],
+  "Run a shift: organise the team, check quality and handle issues.": ["Organiser les équipes, contrôler la qualité et résoudre les problèmes.","Gahunda y’abakozi, kugenzura ubuziranenge no gukemura ibibazo."],
+  "Type and update company records accurately and digitise files.": ["Saisir, actualiser et numériser les dossiers.","Kwinjiza no kuvugurura amakuru no kubika inyandiko mu ikoranabuhanga."],
+  "Sales & transport": ["Vente et transport","Ubucuruzi n’ubwikorezi"],
+  "Find new customers, present services and close deals.": ["Prospecter, présenter les services et conclure des ventes.","Gushaka abakiliya, gusobanura serivisi no kugurisha."],
+  "Drive company clients and goods safely and on time.": ["Transporter les clients et les marchandises en toute sécurité et à temps.","Gutwara abakiliya n’ibicuruzwa neza kandi ku gihe."],
+  "Free hiring toolkit": ["Outils gratuits de recrutement","Ibikoresho by’ubuntu byo gushaka abakozi"],
+  "Ready job descriptions for the roles we fill most in Rwanda, and plain answers to hiring words. Free to copy and use.": ["Fiches de poste et définitions utiles au recrutement au Rwanda, à copier librement.","Inshingano n’amagambo akoreshwa mu gushaka abakozi mu Rwanda. Byandukure ku buntu."],
+  "Job descriptions": ["Fiches de poste","Inshingano z’akazi"],
+  "Keep the home clean and tidy: rooms, kitchen, laundry and ironing. Some cooking on request.": ["Entretenir la maison, la cuisine et le linge. Repasser et cuisiner sur demande.","Gusukura inzu n’igikoni, kumesa, gutera ipasi no guteka bibaye ngombwa."],
+  "Honest and discreet": ["Honnêteté et discrétion","Ubunyangamugayo no kubika ibanga"],
+  "Experience in a home or hotel": ["Expérience en maison ou hôtel","Uburambe mu rugo cyangwa hoteli"],
+  "Can follow a weekly routine": ["Respect du programme hebdomadaire","Kubahiriza gahunda y’icyumweru"],
+  "Drive the employer and family safely, keep the car clean and logged, plan routes and run errands.": ["Conduire la famille, entretenir le véhicule, tenir le carnet de bord et faire les courses.","Gutwara umuryango, kwita ku modoka, kwandika ingendo no guhahira urugo."],
+  "Valid driving licence for the vehicle": ["Permis valide et adapté","Uruhushya rwo gutwara rukwiye"],
+  "Clean driving record": ["Bon dossier de conduite","Amateka meza mu gutwara"],
+  "Knows Kigali's roads": ["Connaissance des routes de Kigali","Kumenya imihanda ya Kigali"],
+  "Waiter / waitress": ["Serveur ou serveuse","Umukozi ushinzwe kugaburira abakiliya"],
+  "Welcome guests, take orders, serve food and drinks, and keep tables and the bill accurate.": ["Accueillir les clients, prendre les commandes, servir et nettoyer les tables.","Kwakira abakiliya, gufata ibyo batumiza, kubagaburira no gusukura ameza."],
+  "Friendly and quick": ["Amabilité et rapidité","Urugwiro n’umuvuduko"],
+  "English and Kinyarwanda": ["Anglais et kinyarwanda","Icyongereza n’Ikinyarwanda"],
+  "Restaurant or hotel experience a plus": ["Expérience en restauration appréciée","Uburambe muri resitora ni akarusho"],
+  "Protect the premises and people, control who enters, patrol and write the daily log.": ["Protéger les lieux et les personnes, contrôler les entrées, patrouiller et rendre compte.","Kurinda abantu n’inyubako, kugenzura abinjira, gukora amarondo no gutanga raporo."],
+  "Calm and alert": ["Calme et vigilance","Gutuza no kuba maso"],
+  "Training or past security work": ["Formation ou expérience en sécurité","Amahugurwa cyangwa uburambe mu kurinda umutekano"],
+  "Can work night shifts": ["Disponible la nuit","Gukora nijoro"],
+  "Welcome visitors, answer calls and messages, keep the diary and the front desk in order.": ["Accueillir les visiteurs, répondre aux appels et messages et gérer l’agenda.","Kwakira abantu, kwitaba telefoni, gusubiza ubutumwa no gutegura gahunda."],
+  "Clear spoken English": ["Anglais oral clair","Kuvuga Icyongereza neza"],
+  "Basic computer use": ["Bases en informatique","Ubumenyi bw’ibanze kuri mudasobwa"],
+  "Well organised": ["Sens de l’organisation","Gukora kuri gahunda"],
+  "Take payments in cash and mobile money, give receipts, and balance the till at the end of the day.": ["Encaisser en espèces et par téléphone, fournir des reçus et vérifier le solde.","Kwakira ubwishyu mu ntoki no kuri telefoni, gutanga inyemezabwishyu no kubara amafaranga."],
+  "Good with numbers": ["Aisance avec les chiffres","Kumenya kubara"],
+  "Trustworthy": ["Digne de confiance","Kwizerwa"],
+  "Past cashier work a plus": ["Expérience en caisse appréciée","Uburambe mu kwakira ubwishyu ni akarusho"],
+  "Prepare meals to the menu and hygiene rules, manage stock and keep the kitchen clean.": ["Préparer les plats, respecter l’hygiène et gérer les stocks.","Gutegura amafunguro, kugira isuku no gucunga ububiko."],
+  "Knows Rwandan and international dishes": ["Cuisine rwandaise et internationale","Guteka iby’iwacu n’ibyo mu mahanga"],
+  "Food hygiene habits": ["Hygiène alimentaire","Isuku y’ibiribwa"],
+  "Works fast under pressure": ["Rapidité sous pression","Kwihuta iyo akazi ari kenshi"],
+  "Hiring words, in plain language": ["Lexique du recrutement","Amagambo yo mu ishakisha ry’abakozi"],
+  "Job description": ["Fiche de poste","Ibisobanuro by’akazi"],
+  "A short text that says what the person will do, where, the hours and the pay. The clearer it is, the better the people who apply.": ["Résumé des missions, du lieu, des horaires et des compétences requises.","Inshamake y’inshingano, aho gukorera, amasaha n’ubumenyi busabwa."],
+  "Shortlist": ["Présélection","Urutonde rw’abatoranyijwe"],
+  "The few people, out of everyone who applied, who fit best and are invited to an interview.": ["Candidats dont le profil correspond le mieux au poste.","Abasaba akazi bujuje ibisabwa kurusha abandi."],
+  "Probation": ["Période d’essai","Igihe cy’igerageza"],
+  "A first period of work during which employer and worker check the job suits them. Its length is set in the contract within the limits of Rwanda's labour law.": ["Période initiale durant laquelle les deux parties évaluent leur collaboration.","Igihe cya mbere umukozi n’umukoresha basuzuma imikoranire yabo."],
+  "Employment contract": ["Contrat de travail","Amasezerano y’akazi"],
+  "The written agreement between employer and worker: job, pay, hours, leave and how either side can end it.": ["Accord écrit précisant les tâches, le salaire, les horaires et les conditions.","Inyandiko yumvikanisha akazi, umushahara, amasaha n’amabwiriza."],
+  "Notice period": ["Préavis","Integuza"],
+  "The time one side must give the other before ending the contract, as written in the contract and the law.": ["Délai à respecter avant de mettre fin au contrat.","Igihe cyo kumenyesha undi mbere yo gusesa amasezerano."],
+  "Rwanda Social Security Board. Employers register their workers and pay social security contributions. Check current rates with RSSB.": ["Office rwandais de sécurité sociale. Les employeurs y déclarent les travailleurs et versent les cotisations.","Urwego rw’Ubwiteganyirize mu Rwanda. Abakoresha bandikisha abakozi bakanatanga imisanzu."],
+  "Replacement guarantee": ["Garantie de remplacement","Ingwate yo gusimbuza umukozi"],
+  "A promise from the agency to find a new person, at no extra fee, if the person placed leaves within an agreed time.": ["Engagement de trouver un remplaçant sans frais supplémentaires selon les conditions convenues.","Isezerano ryo gushaka umusimbura nta yandi mafaranga hakurikijwe amasezerano."],
+  "Reference check": ["Vérification des références","Kugenzura amakuru y’akazi ka mbere"],
+  "A call to a past employer to confirm what the person told us about their work.": ["Appel à un ancien employeur pour confirmer l’expérience déclarée.","Guhamagara uwahoze akoresha umukandida ngo yemeze amakuru yatanze."],
+  "Rules on contracts, probation and contributions come from Rwanda's labour law and RSSB. For the exact numbers, check the official sources or ask us.": ["Pour les contrats, les périodes d’essai et les cotisations, consultez la législation rwandaise du travail et les publications officielles du RSSB.","Ku masezerano, igerageza n’imisanzu, reba amategeko y’umurimo mu Rwanda n’amakuru yemewe ya RSSB."],
+  "Ask us to hire for you": ["Confiez-nous votre recrutement","Dusabe kugushakira abakozi"],
+  "Hospitality in Kigali": ["Hôtellerie à Kigali","Ubwakiranyi i Kigali"],
+  "You serve drinks quickly at busy bars, keep the counter clean and help with stock. A good fit if you like a fast pace and working as a team.": ["Servir rapidement au bar, nettoyer le comptoir et renouveler le stock.","Gutanga ibinyobwa vuba, gusukura kontwari no kuzuza ububiko."],
+  "Experience in a busy bar": ["Expérience dans un bar fréquenté","Uburambe mu kabari gafite abakiliya benshi"],
+  "Knows how drinks are prepared": ["Préparation des boissons","Gutegura ibinyobwa"],
+  "Works well in a team": ["Esprit d’équipe","Gukorana n’abandi"],
+  "Open the bar and restock fridges and shelves": ["Ouvrir le bar, garnir réfrigérateurs et rayons","Gufungura akabari no kuzuza firigo n’utubati"],
+  "Serve drinks quickly during busy hours": ["Servir rapidement aux heures de pointe","Kwihutisha serivisi mu masaha y’akazi kenshi"],
+  "Take payments or pass orders to the cashier": ["Encaisser ou transmettre la commande à la caisse","Kwakira ubwishyu cyangwa kumenyesha ushinzwe kwishyuza"],
+  "Clean the counter and close the bar": ["Nettoyer et fermer le bar","Gusukura no gufunga akabari"],
+  "Responsibilities": ["Responsabilités","Inshingano"],
+  "Prepare and serve drinks to the bar’s standard": ["Préparer les boissons selon les normes du bar","Gutegura ibinyobwa hakurikijwe amabwiriza"],
+  "Take orders and payments accurately": ["Enregistrer commandes et paiements sans erreur","Kwandika neza ibyatumijwe n’ubwishyu"],
+  "Keep the bar, glasses and tools clean": ["Nettoyer le bar, les verres et le matériel","Gusukura akabari, ibirahure n’ibikoresho"],
+  "Restock drinks, ice and supplies": ["Renouveler boissons, glaçons et fournitures","Kongera ibinyobwa, barafu n’ibikoresho"],
+  "Check customers’ age and refuse service politely when needed": ["Contrôler l’âge et refuser poliment si nécessaire","Kugenzura imyaka no kwanga gutanga inzoga mu kinyabupfura bibaye ngombwa"],
+  "Help count stock at opening and closing": ["Participer à l’inventaire à l’ouverture et à la fermeture","Kubara ibiri mu bubiko mu gutangira no gusoza"],
+  "Requirements": ["Critères","Ibisabwa"],
+  "Must have": ["Indispensable","Iby’ingenzi"],
+  "Honest and careful with money and stock": ["Honnêteté et rigueur en caisse et en stock","Kuba inyangamugayo mu gucunga amafaranga n’ibicuruzwa"],
+  "Friendly and calm in a busy bar": ["Amabilité et calme en période d’affluence","Kugira urugwiro no gutuza iyo abantu ari benshi"],
+  "Able to work evenings and weekends": ["Disponibilité le soir et le week-end","Kuboneka nimugoroba no mu mpera z’icyumweru"],
+  "Nice to have": ["Atouts","Iby’inyongera"],
+  "Bar or café experience": ["Expérience en bar ou café","Uburambe mu kabari cyangwa muri kafe"],
+  "Knowledge of drinks, coffee or cocktails": ["Connaissance des boissons, cafés ou cocktails","Kumenya ibinyobwa, ikawa cyangwa imvange z’ibinyobwa"],
+  "Basic English": ["Notions d’anglais","Icyongereza cy’ibanze"],
+  "Qualifications": ["Qualifications","Amashuri n’impamyabumenyi"],
+  "No diploma usually needed. A bar or barista course is a plus.": ["Un diplôme est rarement exigé. Une formation de barman ou barista est un atout.","Akenshi nta mpamyabumenyi isabwa. Amahugurwa yo gutegura ibinyobwa cyangwa ikawa ni akarusho."],
+  "Skills": ["Compétences","Ubumenyi"],
+  "Drink preparation": ["Préparation de boissons","Gutegura ibinyobwa"],
+  "Cash handling": ["Gestion des espèces","Gucunga amafaranga"],
+  "Speed and accuracy": ["Rapidité et précision","Kwihuta no kudakosa"],
+  "Cleanliness": ["Propreté","Isuku"],
+  "Conversation with customers": ["Échanges avec la clientèle","Kuganira n’abakiliya"],
+  "Working conditions": ["Conditions de travail","Uko akazi gakorwa"],
+  "Shift work, often evenings and weekends": ["Horaires alternés, souvent le soir et le week-end","Gusimburana, cyane cyane nimugoroba no mu mpera z’icyumweru"],
+  "On your feet most of the time": ["Travail généralement debout","Gukora uhagaze igihe kirekire"],
+  "Uniform or dress code is common": ["Tenue de travail souvent imposée","Akenshi hari imyambaro yabugenewe"],
+  "Interview prep": ["Préparer l’entretien","Gutegura ikiganiro"],
+  "Questions employers often ask for this job — tap one for a tip.": ["Sélectionnez une question fréquente pour voir un conseil.","Hitamo ikibazo gikunze kubazwa ubone inama."],
+  "A customer has had too much to drink and wants more. What do you do?": ["Que faire si un client ivre demande encore à boire ?","Umukiliya wasinze asabye izindi nzoga wabigenza ute?"],
+  "Refuse politely, offer water, and call a supervisor or security if needed.": ["Refusez poliment, proposez de l’eau et appelez un responsable si nécessaire.","Byange mu kinyabupfura, muhe amazi kandi witabaze umuyobozi bibaye ngombwa."],
+  "How do you avoid mistakes with money?": ["Comment éviter les erreurs de caisse ?","Wirinda ute amakosa mu kwishyuza?"],
+  "Count change back, keep the till tidy, never leave it open.": ["Recompter la monnaie et garder la caisse rangée et fermée.","Ongera ubare amafaranga y’igaruriro, utunganye isanduku kandi uyifunge."],
+  "What drinks can you prepare?": ["Quelles boissons savez-vous préparer ?","Ni ibihe binyobwa uzi gutegura?"],
+  "Be honest about what you know and that you learn fast.": ["Répondez honnêtement et indiquez votre capacité à apprendre.","Vuga ibyo uzi neza n’uko wiga vuba."],
+  "Arrive 10–15 minutes early": ["Arrivez 10 à 15 minutes en avance","Hagera hasigaye iminota 10 kugeza kuri 15"],
+  "Turn your phone off during the interview": ["Éteignez le téléphone pendant l’entretien","Zimya telefoni mu kiganiro"],
+  "Answer with real examples from your past work": ["Donnez des exemples vécus au travail","Tanga ingero z’ibyakubayeho mu kazi"],
+  "Ask one good question at the end, for example about the shifts or training": ["Terminez par une question sur les horaires par exemple","Soza ubaza ikibazo nko ku masaha y’akazi"],
+  "What to wear": ["Tenue conseillée","Imyambaro ikwiye"],
+  "Clean, simple clothes; closed shoes; neat hair.": ["Tenue simple et propre, chaussures fermées et cheveux soignés.","Imyenda isukuye, inkweto zifunze n’umusatsi utunganye."],
+  "How to apply": ["Comment postuler","Uko wasaba akazi"],
+  "Read this page so you know the job well": ["Lisez la fiche du poste","Soma ibisobanuro by’umwanya"],
+  "Press Apply now and fill in the form — it takes a few minutes": ["Cliquez sur Postuler et remplissez le formulaire en quelques minutes","Kanda ku gusaba akazi wuzuze ifishi mu minota mike"],
+  "We call you to talk about the job": ["Nous vous appelons pour parler du poste","Turaguhamagara tukaganira ku kazi"],
+  "Come for your interview at our office, BK Arena": ["Venez à notre bureau à BK Arena pour l’entretien","Ngwino mu kiganiro ku biro byacu muri BK Arena"],
+  "If it is a fit, we introduce you to the employer": ["Si le profil convient, nous vous présentons à l’employeur","Niba wujuje ibisabwa tuguhuza n’umukoresha"],
+  "What we will ask when we call you": ["Questions lors de notre appel","Ibyo tuzakubaza kuri telefoni"],
+  "When you can start, and which days and shifts you can work": ["Date de début, jours et horaires disponibles","Igihe watangira, iminsi n’amasaha uboneka"],
+  "Where you live, and if you can reach the workplace": ["Domicile et trajet jusqu’au travail","Aho utuye n’uko wagera ku kazi"],
+  "The pay you expect": ["Salaire souhaité","Umushahara wifuza"],
+  "A copy of your national ID": ["Copie de votre carte d’identité","Kopi y’indangamuntu"],
+  "Certificates or training papers, if you have them": ["Certificats ou attestations de formation si disponibles","Ibyemezo by’amahugurwa niba ubifite"],
+  "A reference from a past employer, if you have one": ["Référence d’un ancien employeur si disponible","Uwakoresheje mbere watanga amakuru niba ahari"],
+  "You prepare and serve drinks, look after guests at the bar and help keep the bar stocked and tidy. Placements are with hotels, lounges and event venues in Kigali.": ["Préparer les boissons, servir et accueillir la clientèle au bar.","Gutegura ibinyobwa no kwakira abakiliya mu kabari."],
+  "At least 1 year serving drinks": ["Un an de service au bar minimum","Nibura umwaka utanga ibinyobwa"],
+  "Good with customers": ["Bon contact avec la clientèle","Kwakira neza abakiliya"],
+  "Set up the bar and check stock before opening": ["Préparer le bar et contrôler le stock avant ouverture","Gutegura akabari no kugenzura ububiko mbere yo gufungura"],
+  "Prepare drinks and serve guests at the bar": ["Préparer et servir les boissons au bar","Gutegura no gutanga ibinyobwa mu kabari"],
+  "Keep the counter, glasses and tools clean": ["Nettoyer le comptoir, les verres et le matériel","Gusukura kontwari, ibirahure n’ibikoresho"],
+  "Count stock and hand over at the end of the shift": ["Faire l’inventaire et passer le relais","Kubara ibicuruzwa no guhererekanya akazi"],
+  "Office in Kigali": ["Administration à Kigali","Akazi ko mu biro i Kigali"],
+  "You take payments on the till (POS), give correct change and receipts, and balance the register at the end of the day.": ["Encaisser les paiements, rendre la monnaie et délivrer les reçus.","Kwakira ubwishyu, kugarura amafaranga no gutanga inyemezabwishyu."],
+  "Accurate with numbers": ["Calcul précis","Kubara neza"],
+  "Has used POS software": ["Expérience des logiciels de caisse","Kumenya porogaramu yo kwishyuza"],
+  "Honest and careful": ["Honnêteté et attention","Ubunyangamugayo n’ubushishozi"],
+  "Open the till and check the starting cash": ["Ouvrir la caisse et vérifier le solde initial","Gufungura isanduku no kubara amafaranga arimo"],
+  "Take payments by cash and mobile money": ["Encaisser en espèces et par téléphone","Kwakira ubwishyu mu ntoki no kuri telefoni"],
+  "Give receipts and correct change": ["Donner le reçu et rendre la monnaie exacte","Gutanga inyemezabwishyu n’igaruriro rikwiye"],
+  "Balance the till at the end of the day": ["Vérifier le solde en fin de journée","Kugenzura amafaranga ku mugoroba"],
+  "Receive payments and give correct change": ["Encaisser et rendre la monnaie","Kwishyuza no gutanga igaruriro"],
+  "Process cash, card or mobile-money transactions": ["Traiter espèces, cartes et paiements mobiles","Kwakira amafaranga mu ntoki, ku ikarita no kuri telefoni"],
+  "Issue receipts": ["Délivrer les reçus","Gutanga inyemezabwishyu"],
+  "Count and balance cash at the start and end of the shift": ["Contrôler le solde au début et à la fin du service","Kubara amafaranga ku ntangiriro no ku musozo w’akazi"],
+  "Spot fake notes and suspicious activity": ["Repérer les faux billets et opérations suspectes","Gushishoza ku mafaranga y’amahimbano n’ibikorwa biteye amakenga"],
+  "Serve customers politely and quickly": ["Servir avec courtoisie et rapidité","Gutanga serivisi vuba mu kinyabupfura"],
+  "Excellent honesty": ["Grande intégrité","Ubunyangamugayo"],
+  "Careful and accurate": ["Attention et précision","Ubushishozi no kudakosa"],
+  "Cashier or bank experience": ["Expérience en caisse ou en banque","Uburambe mu kwishyuza cyangwa muri banki"],
+  "Use of a POS / till system": ["Utilisation d’une caisse électronique","Gukoresha icyuma cyo kwishyuza"],
+  "Customer service experience": ["Expérience du service client","Uburambe mu kwakira abakiliya"],
+  "Secondary school; a certificate in accounting or banking is a plus for banks.": ["Études secondaires, certificat de comptabilité ou de banque apprécié.","Ayisumbuye, icyemezo cy’ibaruramari cyangwa amabanki ni akarusho."],
+  "Accuracy": ["Précision","Kudakosa"],
+  "Customer care": ["Service client","Kwakira abakiliya"],
+  "Concentration": ["Concentration","Kwitonda"],
+  "Office hours with busy month-ends": ["Horaires de bureau, fins de mois chargées","Amasaha y’ibiro, akazi kenshi mu mpera z’ukwezi"],
+  "High trust and confidentiality": ["Confiance et confidentialité","Kwizerwa no kubika ibanga"],
+  "Deadlines for reports and taxes": ["Délais de déclaration et de rapport","Kubahiriza igihe cya raporo n’imisoro"],
+  "At closing, your cash is short. What do you do?": ["Que faire en cas de manque en caisse ?","Wakora iki ubaze ugasanga amafaranga abura?"],
+  "Recount, check receipts, report immediately and honestly.": ["Recompter, vérifier les reçus et alerter aussitôt.","Ongera ubare, urebe inyemezabwishyu uhite ubimenyesha umuyobozi."],
+  "How do you spot a fake note?": ["Comment repérer un faux billet ?","Umenya ute inoti y’impimbano?"],
+  "Feel, look at security marks, compare with a real one.": ["Toucher le papier, vérifier les marques, comparer.","Kora ku rupapuro, genzura ibirango ugereranye n’inoti nyayo."],
+  "How do you stay accurate when busy?": ["Comment éviter les erreurs en période de pointe ?","Wirinda ute amakosa iyo akazi ari kenshi?"],
+  "Count twice, never rush the change.": ["Compter deux fois sans se précipiter.","Bara kabiri udahubutse."],
+  "Formal or smart clothes.": ["Tenue professionnelle soignée.","Imyenda y’akazi iboneye."],
+  "You serve customers at the counter, send orders to the kitchen or bar, answer questions and keep the counter organised.": ["Servir au comptoir et transmettre les commandes en cuisine ou au bar.","Kwakira abakiliya kuri kontwari no kugeza ibyo basabye mu gikoni cyangwa mu kabari."],
+  "Welcoming with people": ["Sens de l’accueil","Kwakira neza"],
+  "Handles orders quickly": ["Traitement rapide des commandes","Kwihutisha ibyatumijwe"],
+  "Reliable and on time": ["Fiabilité et ponctualité","Kwizerwa no kubahiriza igihe"],
+  "Open the counter and arrange items": ["Ouvrir et préparer le comptoir","Gufungura no gutegura kontwari"],
+  "Serve customers and take their orders": ["Servir les clients et prendre les commandes","Kwakira abakiliya n’ibyo basaba"],
+  "Send orders to the kitchen or bar": ["Transmettre les commandes en cuisine ou au bar","Gutanga ibyo abakiliya basabye mu gikoni cyangwa mu kabari"],
+  "Keep the counter tidy and organised": ["Maintenir le comptoir en ordre","Gutegura kontwari neza"],
+  "Carry out the main tasks of a counterlady to the employer’s standard": ["Assurer les tâches du comptoir","Gukora imirimo yo kuri kontwari"],
+  "Follow the workplace rules, safety and procedures": ["Respecter les règles de sécurité et de qualité","Kubahiriza umutekano n’ubuziranenge"],
+  "Work with the team and report to your supervisor": ["Collaborer et rendre compte au responsable","Gukorana n’abandi no guha raporo umuyobozi"],
+  "Keep your work area, tools and records in order": ["Ranger le poste, les outils et les dossiers","Gutegura aho ukorera, ibikoresho n’inyandiko"],
+  "Serve clients or colleagues politely": ["Servir aimablement clients et collègues","Kwakira abakiliya n’abo mukorana neza"],
+  "Keep learning and improving": ["Continuer à apprendre","Gukomeza kwiga"],
+  "Skills or experience related to the job": ["Savoir-faire ou expérience du métier","Ubumenyi cyangwa uburambe mu mwuga"],
+  "Reliability and punctuality": ["Fiabilité et respect des horaires","Kwizerwa no kubahiriza amasaha"],
+  "Good communication": ["Bonne communication","Kuganira neza"],
+  "Training or certificates in the field": ["Formation ou certificats du secteur","Amahugurwa cyangwa ibyemezo by’umwuga"],
+  "References from past work": ["Références professionnelles","Abakoresha ba mbere batanga amakuru"],
+  "Basic English or French": ["Notions d’anglais ou de français","Icyongereza cyangwa Igifaransa cy’ibanze"],
+  "Depends on the level: practical experience for entry roles, a diploma or degree for officer and professional roles.": ["Selon le niveau, expérience pratique ou diplôme.","Hakurikijwe urwego, uburambe cyangwa impamyabumenyi."],
+  "Job skills": ["Compétences métier","Ubumenyi bw’umwuga"],
+  "Teamwork": ["Travail en équipe","Gukorera hamwe"],
+  "Communication": ["Communication","Itumanaho"],
+  "Problem solving": ["Résolution de problèmes","Gukemura ibibazo"],
+  "Reliability": ["Fiabilité","Kwizerwa"],
+  "Tell us about your experience as a counterlady or in similar work.": ["Quelle est votre expérience au comptoir ?","Ufite ubuhe burambe kuri kontwari?"],
+  "Give real examples: where, what you did, what you achieved.": ["Donnez des exemples concrets de vos missions.","Tanga ingero z’inshingano wagize."],
+  "Why do you want this job?": ["Pourquoi ce poste ?","Kuki ushaka aka kazi?"],
+  "Link your skills and goals to the job.": ["Reliez vos compétences et vos objectifs au poste.","Huza ubumenyi n’intego byawe n’akazi."],
+  "How do you handle a difficult situation at work?": ["Comment gérez-vous une difficulté ?","Ukora iki uhuye n’ikibazo?"],
+  "Give one honest example and what you learned.": ["Décrivez un cas réel et la leçon tirée.","Vuga urugero rw’ukuri n’isomo wakuyemo."],
+  "You type information into company systems, keep records up to date and turn paper files into digital ones.": ["Saisir et actualiser les dossiers numériques.","Kwinjiza no kuvugurura amakuru kuri mudasobwa."],
+  "Types fast and accurately": ["Saisie rapide et précise","Kwandika vuba udakosa"],
+  "Knows Excel or Google Sheets": ["Maîtrise d’Excel ou Google Sheets","Gukoresha Excel cyangwa Google Sheets"],
+  "Pays attention to detail": ["Souci du détail","Kwitondera utuntu duto"],
+  "Collect the day’s documents and records": ["Rassembler les documents du jour","Gukusanya inyandiko z’umunsi"],
+  "Type data into the system accurately": ["Saisir les données correctement","Kwinjiza amakuru neza"],
+  "Check and correct errors": ["Repérer et corriger les erreurs","Gushaka no gukosora amakosa"],
+  "Scan and file paper documents": ["Numériser et classer les documents","Gushyira inyandiko kuri mudasobwa no kuzibika"],
+  "Enter and check data accurately": ["Saisir et contrôler les données","Kwandika no kugenzura amakuru"],
+  "Prepare letters, reports and documents": ["Préparer lettres, rapports et dossiers","Gutegura amabaruwa, raporo na dosiye"],
+  "File and organise records (paper and digital)": ["Classer les dossiers papier et numériques","Gutondeka impapuro na dosiye zo kuri mudasobwa"],
+  "Manage schedules, calls or mail": ["Gérer les horaires, appels ou courriers","Gucunga gahunda, telefoni n’amabaruwa"],
+  "Order office supplies": ["Commander les fournitures de bureau","Gutumiza ibikoresho by’ibiro"],
+  "Keep information confidential": ["Respecter la confidentialité","Kubika ibanga"],
+  "Good computer skills (Word, Excel, email)": ["Maîtrise de Word, Excel et du courrier électronique","Gukoresha Word, Excel n’imeyili neza"],
+  "Organisation": ["Organisation","Gahunda"],
+  "Good English and French": ["Bon niveau d’anglais et de français","Icyongereza n’Igifaransa byiza"],
+  "Office experience": ["Expérience administrative","Uburambe mu biro"],
+  "Typing speed": ["Rapidité de frappe","Kwandika vuba"],
+  "Secondary school (A-level); a diploma in secretarial or office work is a plus.": ["Études secondaires, diplôme administratif apprécié.","Ayisumbuye, impamyabumenyi mu by’ubuyobozi ni akarusho."],
+  "Typing": ["Saisie","Kwandika"],
+  "Confidentiality": ["Confidentialité","Ibanga"],
+  "Office hours, Monday to Friday mostly": ["Horaires de bureau, généralement du lundi au vendredi","Akenshi ni kuva ku wa Mbere kugeza ku wa Gatanu"],
+  "Computer work": ["Travail sur ordinateur","Gukoresha mudasobwa"],
+  "Confidential information": ["Données confidentielles","Amakuru y’ibanga"],
+  "How do you make sure the data you enter is correct?": ["Comment vérifiez-vous les données saisies ?","Ugenzura ute amakuru wanditse?"],
+  "Double-check, compare with the source, fix errors early.": ["Relisez et comparez avec l’original.","Ongera usome ugereranye n’umwimerere."],
+  "How do you organise many tasks?": ["Comment gérez-vous plusieurs tâches ?","Utunganya ute imirimo myinshi?"],
+  "Lists, priorities, deadlines.": ["Listes, priorités et délais.","Urutonde, ibyihutirwa n’igihe ntarengwa."],
+  "How good are you in Excel?": ["Quel est votre niveau en Excel ?","Uzi gukoresha Excel ku ruhe rwego?"],
+  "Say what you can do: tables, formulas, filters.": ["Citez des tableaux et formules que vous utilisez.","Vuga imbonerahamwe n’uburyo ukoresha ubara."],
+  "Smart or formal clothes.": ["Tenue de bureau soignée.","Imyenda ikwiye ku biro."],
+  "Sales & transport in Kigali": ["Vente et transport à Kigali","Ubucuruzi n’ubwikorezi i Kigali"],
+  "You drive company clients and goods safely and on time, across Kigali and other parts of Rwanda.": ["Conduire les clients et livrer les marchandises en sécurité.","Gutwara abakiliya n’ibicuruzwa mu mutekano."],
+  "Valid Rwandan licence (category B or C)": ["Permis rwandais valide, catégorie B ou supérieure","Uruhushya rw’u Rwanda B cyangwa hejuru"],
+  "On time and knows Kigali's routes": ["Ponctualité et connaissance de Kigali","Kubahiriza igihe no kumenya Kigali"],
+  "Check the vehicle before leaving": ["Vérifier le véhicule avant le départ","Kugenzura imodoka mbere yo kugenda"],
+  "Drive clients or goods to each stop on time": ["Transporter clients ou marchandises à destination","Kugeza abantu n’ibicuruzwa aho bajya"],
+  "Keep the logbook and fuel records": ["Tenir le carnet de bord et noter le carburant","Kwandika ingendo n’ibikomoka kuri peteroli byakoreshejwe"],
+  "Keep the vehicle clean and report any fault": ["Nettoyer le véhicule et signaler les pannes","Gusukura imodoka no kumenyesha ibyangiritse"],
+  "Drive safely and follow Rwanda’s traffic rules": ["Respecter le code de la route rwandais","Kubahiriza amategeko y’umuhanda mu Rwanda"],
+  "Plan routes and arrive on time": ["Préparer les trajets et arriver à l’heure","Gutegura ingendo no kuhagera ku gihe"],
+  "Check the vehicle before and after trips": ["Vérifier le véhicule avant et après le trajet","Kugenzura imodoka mbere na nyuma y’urugendo"],
+  "Load, deliver or pick up as agreed and get signatures": ["Charger, livrer ou récupérer selon l’accord","Gupakira, kugeza cyangwa gufata imizigo nk’uko byumvikanyweho"],
+  "Keep trip records, fuel and receipts": ["Consigner trajets, carburant et reçus","Kubika amakuru y’ingendo, lisansi n’inyemezabwishyu"],
+  "Report accidents, faults or delays at once": ["Signaler accidents, pannes et retards","Kumenyesha impanuka, ibyangiritse no gutinda"],
+  "A valid driving licence for the vehicle type (for example A for motorcycles, B for cars, C for trucks, D for buses)": ["Permis adapté au véhicule","Uruhushya rujyanye n’imodoka"],
+  "Good knowledge of roads in Kigali / Rwanda": ["Bonne connaissance des routes de Kigali et du Rwanda","Kumenya imihanda ya Kigali n’u Rwanda"],
+  "Several years of driving experience": ["Plusieurs années de conduite","Imyaka myinshi utwara"],
+  "Basic mechanics": ["Bases en mécanique","Ubumenyi bw’ibanze mu bukanishi"],
+  "Basic English for some clients": ["Anglais de base pour certains clients","Icyongereza cy’ibanze ku bakiliya bamwe"],
+  "Driving licence of the right category is required; secondary school helps.": ["Permis de la catégorie requise.","Uruhushya rw’icyiciro gisabwa."],
+  "Safe driving": ["Conduite prudente","Gutwara witonze"],
+  "Route knowledge": ["Connaissance des itinéraires","Kumenya inzira"],
+  "Time keeping": ["Ponctualité","Kubahiriza igihe"],
+  "Vehicle care": ["Entretien automobile","Kwita ku modoka"],
+  "Customer manners": ["Courtoisie","Ikinyabupfura"],
+  "Early starts and long days are common": ["Départs matinaux et longues journées","Gutangira kare no gukora amasaha menshi"],
+  "Work on the road or in warehouses": ["Travail sur route ou en entrepôt","Gukora mu muhanda cyangwa mu bubiko"],
+  "You may be responsible for valuable goods": ["Responsabilité de biens de valeur","Gucunga ibintu by’agaciro"],
+  "Which licence categories do you have, and since when?": ["Quelles catégories de permis avez-vous ?","Ufite uruhushya rw’ibihe byiciro?"],
+  "Bring your licence and say exactly which categories.": ["Présentez votre permis et précisez vos catégories.","Erekana uruhushya n’ibyiciro byarwo."],
+  "What do you check before starting a trip?": ["Que vérifiez-vous avant de partir ?","Ugenzura iki mbere yo kugenda?"],
+  "Fuel, oil, water, tyres, brakes, lights, documents.": ["Carburant, huile, eau, pneus, freins et feux.","Lisansi, amavuta, amazi, amapine, feri n’amatara."],
+  "What do you do after a small accident?": ["Que faire après un accident léger ?","Wakora iki habaye impanuka yoroheje?"],
+  "Make the scene safe, inform the police and your employer, take photos.": ["Sécuriser les lieux et prévenir la police et l’employeur.","Kurinda aho yabereye no kumenyesha polisi n’umukoresha."],
+  "Clean, smart-casual clothes; bring your licence.": ["Tenue propre et permis en main.","Imyambaro isukuye n’uruhushya rwawe."],
+  "Your driving licence (category B or C)": ["Permis de conduire B ou supérieur","Uruhushya B cyangwa hejuru"],
+  "You lead a team day to day, keep service standards high, solve problems and report on results to the owners.": ["Diriger l’équipe au quotidien et maintenir la qualité du service.","Kuyobora itsinda buri munsi no kubungabunga ubuziranenge."],
+  "2+ years managing people": ["Deux ans de gestion d’équipe ou plus","Nibura imyaka ibiri uyobora abakozi"],
+  "Leads and solves problems": ["Direction et résolution des problèmes","Kuyobora no gukemura ibibazo"],
+  "Writes reports and follows plans": ["Rédaction de rapports et suivi des plans","Kwandika raporo no gukurikiza gahunda"],
+  "Plan the day with the team": ["Organiser la journée avec l’équipe","Gutegura umunsi hamwe n’itsinda"],
+  "Check service quality and solve problems": ["Contrôler la qualité et résoudre les problèmes","Kugenzura serivisi no gukemura ibibazo"],
+  "Look after staff schedules and stock": ["Gérer les horaires et les stocks","Gucunga amasaha n’ububiko"],
+  "Report results to the owners": ["Communiquer les résultats aux propriétaires","Guha ba nyir’ikigo raporo"],
+  "Lead, plan and schedule the team’s work": ["Diriger et répartir le travail","Kuyobora no kugabana imirimo"],
+  "Train, coach and support staff": ["Former et accompagner les collaborateurs","Gutoza no gufasha abakozi"],
+  "Check quality, solve problems and handle escalations": ["Contrôler la qualité et traiter les difficultés","Kugenzura ubuziranenge no gukemura ibibazo"],
+  "Set goals and plan the work": ["Définir les objectifs et le plan de travail","Gushyiraho intego na gahunda"],
+  "Lead, motivate and develop the team": ["Diriger, motiver et former l’équipe","Kuyobora, gushishikariza no gutoza itsinda"],
+  "Track progress, budgets and results": ["Suivre les progrès, budgets et résultats","Gukurikirana iterambere, ingengo y’imari n’umusaruro"],
+  "Report results to management and manage the budget or stock where needed": ["Présenter les résultats et décider","Gutanga raporo no gufata ibyemezo"],
+  "Experience in the field, including leading people (often 2+ years)": ["Expérience du secteur et de la direction, souvent deux ans ou plus","Uburambe mu mwuga no kuyobora, akenshi imyaka ibiri cyangwa irenga"],
+  "Relevant experience, including leading people": ["Expérience pertinente en encadrement","Uburambe mu kuyobora"],
+  "Strong communication": ["Excellente communication","Kuganira neza cyane"],
+  "Planning and organisation": ["Planification et organisation","Gutegura no gukurikirana gahunda"],
+  "A degree in management or the field": ["Diplôme de gestion ou du secteur","Impamyabumenyi mu micungire cyangwa mu mwuga"],
+  "Project-management training": ["Formation en gestion de projet","Amahugurwa mu micungire y’imishinga"],
+  "English and French": ["Anglais et français","Icyongereza n’Igifaransa"],
+  "A diploma or degree is common; senior roles need several years of leadership.": ["Diplôme souvent demandé, avec expérience pour les postes supérieurs.","Akenshi hasabwa impamyabumenyi n’uburambe ku myanya yo hejuru."],
+  "Leadership": ["Direction d’équipe","Ubuyobozi"],
+  "Planning": ["Planification","Igenamigambi"],
+  "Decision making": ["Prise de décision","Gufata ibyemezo"],
+  "Reporting": ["Rapports","Raporo"],
+  "Tell us about a time you led a team through a problem.": ["Comment avez-vous guidé une équipe en difficulté ?","Wayoboye ute itsinda ryari mu kibazo?"],
+  "Explain the situation, what you decided, and the result.": ["Présentez la situation, la décision et le résultat.","Vuga uko byari bimeze, icyemezo wafashe n’umusaruro."],
+  "How do you handle a staff member who keeps coming late?": ["Comment réagissez-vous face à un employé en difficulté ?","Witwara ute ku mukozi ufite ikibazo?"],
+  "Talk privately, understand why, set clear expectations, follow policy.": ["Discutez en privé, cherchez la cause et fixez des attentes.","Muganire mwiherereye, mushake impamvu mwumvikane ku ntego."],
+  "Tell us about a goal your team reached under your lead.": ["Quel objectif votre équipe a-t-elle atteint ?","Ni iyihe ntego itsinda ryawe ryagezeho?"],
+  "Give numbers and your exact role.": ["Donnez des chiffres et précisez votre rôle.","Tanga imibare n’uruhare rwawe."],
+  "How do you handle a team member who is underperforming?": ["Que faites-vous si un collaborateur n’atteint pas ses objectifs ?","Ukora iki iyo umukozi atageze ku ntego?"],
+  "Understand why, agree a plan, support, follow up.": ["Identifier la cause, convenir d’un plan et accompagner la personne.","Shaka impamvu, mwumvikane kuri gahunda kandi umufashe."],
+  "You are the first person visitors meet: you welcome them, answer the phone, take messages and manage appointments.": ["Accueillir les visiteurs, répondre au téléphone et organiser les rendez-vous.","Kwakira abashyitsi, kwitaba telefoni no gutegura gahunda."],
+  "Speaks clearly and politely": ["Expression claire et polie","Kuvuga neza mu kinyabupfura"],
+  "Comfortable with a computer (MS Office)": ["Aisance informatique et bureautique","Kumenya mudasobwa na MS Office"],
+  "Professional presentation": ["Présentation professionnelle","Kugaragara neza ku kazi"],
+  "Open the front desk and check appointments": ["Ouvrir l’accueil et vérifier les rendez-vous","Gufungura aho bakirira no kureba gahunda"],
+  "Welcome visitors and direct them": ["Accueillir et orienter les visiteurs","Kwakira no kuyobora abashyitsi"],
+  "Answer calls and take messages": ["Répondre aux appels et noter les messages","Kwitaba telefoni no kwandika ubutumwa"],
+  "Keep the visitors’ book and desk in order": ["Tenir le registre et ranger le bureau","Kwandika abashyitsi no gutunganya ibiro"],
+  "Welcome visitors and guide them": ["Recevoir et guider les visiteurs","Kwakira no kuyobora abashyitsi"],
+  "Answer calls, messages and emails professionally": ["Répondre aux appels, messages et courriels","Kwitaba telefoni, gusubiza ubutumwa n’imeyili"],
+  "Handle check-ins, bookings or appointments": ["Gérer les arrivées, réservations et rendez-vous","Kwakira abaje, kwandika abateganyijwe no gutegura gahunda"],
+  "Keep records, logbooks and the front area tidy": ["Tenir les dossiers et le registre à jour","Kuvugurura dosiye n’igitabo cy’abashyitsi"],
+  "Pass messages to the right colleague quickly": ["Transmettre les messages au bon interlocuteur","Gutanga ubutumwa kuri nyirabwo"],
+  "Handle simple payments or receipts when needed": ["Gérer les paiements et reçus simples","Kwakira ubwishyu no gutanga inyemezabwishyu"],
+  "Good communication and a polite manner": ["Communication claire et polie","Kuganira neza mu kinyabupfura"],
+  "Clean, professional appearance": ["Présentation soignée","Kugaragara neza"],
+  "Basic computer skills": ["Bases en informatique","Ubumenyi bw’ibanze kuri mudasobwa"],
+  "Good English (and French is a plus)": ["Bon anglais, français apprécié","Icyongereza cyiza, Igifaransa ni akarusho"],
+  "Experience at a front desk": ["Expérience à l’accueil","Uburambe mu kwakira abantu"],
+  "Knowledge of booking systems": ["Maîtrise des réservations","Kumenya uburyo bwo gufata gahunda"],
+  "Secondary school (A-level) usually needed; a certificate in office or hotel work is a plus.": ["Études secondaires généralement demandées.","Akenshi hasabwa ayisumbuye."],
+  "Computer and phone use": ["Informatique et téléphone","Mudasobwa na telefoni"],
+  "Patience": ["Patience","Kwihangana"],
+  "A visitor is angry and shouting. What do you do?": ["Comment réagir face à un visiteur qui crie ?","Wakora iki umushyitsi arakaye agasakuza?"],
+  "Stay calm, listen, apologise for the trouble and find the right person to help.": ["Rester calme, écouter et proposer une solution.","Tuza, utege amatwi ushake igisubizo."],
+  "How do you handle many calls and visitors at once?": ["Comment gérer plusieurs appels et visiteurs ?","Wakira ute telefoni n’abashyitsi icyarimwe?"],
+  "Prioritise, ask people politely to wait, note everything.": ["Établir les priorités et demander poliment de patienter.","Hitamo ibihutirwa usabe abandi gutegereza mu kinyabupfura."],
+  "Which computer programs can you use?": ["Quels logiciels utilisez-vous ?","Ni izihe porogaramu ukoresha?"],
+  "Be specific: email, Word, Excel, any booking system.": ["Précisez vos compétences en messagerie, Word et Excel.","Sobanura uko ukoresha imeyili, Word na Excel."],
+  "You find new customers, present the company's services, follow up and close deals to reach your targets.": ["Prospecter, présenter les services et conclure les ventes.","Gushaka abakiliya, kwerekana serivisi no kugurisha."],
+  "Has sold before": ["Expérience en vente","Uburambe mu kugurisha"],
+  "Convincing when speaking": ["Force de persuasion","Kumenya kwemeza"],
+  "Motivated by targets": ["Goût des objectifs","Gukunda kugera ku ntego"],
+  "Plan visits to new and current customers": ["Prévoir les visites aux clients et prospects","Gutegura gusura abakiliya bashya n’abasanzwe"],
+  "Present the company’s services": ["Présenter les services de l’entreprise","Gusobanura serivisi z’ikigo"],
+  "Follow up and close deals": ["Relancer et conclure les ventes","Gukurikirana no kugurisha"],
+  "Report sales to the manager": ["Informer le responsable des ventes réalisées","Guha umuyobozi raporo y’ibyagurishijwe"],
+  "Welcome customers and understand what they need": ["Accueillir et comprendre les besoins","Kwakira no kumenya ibyo abakiliya bashaka"],
+  "Explain products and prices clearly": ["Expliquer les produits et les prix","Gusobanura ibicuruzwa n’ibiciro"],
+  "Close sales and handle payment or orders": ["Conclure la vente et traiter la commande","Kugurisha no gutunganya ibyatumijwe"],
+  "Keep the shelves or display neat and stocked": ["Garder les rayons propres et garnis","Gutondeka ibicuruzwa ku bubiko"],
+  "Follow up customers and find new ones": ["Fidéliser et prospecter","Gukomeza kwita ku bakiliya no gushaka abandi"],
+  "Report daily sales": ["Rendre compte des ventes quotidiennes","Gutanga raporo y’ibyagurishijwe buri munsi"],
+  "Confident and friendly with people": ["Assurance et amabilité","Icyizere n’urugwiro"],
+  "Honest with money and stock": ["Honnêteté en caisse et en stock","Ubunyangamugayo mu gucunga amafaranga n’ibicuruzwa"],
+  "Sales or shop experience": ["Expérience en magasin ou en vente","Uburambe mu iduka cyangwa kugurisha"],
+  "Own smartphone for field sales": ["Smartphone personnel pour la prospection","Telefoni igezweho yo gushaka abakiliya"],
+  "Secondary school; a diploma in marketing or business for senior roles.": ["Études secondaires, formation commerciale appréciée.","Ayisumbuye, amahugurwa mu bucuruzi ni akarusho."],
+  "Persuasion": ["Persuasion","Kwemeza"],
+  "Product knowledge": ["Connaissance des produits","Kumenya ibicuruzwa"],
+  "Target focus": ["Sens des objectifs","Gukorera ku ntego"],
+  "Record keeping": ["Tenue des registres","Kubika inyandiko"],
+  "Targets and commission are common": ["Objectifs et commissions fréquents","Intego n’ibihembo bijyanye n’ibyagurishijwe"],
+  "Shop, office or field work": ["Travail en magasin, au bureau ou sur le terrain","Mu iduka, mu biro cyangwa hanze"],
+  "Weekend work in shops": ["Travail le week-end en magasin","Gukora mu iduka mu mpera z’icyumweru"],
+  "Sell me this pen.": ["Vendez-moi ce stylo.","Ngurisha iyi karamu."],
+  "Ask what the customer needs first, then show how the product helps.": ["Identifiez le besoin avant de proposer le produit.","Banza umenye icyo umukiliya ashaka."],
+  "A customer says the price is too high. What do you do?": ["Le client trouve le prix excessif. Que faites-vous ?","Umukiliya avuze ko bihenze wakora iki?"],
+  "Show the value, offer an option, never be rude.": ["Expliquez la valeur et proposez une autre option.","Sobanura agaciro utange ubundi buryo."],
+  "What was your best sales result?": ["Quel est votre meilleur résultat commercial ?","Ni uwuhe musaruro mwiza wagezeho ugurisha?"],
+  "Give a real number or example.": ["Donnez un chiffre ou un exemple réel.","Tanga umubare cyangwa urugero rw’ukuri."],
+  "Smart, clean clothes; a confident smile.": ["Tenue soignée et attitude assurée.","Imyambaro isukuye no kwigirira icyizere."],
+  "You run a shift: you organise who does what, check the quality of the work and sort out problems as they come up.": ["Diriger une équipe de service, répartir et contrôler le travail.","Kuyobora itsinda, kugabanya no kugenzura akazi."],
+  "Has coordinated a team": ["Expérience de coordination","Uburambe mu guhuza itsinda"],
+  "Calm when solving conflicts": ["Calme face aux conflits","Gutuza mu gukemura amakimbirane"],
+  "Strong work ethic": ["Conscience professionnelle","Umurava mu kazi"],
+  "Brief the team at the start of the shift": ["Donner les consignes en début de service","Gutanga amabwiriza mbere y’akazi"],
+  "Share out tasks and check the work": ["Répartir et contrôler les tâches","Kugabanya no kugenzura imirimo"],
+  "Handle guest or customer complaints": ["Traiter les réclamations des clients","Gukemura ibibazo by’abakiliya"],
+  "Report the shift to the manager": ["Rendre compte au responsable en fin de service","Guha umuyobozi raporo usoje akazi"],
+  "You welcome guests, explain the menu, take orders and serve food and drinks to a high standard in Kigali restaurants and hotels.": ["Accueillir les clients, présenter la carte et servir à table.","Kwakira abakiliya, gusobanura amafunguro no kuyatanga."],
+  "Good table manners and service": ["Maîtrise du service à table","Kumenya kugaburira abantu ku meza"],
+  "Attentive and polite": ["Attention et politesse","Kwitonda n’ikinyabupfura"],
+  "Can use a basic till (POS)": ["Utilisation d’une caisse simple","Gukoresha icyuma cyo kwishyuza"],
+  "Lay tables and learn the day’s menu": ["Dresser les tables et étudier le menu du jour","Gutegura ameza no kumenya amafunguro y’umunsi"],
+  "Welcome guests and take their orders": ["Accueillir et prendre les commandes","Kwakira no kwandika ibyatumijwe"],
+  "Serve food and drinks and check on tables": ["Servir les plats et les boissons et vérifier la satisfaction","Gutanga amafunguro n’ibinyobwa no kureba ko abakiliya bishimye"],
+  "Clear tables and help close the restaurant": ["Débarrasser et aider à fermer le restaurant","Gukura ibintu ku meza no gufasha gufunga resitora"],
+  "Welcome guests and show them to their table": ["Accueillir les clients et les installer","Kwakira no kwicaza abakiliya"],
+  "Explain the menu, suggest dishes and take orders correctly": ["Expliquer la carte et conseiller les clients","Gusobanura amafunguro no kugira abakiliya inama"],
+  "Serve food and drinks quickly and neatly": ["Servir rapidement et avec soin","Kugaburira vuba kandi neza"],
+  "Check on tables and solve small problems politely": ["Vérifier les tables et régler les petits problèmes","Gusura ameza no gukemura ibibazo bito"],
+  "Present the bill and handle payment": ["Présenter l’addition et encaisser","Kwerekana fagitire no kwakira ubwishyu"],
+  "Clear and reset tables and keep your section clean": ["Débarrasser et redresser les tables","Gusukura no kongera gutegura ameza"],
+  "Friendly, polite manner with customers": ["Amabilité et politesse","Urugwiro n’ikinyabupfura"],
+  "Clean, neat appearance": ["Présentation propre et soignée","Isuku n’imyambarire myiza"],
+  "Able to stand and walk for long shifts": ["Endurance debout et en marche","Gushobora guhagarara no kugenda igihe kirekire"],
+  "Experience in a restaurant, hotel or bar": ["Expérience en restaurant, hôtel ou café","Uburambe muri resitora, hoteli cyangwa kafe"],
+  "Basic English for international guests": ["Anglais de base pour les visiteurs étrangers","Icyongereza cy’ibanze ku bashyitsi b’abanyamahanga"],
+  "Can use a POS / till": ["Utilisation d’une caisse électronique","Gukoresha POS"],
+  "No diploma usually needed. Secondary school helps; a hospitality certificate is a plus.": ["Diplôme rarement exigé. Études secondaires ou formation hôtelière appréciées.","Akenshi nta mpamyabumenyi isabwa. Ayisumbuye cyangwa amahugurwa mu mahoteri ni akarusho."],
+  "Memory for orders": ["Mémoire des commandes","Kwibuka ibyatumijwe"],
+  "Speed under pressure": ["Rapidité sous pression","Kwihuta mu kazi kenshi"],
+  "A guest says their food is cold. What do you do?": ["Un client reçoit un plat froid. Que faire ?","Umukiliya ahawe ibiryo bikonje wakora iki?"],
+  "Apologise, take it back at once, tell the kitchen and check on the guest again.": ["S’excuser, prévenir la cuisine et vérifier le nouveau plat.","Saba imbabazi, menyesha igikoni ugenzure amafunguro mashya."],
+  "How do you remember many orders at once?": ["Comment mémoriser plusieurs commandes ?","Wibuka ute ibyo benshi batumije?"],
+  "Explain your method: writing clearly, repeating back, table numbers.": ["Noter, répéter et identifier les tables.","Andika, subiramo kandi umenye nimero y’ameza."],
+  "Why do you want to work in hospitality?": ["Pourquoi travailler dans l’hôtellerie ?","Kuki ushaka gukora mu mahoteri?"],
+  "Talk about enjoying people and teamwork — be honest and specific.": ["Expliquez votre intérêt pour le contact humain et le travail en équipe.","Sobanura uko ukunda kwakira abantu no gukorana n’abandi."],
+  "You look after diners from the moment they sit down until they pay, making sure every guest has a good experience.": ["Accompagner les clients de leur arrivée au règlement.","Kwita ku bakiliya kuva baje kugeza bishyuye."],
+  "Friendly with customers": ["Amabilité avec les clients","Kugirira abakiliya urugwiro"],
+  "Listens well and learns the menu": ["Écoute et connaissance de la carte","Gutega amatwi no kumenya amafunguro"],
+  "Neat appearance": ["Présentation soignée","Kugaragara neza"],
+  "Prepare the dining area before guests arrive": ["Préparer la salle avant l’arrivée des clients","Gutegura icyumba mbere y’uko abakiliya baza"],
+  "Take orders and answer questions about the menu": ["Prendre les commandes et expliquer les plats","Kwakira ibyo batumije no gusobanura amafunguro"],
+  "Serve tables and look after guests": ["Servir et veiller au confort des clients","Kugaburira abakiliya no kubitaho"],
+  "Bring the bill and reset tables": ["Présenter l’addition et préparer les tables","Gutanga fagitire no kongera gutegura ameza"],
+  "Data Entry": ["Saisie de données","Kwinjiza amakuru"],
+  "Sales Officer": ["Agent commercial","Ushinzwe kugurisha"],
+  "Call": ["Appeler","Hamagara"],
+  "Change language": ["Changer de langue","Hindura ururimi"],
+  "Elite Jobs Rwanda Home": ["Accueil Elite Jobs Rwanda","Ahabanza ha Elite Jobs Rwanda"],
+  "Gender": ["Sexe","Igitsina"],
+  "Jobs abroad": ["Emplois à l’étranger","Akazi mu mahanga"],
+  "Jobs in Rwanda or abroad": ["Emplois au Rwanda ou à l’étranger","Akazi mu Rwanda cyangwa mu mahanga"],
+  "Jobs in Rwanda": ["Emplois au Rwanda","Akazi mu Rwanda"],
+  "Message us": ["Nous écrire","Twandikire"],
+  "My account": ["Mon compte","Konti yanjye"],
+  "Position — choose one": ["Choisissez un poste","Hitamo umwanya umwe"],
+  "Results": ["Résultats","Ibyabonetse"],
+  "Search any job or field": ["Chercher un métier ou secteur","Shakisha umwuga cyangwa icyiciro"],
+  "Search jobs (Ctrl K)": ["Rechercher un emploi (Ctrl K)","Shakisha akazi (Ctrl K)"],
+  "Search positions": ["Rechercher un poste","Shakisha umwanya"],
+  "Steps": ["Étapes","Intambwe"],
+  "Sections": ["Rubriques","Ibice"],
+  "Switch light or dark": ["Changer de thème","Hindura urumuri"],
+  "Visit us": ["Nous rendre visite","Dusure"],
+  "Business name": ["Nom de l’entreprise","Izina ry’ikigo"],
+  "For example: tailor": ["Exemple de métier, couturier","Urugero, umudozi"],
+  "Hospitality, driving, computer skills…": ["Hôtellerie, conduite, informatique…","Ubwakiranyi, gutwara, mudasobwa…"],
+  "Search a position, for example waiter": ["Rechercher un poste, par exemple serveur","Shakisha umwanya, urugero umuseriveri"],
+  "Search courses or location": ["Rechercher un cours ou un lieu","Shakisha amasomo cyangwa ahantu"],
+  "Search jobs, for example cashier": ["Chercher un poste, par exemple caissier","Shakisha akazi, urugero umubitsi"],
+  "What you're good at, the shifts you can work…": ["Vos points forts, vos disponibilités…","Ibyo ushoboye, amasaha waboneka…"],
+  "Breadcrumb": ["Fil de navigation","Aho uri ku rubuga"],
+  "Training & courses": ["Formations et cours","Amahugurwa n’amasomo"],
+  "Join": ["Inscription","Iyandikishe"],
+  "Where is my application?": ["Où en est ma candidature ?","Ubusabe bwanjye bugeze he?"],
+  "Saved": ["Offres enregistrées","Akazi wabitse"],
+  "Hire staff in Kigali": ["Recruter à Kigali","Shaka abakozi i Kigali"],
+  "Open jobs in Kigali and Rwanda — 19 fields": ["Emplois à Kigali et au Rwanda — 19 secteurs","Akazi i Kigali no mu Rwanda — ibyiciro 19"],
+  "Elite Jobs Rwanda — Jobs in Kigali, Rwanda": ["Elite Jobs Rwanda — Emplois à Kigali, Rwanda","Elite Jobs Rwanda — Akazi i Kigali, Rwanda"],
+  "Employer access": ["Accès employeur","Kwinjira nk’umukoresha"],
+  "Partner access": ["Accès partenaire","Kwinjira nk’umufatanyabikorwa"],
+  "Employer dashboard: post vacancies, review applicants, manage your team.": ["Publiez vos offres, examinez les candidatures et gérez votre équipe.","Tangaza akazi, suzuma ubusabe kandi ucunge itsinda ryawe."],
+  "Courses could not load.": ["Impossible de charger les formations.","Amahugurwa ntiyabonetse."],
+  "Retry": ["Réessayer","Ongera ugerageze"],
+  "Arabic": ["Arabe","Icyarabu"],
+  "Arabic (English is widely used)": ["Arabe (anglais courant)","Icyarabu (Icyongereza na cyo kirakoreshwa cyane)"],
+  "Polish": ["Polonais","Igipolonye"],
+  "German": ["Allemand","Ikidage"],
+  "Dutch": ["Néerlandais","Igiholandi"],
+  "Japanese": ["Japonais","Ikiyapani"],
+  "Turkish": ["Turc","Igiturukiya"],
+  "Korean": ["Coréen","Igikoreya"],
+  "Chinese (Mandarin)": ["Chinois (mandarin)","Igishinwa (Mandarin)"],
+  "Hebrew": ["Hébreu","Igiheburayo"],
+  "Irish": ["Irlandais","Ikinyirilande"],
+  "Kirundi": ["Kirundi","Ikirundi"],
+  "12 official languages; English is widely used": ["12 langues officielles dont l’anglais, très répandu","Indimi 12 zemewe, Icyongereza gikoreshwa cyane"],
+  "Copied": ["Texte copié","Byakoporowe"],
+  "Select the text and copy it": ["Sélectionnez et copiez le texte","Hitamo amagambo uyakoporore"],
+  "Hospitality & food": ["Hôtellerie et restauration","Amahoteri n’amafunguro"],
+  "Cleaning & household": ["Entretien et services à domicile","Isuku n’imirimo yo mu rugo"],
+  "Security": ["Sécurité et gardiennage","Umutekano n’uburinzi"],
+  "Driving & logistics": ["Transport et logistique","Ubwikorezi n’ibikoresho"],
+  "IT & technology": ["Informatique et assistance","Ikoranabuhanga"],
+  "Finance & accounting": ["Finance et comptabilité","Imari n’ibaruramari"],
+  "Sales & marketing": ["Vente et marketing","Igurisha no kwamamaza"],
+  "Health & care": ["Santé et soins","Ubuzima no kwita ku bantu"],
+  "Construction & trades": ["Bâtiment et métiers techniques","Ubwubatsi n’ubukorikori"],
+  "Education & childcare": ["Éducation et garde d’enfants","Uburezi no kwita ku bana"],
+  "Office & administration": ["Administration et secrétariat","Imiyoborere n’imirimo y’ibiro"],
+  "Agriculture & environment": ["Agriculture et environnement","Ubuhinzi, ubworozi n’ibidukikije"],
+  "Manufacturing & production": ["Industrie et production","Inganda n’umusaruro"],
+  "Tourism, beauty & media": ["Tourisme, beauté et médias","Ubukerarugendo, ubwiza n’itangazamakuru"],
+  "NGO & public service": ["Services publics et associatifs","Imirimo rusange n’iterambere"],
+  "Energy, mining & utilities": ["Énergie et mines","Ingufu n’ubucukuzi"],
+  "Property": ["Immobilier et gestion de sites","Imitungo itimukanwa"],
+  "Sports & fitness": ["Sport et remise en forme","Siporo n’imyitozo"]
+};
+function localText(value) {
+  const original=String(value??''), key=original.trim().replace(/\s+/g,' ');
+  const row=Object.hasOwn(COPY,key) && COPY[key];
+  if(row)return row[lang==='fr'?0:lang==='rw'?1:2]||original;
+  if(lang==='en')return original;
+  if(/^Last updated \d{4}-\d\d-\d\d\.$/.test(key))return key.replace('Last updated',lang==='fr'?'Mis à jour le':'Yavuguruwe ku wa');
+  if(/^Your experience as .* or in similar work$/.test(key))return lang==='fr'?'Votre expérience dans ce métier ou un poste similaire':'Uburambe muri aka kazi cyangwa akandi gasa na ko';
+  if(key.endsWith(' — Elite Jobs Rwanda')) return localText(key.slice(0,-' — Elite Jobs Rwanda'.length))+' — Elite Jobs Rwanda';
+  const field=key.match(/^(.+) jobs in Kigali and Rwanda$/);
+  if(field)return localText(field[1])+(lang==='fr'?' à Kigali et au Rwanda':' i Kigali no mu Rwanda');
+  if(key.endsWith(' job in Kigali'))return localText(key.split(' job in Kigali')[0])+(lang==='fr'?' à Kigali':' i Kigali');
+  return word('role.'+key,word('ui.'+key,original));
+}
+const originalCopy=new WeakMap();
+function localizeUI(root) {
+  for(const el of root.querySelectorAll('[placeholder],[aria-label]')){
+    for(const attr of ['placeholder','aria-label']){
+      if(!el.hasAttribute(attr)||el.hasAttribute('data-local-'+attr))continue;
+      const key='data-source-'+attr;
+      const source=el.getAttribute(key)||el.getAttribute(attr);
+      const text=localText(source);
+      if(text!==el.getAttribute(attr)){el.setAttribute(key,source);el.setAttribute(attr,text)}
+    }
+  }
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for(let node=walker.nextNode();node;node=walker.nextNode()){
+    const el=node.parentElement;
+    if(!el||el.closest('script,style,svg,textarea,[contenteditable],[data-i18n],[translate=no],.jb-card,[data-preview]')||!node.data.trim())continue;
+    const old=originalCopy.get(node);
+    const source=old?.last===node.data?old.source:node.data;
+    const result=source.replace(/\S[\s\S]*\S|\S/,localText);
+    if(result!==node.data){
+      if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.textContent;
+      originalCopy.set(node,{source,last:result});
+      node.data=result;
+    }
+  }
+}
+
 function applyLang(root = document) {
+  localizeUI(root);
+  for(const attr of ['placeholder','aria-label']) {
+    $$('[data-local-'+attr+']',root).forEach(el=>{
+      const key=el.getAttribute('data-local-'+attr);
+      el.setAttribute(attr,word(key,key.slice(3)));
+    });
+  }
   document.documentElement.lang = lang === 'rw' ? 'rw' : lang;
   $$('[data-i18n]', root).forEach(el => {
     if (el.dataset.en == null) el.dataset.en = el.textContent;
-    const k = el.dataset.i18n; el.textContent = lang === 'en' ? el.dataset.en : (T[lang][k] || el.dataset.en);
+    const k = el.dataset.i18n; el.textContent = k==='copy' ? localText(el.dataset.en) : lang === 'en' ? el.dataset.en : (T[lang][k] || el.dataset.en);
   });
-  $$('[data-lang-btn]').forEach(b => { b.innerHTML = lang.toUpperCase() + '<span class="sr"> — change language</span>' });
+  $$('[data-kf-q],[data-work-query]',root).forEach(el=>{el.placeholder=word('searchrole','Search roles or fields'); el.setAttribute('aria-label',el.placeholder)});
+  $$('[data-lang-btn]').forEach(b => { b.innerHTML = lang.toUpperCase() + '<span class="sr"> — '+localText('change language')+'</span>' });
   try { stPaint(); acPaint() } catch (e) {}
 }
 
@@ -419,12 +2436,15 @@ function initBuilder(root) {
   const copy = $('[data-copy-brief]', box);
   if (copy) copy.onclick = async () => {
     const status = $('[data-copy-status]', box);
-    try { await navigator.clipboard.writeText(msg()); status.textContent = 'Request copied.' }
-    catch { status.textContent = 'Select the preview text to copy it manually.' }
+    try { await navigator.clipboard.writeText(msg()); status.textContent = word("ui.Request copied.","Request copied.") }
+    catch { status.textContent = word("ui.Select the preview text to copy it manually.","Select the preview text to copy it manually.") }
   };
+  const field=box.querySelector('[data-field-filter]');
+  field?.addEventListener('change',()=>search.dispatchEvent(new Event('input')));
   search?.addEventListener('input', () => {
+    const allowed=field?.value ? new Set(EJ_POS[field.value].split('|')) : null;
     const rows = Array.from(box.querySelectorAll('.role-row'));
-    rows.forEach(row => row.hidden = !row.querySelector('span').textContent.toLowerCase().includes(search.value.trim().toLowerCase()));
+    rows.forEach(row => row.hidden = (allowed && !allowed.has(row.querySelector('output').dataset.count)) || !(row.querySelector('span').textContent+' '+row.querySelector('output').dataset.count).toLowerCase().includes(search.value.trim().toLowerCase()));
     $('[data-role-none]', box).hidden = rows.some(row => !row.hidden);
   });
   const counts = Object.create(null);
@@ -442,9 +2462,9 @@ function initBuilder(root) {
     const total = Object.values(counts).reduce((n, v) => n + v, 0);
     const count = $('[data-headcount]', box);
     if (count) count.textContent = total ? ' · ' + total : '';
-    pv.textContent = m || 'Your message will appear here as you choose roles.';
+    pv.textContent = m || word("ui.Your message will appear here as you choose roles.","Your message will appear here as you choose roles.");
     pv.style.opacity = m ? 1 : .6; wa.disabled = !m; ml.setAttribute('aria-disabled', String(!m));
-    ml.href = m ? `mailto:${S.email}?subject=${encodeURIComponent('Staff request' + (val('biz') ? ' \u2014 ' + val('biz') : ''))}&body=${encodeURIComponent(m)}` : '#';
+    ml.href = m ? `mailto:${S.email}?subject=${encodeURIComponent(word("ui.Staff request","Staff request") + (val('biz') ? ' \u2014 ' + val('biz') : ''))}&body=${encodeURIComponent(m)}` : '#';
     $('[data-b-hint]', box).hidden = !!m;
     keepSoon('emp', () => KEEP.set('emp', { counts, biz: val('biz'), where: val('where'), when: val('when'), contract: val('contract'), pay: val('pay'), notes: val('notes') }));   // the employer's request is kept on this phone until sent
   };
@@ -475,7 +2495,7 @@ let URG = null, ABR = [], urgT = null, urgIdx = 0, urgTimer = null, urgRot = nul
 const CT = () => window.EJCTRY || { BY: {}, LIST: [], cur: () => 'RWF', name: () => '' };
 const ctry = c => !!CT().BY[c], ctryCur = c => CT().cur(c), ctryName = c => CT().name(c, lang === 'rw' || lang === 'fr' ? lang : 'en');
 const curOf = m => (m && m.cur) || 'RWF';
-const leftTxt = ms => { if (ms <= 0) return 'Closed'; const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4); return h >= 48 ? Math.floor(h / 24) + ' days' : h ? `${h} h ${m} min` : `${m} min` };
+const leftTxt = ms => { if (ms <= 0) return jbT().closed; const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4); return h >= 48 ? Math.floor(h / 24) + (lang==='fr'?' jours':lang==='rw'?' d':' days') : h ? `${h} h ${m} min` : `${m} min` };
 async function vacancyFeed(closed = false) {
   const posts = new Map();
   let offset = 0, total;
@@ -578,7 +2598,7 @@ const UL_I = { pay: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><circle 
 const ulIc = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UL_I[k]}</svg>`;
 const ulNice = t => String(t || '').toLowerCase().replace(/(^|[\s(/-])(\p{L})/gu, (a, b, c) => b + c.toUpperCase());
 const ulDays = p => Math.max(0, Math.ceil((p.expires - Date.now()) / 864e5));
-const ulPlace = p => (p.kind === 'card' && p.meta && p.meta.loc) || p.place || 'Kigali';
+const ulPlace = p => { const place = p.meta?.loc || p.place || '', country = ctryName(p.country || 'RW'); return p.country && p.country !== 'RW' ? [...new Set([place,country].filter(Boolean))].join(' · ') : place || country };
 const ulPic = p => p.kind === 'card' ? urgPic(p) : (p.thumb || p.img || '');
 function ulPay(p) {
   const L = ulT(), m = p.meta;
@@ -1061,7 +3081,7 @@ async function initUrgent(root, force) {
     : URG.map(jbCard).join('');
   if (grid.__rendered !== html) {
     grid.innerHTML = html;
-    grid.__rendered = html;
+    grid.__rendered = html; illustrate(grid);
     syncSaved(grid);
   }
   if (!grid.__jbBound) {
@@ -1370,8 +3390,8 @@ function initFields(root) {
   const find = $('[data-kc-find]', root);
   if (find) { const none = $('[data-kc-none]', root); setTimeout(() => { const q0 = new URLSearchParams(location.search).get('q'); if (q0 && find.isConnected) { find.value = q0.slice(0, 60); find.dispatchEvent(new Event('input')) } }); find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); let n = 0; cards.forEach(c => { const ok = !q || c.dataset.kcQ.includes(q); c.hidden = !ok; if (ok) n++ }); rows.forEach(r => { const ok = !q || r.dataset.fxQ.includes(q); r.parentNode.hidden = !ok; if (ok) n++ }); if (none) none.hidden = n > 0 }) }
   const kf = $('[data-kf-q]', root);
-  if (kf) { const none = $('[data-kf-none]', root); kf.addEventListener('input', () => { const q = kf.value.trim().toLowerCase(); let n = 0; $$('.kf-pos', root).forEach(b => { const ok = !q || b.dataset.kfP.includes(q); b.parentNode.hidden = !ok; if (ok) n++ }); if (none) none.hidden = n > 0 }) }
-  if (kf) { const role = new URLSearchParams(location.search).get("role"); if (role) { kf.value = role; kf.dispatchEvent(new Event("input")); } }
+  if (kf) { const none = $('[data-kf-none]', root); kf.addEventListener('input', () => { const q = kf.value.trim().toLowerCase(); let n = 0; $$('.kf-pos', root).forEach(b => { const ok = !q || b.dataset.kfP.includes(q) || b.querySelector("b").textContent.toLowerCase().includes(q); b.parentNode.hidden = !ok; if (ok) n++ }); if (none) none.hidden = n > 0 }) }
+  if (kf) { const role = new URLSearchParams(location.search).get("role"); if (role) { kf.value = word("role."+role,role); kf.dispatchEvent(new Event("input")); } }
   // photos further down wait until the person scrolls near them, so the first ones arrive first on a slow connection
   const later = $$('img[data-src]', root), wake = im => { im.src = im.dataset.src; im.removeAttribute('data-src') };
   if (later.length) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); wake(e.target) } }), { rootMargin: '300px 0px' }); later.forEach(im => io.observe(im)) } else later.forEach(wake) }
@@ -1618,7 +3638,7 @@ function acAuth() {
       <div><span class="ej-kicker">Elite Jobs Rwanda</span>
       <h2>${tr('Your job search,','Shaka akazi','Votre recherche,')} <em>${tr('in one place.','ahantu hamwe.','au même endroit.')}</em></h2>
       <p>${tr('Save jobs, apply and check your progress from your dashboard.','Bika imyanya, usabe akazi kandi ukurikirane ubusabe bwawe.','Enregistrez des offres, postulez et suivez vos candidatures.')}</p></div></aside>
-    <div class="ac-auth" data-v="${v}">${f}</div></div>`;
+    <div class="ac-auth" data-v="${v}">${document.documentElement.dataset.season ? acLogo : ""}${f}</div></div>`;
 }
 // small reactions while typing: phone spacing and tick, caps lock, strength, show/hide, code boxes
 function acReact(box) {
@@ -2475,17 +4495,6 @@ const AB_LT = { en: { pay: 'Pay', work: 'Work', ppl: 'People needed', closes: 'C
   rw: { pay: 'Umushahara', work: 'Akazi', ppl: 'Abakenewe', closes: 'Birangira', apply: 'Saba', now: 'ubu', ahead: h => h === 0 ? 'Isaha imwe n’i Kigali' : 'Amasaha ' + Math.abs(h) + (h > 0 ? ' imbere y’i Kigali' : ' inyuma y’i Kigali'), paid: 'Bishyura mu', lang: 'Ku kazi', open: n => n ? 'Akazi ' + n + ' gafunguye' : 'Nta kazi karafunguka', tell: 'Mbimenyeshe', ready: (a, b) => a + ' kuri ' + b + ' byiteguye' } };
 const abL = () => AB_LT[lang] || AB_LT.en;
 const PLANE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-1.6l-8-5V3.6a1.5 1.5 0 0 0-3 0v5.3l-8 5v1.6l8-2.5v5.4l-2 1.5V21l3.5-1 3.5 1v-1.6l-2-1.5V13z" fill="currentColor"/></svg>';
-function abRow(p) {
-  const T = abT(), L = abL(), m = p.meta || {}, pay = ulPay(p), d = ulDays(p), cn = ctryName(p.country), C = CT().BY[p.country] || {};
-  const city = ulNice((m.loc || p.place || '').split(',')[0].trim()) || C.city || cn;
-  const money = /\d/.test(pay.b) ? `${esc(pay.b)} <small>${esc(pay.s.replace(/^[^,]*, ?/, ''))}</small>` : esc(T.atInt);
-  return `<a class="ab-pass${d <= 3 ? ' soon' : ''}" href="/abroad/?job=${encodeURIComponent(p.id)}" data-ab-job="${esc(p.id)}">
-    <span class="ap-main"><span class="ap-top"><span>Elite Jobs Rwanda</span>${d <= 3 ? `<em>${esc(T.closes(d))}</em>` : ''}</span>
-      <span class="ap-route"><span class="ap-pt"><b>KGL</b><small>Kigali</small></span><span class="ap-line" aria-hidden="true"><i></i>${PLANE}<i></i></span><span class="ap-pt to"><b><img src="/flags/${p.country.toLowerCase()}.svg" alt="" width="22" height="22">${esc(city)}</b><small>${esc(cn)}</small></span></span>
-      <span class="ap-title">${esc(ulNice(p.title))}</span>
-      <span class="ap-f"><span><small>${esc(L.pay)}</small><b>${money}</b></span>${m.type ? `<span><small>${esc(L.work)}</small><b>${esc(m.type)}</b></span>` : ''}${m.openings ? `<span><small>${esc(L.ppl)}</small><b>${m.openings}</b></span>` : ''}</span></span>
-    <span class="ap-stub"><small>${esc(L.closes)}</small><b>${esc(leftTxt(p.expires - Date.now()))}</b><span class="ap-go">${esc(L.apply)}</span></span></a>`;
-}
 const tzHours = tz => { try { const n = new Date(), f = z => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: z, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(n).map(x => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) }; return Math.round((f(tz) - f('Africa/Kigali')) / 36e5 * 2) / 2 } catch (e) { return 0 } };
 const tzNow = tz => { try { return new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' }).format(new Date()) } catch (e) { return '' } };
 function abDest(box, posts) {
@@ -2493,7 +4502,7 @@ function abDest(box, posts) {
   $('[data-ab-dest]', box).innerHTML = pick.map(c => C.BY[c]).filter(Boolean).map(c => { const n = posts.filter(p => p.country === c.code).length, h = tzHours(c.tz);
     return `<button type="button" class="ab-d${n ? ' has' : ''}" data-ab-d="${c.code}"><span class="ad-top"><img src="/flags/${c.code.toLowerCase()}.svg" alt="" width="40" height="40"><span class="ad-clock" data-tz="${esc(c.tz)}">${tzNow(c.tz)}</span></span>
       <b>${esc(ctryName(c.code))}</b><small class="ad-t">${esc(L.ahead(h))}</small>
-      <span class="ad-f"><span><small>${esc(L.paid)}</small>${esc(c.cur)}</span><span><small>${esc(L.lang)}</small>${esc(c.lang)}</span></span>
+      <span class="ad-f"><span><small>${esc(L.paid)}</small>${esc(c.cur)}</span><span><small>${esc(L.lang)}</small>${esc(c.lang.split(', ').map(localText).join(', '))}</span></span>
       <span class="ad-n">${esc(L.open(n))}${n ? '' : ' · <u>' + esc(L.tell) + '</u>'}</span></button>` }).join('');
 }
 function abReady(box) {
@@ -2511,8 +4520,8 @@ function abPaint(box) {
   chips.hidden = cs.length < 2;
   chips.innerHTML = `<button type="button" class="ab-chip all" data-ab-c="" aria-pressed="${!abPick}">${esc(T.all)} <b>${posts.length}</b></button>` + cs.map(c => `<button type="button" class="ab-chip" data-ab-c="${c}" aria-pressed="${abPick === c}"><img src="/flags/${c.toLowerCase()}.svg" alt="" width="24" height="24">${esc(ctryName(c))} <b>${posts.filter(p => p.country === c).length}</b></button>`).join('');
   const show = posts.filter(p => !abPick || p.country === abPick);
-  list.hidden = !show.length; list.innerHTML = show.map(abRow).join('');
-  empty.hidden = !!posts.length;
+  list.hidden = !show.length && !feedError; renderPosts(list, show, () => initAbroad(box.parentNode));
+  empty.hidden = feedError || !!posts.length;
   abDest(box, posts); abReady(box);
   const w = $('[data-ab-warn]', box); if (w) w.textContent = '⚠️ ' + (AB_WARN[lang] || AB_WARN.en);
   const sel = $('[data-ab-sel]', box); if (sel) { const v = sel.value; sel.innerHTML = `<option value="">${esc(T.choose)}</option>` + CT().LIST.filter(c => c.code !== 'RW').map(c => `<option value="${c.code}">${esc(ctryName(c.code))}</option>`).join(''); sel.value = v }
@@ -2536,7 +4545,6 @@ document.addEventListener('click', e => {
   const dc = e.target.closest('[data-ab-d]'); if (dc) { const k = dc.dataset.abD, box = $('[data-abroad]'); buzz(6);
     if (ABR.some(p => p.country === k)) { abPick = k; vt(() => abPaint(box)); $('#ab-jobs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }) }
     else { const sel = $('[data-ab-sel]', box); if (sel) sel.value = k; $('#ab-ask').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => { const w = $('[data-ab-ask] [name=w]'); w && w.focus({ preventScroll: true }) }, 600) } return }
-  const j = e.target.closest('[data-ab-job]'); if (j && !e.metaKey && !e.ctrlKey) { e.preventDefault(); const p = ABR.find(x => x.id === j.dataset.abJob); if (p) { buzz(8); jvOpen({ kind: 'urgent', post: p }, () => openApply(p)) } }
 });
 document.addEventListener('submit', e => {
   const f = e.target.closest && e.target.closest('[data-ab-ask]'); if (!f) return; e.preventDefault();
@@ -2579,8 +4587,8 @@ function slInit(root) {
     fetch('/api/shortlist/' + id + '/pick', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ i: +i, pick: v }) }).then(r => { if (!r.ok) throw 0; toast(v === 'interview' ? 'Saved — we’ll arrange the interview' : 'Saved — thank you'); load() }).catch(() => toast('Not saved. Check your connection.', 'info')) });
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-tk-copy]'); if (!b) return; const c = b.closest('.tk-card');
-  const t = [c.querySelector('h3').textContent, '', c.querySelector('p').textContent, '', 'Requirements:', ...[...c.querySelectorAll('li')].map(l => '• ' + l.textContent)].join('\n');
-  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { buzz(8); toast('Copied') }).catch(() => toast('Select the text and copy it', 'info')) });
+  const t = [c.querySelector('h3').textContent, '', c.querySelector('p').textContent, '', localText('Requirements')+':', ...[...c.querySelectorAll('li')].map(l => '• ' + l.textContent)].join('\n');
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { buzz(8); toast(localText('Copied')) }).catch(() => toast(localText('Select the text and copy it'), 'info')) });
 // ---- Training & courses: the list is kept in the Hub; people register from their own account and our team calls them ----
 const TR_F = { hospitality: ['Hospitality', 'Kwakira abashyitsi', 'Hôtellerie'], cleaning: ['Cleaning', 'Isuku', 'Nettoyage'], security: ['Security', 'Umutekano', 'Sécurité'], driving: ['Driving', 'Gutwara ibinyabiziga', 'Conduite'], computer: ['Computer skills', 'Mudasobwa', 'Informatique'], office: ['Office & admin', 'Ibiro', 'Bureau'], sales: ['Sales & customer care', 'Gucuruza', 'Vente'], health: ['Health & care', 'Ubuzima', 'Santé'], construction: ['Construction', 'Ubwubatsi', 'Construction'], beauty: ['Beauty & hair', 'Ubwiza', 'Beauté'], languages: ['Languages', 'Indimi', 'Langues'], 'life-skills': ['Work skills', 'Ubumenyi bw’akazi', 'Savoir-être'], other: ['Other', 'Ibindi', 'Autre'] };
 const TRT = {
@@ -2645,7 +4653,7 @@ function initTraining(root) {
     const want = new URLSearchParams(location.search).get('c'); if (want) trSheet(want) })
     .catch(() => {
       const grid = $('[data-tr-grid]', box);
-      grid.innerHTML = '<p role="alert">Courses could not load. <button class="btn btn-g" type="button">Retry</button></p>';
+      grid.innerHTML = `<p role="alert">${localText("Courses could not load.")} <button class="btn btn-g" type="button">${localText("Retry")}</button></p>`;
       grid.querySelector('button').onclick = e => { e.target.disabled = true; load() };
     });
   load();
@@ -2704,13 +4712,95 @@ const jbIc = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function jbStatus(p) { const T = jbT(), ms = p.expires - Date.now(), d = ulDays(p); return ms <= 0 ? { k: 'closed', t: T.closed } : ms < 864e5 ? { k: 'today', t: T.today } : d <= 3 ? { k: 'soon', t: T.soon } : { k: 'open', t: T.left(d) } }
 // the one job card, used wherever vacancies are listed
 function jbFb() { return '<span class="jb-fb"><img src="/img/logo-mark.svg" alt="" width="80" height="80"></span>' }
+function word(k,en) { return T[lang]?.[k] || en }
+const fieldCodes = {hosp:'hospitality',clean:'cleaning',secur:'security',drive:'driving-logistics',it:'it-technology',tech:'it-technology',fin:'finance',health:'health-care',sales:'sales-marketing',build:'construction-trades',edu:'education-childcare',office:'office-admin',agri:'agriculture-environment',factory:'manufacturing',media:'tourism-beauty-media',ngo:'ngo-public',energy:'energy-mining',sport:'sports-fitness'};
+function postField(p) {
+  for(const key of [p.meta?.cat,p.tpl]) {
+    if(!key || key==='gen') continue;
+    if(Object.hasOwn(fieldCodes,key)) return fieldCodes[key];
+    if(T.fr['field.'+key]) return key;
+  }
+  const title=String(p.title).toLowerCase().trim();
+  const patterns = [
+    [/firewall|software|developer|programmer/,'it-technology'],
+    [/\b(cheff?|waiter|waitress|barista|barman|bartender|cook|restaurant)\b/,'hospitality'],
+    [/\b(masons?|construction|plumber|carpenter|welder)\b/,'construction-trades'],
+    [/\b(dj|photographer|hairdresser|videographer)\b/,'tourism-beauty-media'],
+    [/\b(driver|courier)\b/,'driving-logistics'],[/security guard/,'security'],
+    [/\b(cleaner|housekeeper)\b/,'cleaning'],[/nanny|teacher/,'education-childcare'],
+    [/accountant|bookkeeper/,'finance'],[/nurse|pharmacist/,'health-care']
+  ];
+  return patterns.find(([re])=>re.test(title))?.[1] || fieldCodes[ejPick(title)] || '';
+}
+// Retry only the alternate asset attached to this vacancy. Never substitute another post.
+function vacancyAlternate(p) {
+  if (!p) return '';
+  if (p.kind==='card') return ejPhotos(p.tpl,p.title,p.meta)[1]?.u || '';
+  return p.thumb && p.img && p.thumb!==p.img ? p.img : '';
+}
+document.addEventListener('error', e=>{
+  const img=e.target;
+  if(!img.matches?.('img[data-vacancy-photo]'))return;
+  const backup=img.dataset.backup;
+  if(backup && (ejOkPh(backup)||/^\/api\/urgent\/img\/[a-z0-9_-]+$/i.test(backup))){
+    delete img.dataset.backup;
+    img.src=backup;
+  }else img.remove();
+},true);
+async function illustrate(box) {
+  const imgs=$$('img[data-illustration]',box);
+  if(!imgs.length)return;
+  await ejFieldPics();
+  imgs.forEach((img,i)=>{
+    const key=img.closest('[data-jb-id]')?.dataset.jbId || String(i);
+    const seed=Array.from(key).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,0);
+    const url=ejFp('fp:field:'+img.dataset.illustration+':'+seed);
+    if(!ejOkPh(url))return;
+    img.onload=()=>{img.style.opacity="1"};
+    img.onerror=()=>img.remove();
+    img.style.opacity="0"; img.hidden=false;
+    img.src=url;
+  });
+}
+function renderPosts(grid,posts,retry) {
+  const copy=jbT();
+  grid.innerHTML=feedError ? `<p role="alert">${copy.err} <button type="button" class="btn btn-g" data-retry-list>${copy.retry}</button></p>` :
+    posts.length ? posts.map(jbCard).join('') : `<p class="muted">${word('nofield','No current openings in this field.')}</p>`;
+  syncSaved(grid);
+  illustrate(grid);
+  grid.onclick=e=>{
+    if(e.target.closest('[data-retry-list]'))return retry();
+    const id=e.target.closest('[data-jb-id]')?.dataset.jbId;
+    const p=posts.find(x=>x.id===id);
+    if(!p)return;
+    if(e.target.closest('[data-jb-share]'))return urgShare(p);
+    if(!e.target.closest('[data-jb-details],[data-jb-apply]'))return;
+    if(!accepting(p))return retry();
+    if(e.target.closest('[data-jb-details]'))jvOpen({kind:'urgent',post:p},()=>openApply(p));
+    else openApply(p);
+  };
+}
+function initLiveField(root) {
+  const box=$('[data-live-field]',root);
+  if(!box || box.refreshLanguage)return;
+  const draw=async(force=false)=>{
+    await loadUrgent(force);
+    if(!box.isConnected)return;
+    const posts=URG.concat(ABR).filter(p=>accepting(p)&&postField(p)===box.dataset.liveField).sort((a,b)=>b.created-a.created);
+    box.classList.add('jb-grid');
+    renderPosts(box,posts,()=>draw(true));
+  };
+  box.refreshLanguage=draw;
+  draw();
+}
+
 function jbCard(p) {
-  const T = jbT(), st = jbStatus(p), m = p.meta || {}, closed = st.k === 'closed', pic = ulPic(p), u = '/urgent/' + encodeURIComponent(p.id) + '/';
-  const pay = m.salMin || m.salMax ? ulPay(p).b + ' ' + (T.per[m.per] || T.per.month) : '', txt = String(m.desc || p.text || '').replace(/\s+/g, ' ').slice(0, 120);
+  const T = jbT(), st = jbStatus(p), m = p.meta || {}, closed = st.k === 'closed', pic = ulPic(p), field = (p.kind === 'flyer' || !pic) && postField(p), u = '/urgent/' + encodeURIComponent(p.id) + '/';
+  const pay = m.salMin || m.salMax ? ulPay(p).b + ' ' + (T.per[m.per] || '') : '', txt = localText(m.desc || p.text || '').replace(/\s+/g, ' ').slice(0, 120);
   const fx = [m.type, m.exp, m.openings > 1 && T.opn(m.openings)].filter(Boolean);
   const wa = 'https://wa.me/?text=' + encodeURIComponent(p.title + ' — Elite Jobs Rwanda\n' + shUrl(p));
-  return `<article class="jb-card${closed ? ' jb-closed' : ''}" data-jb-id="${esc(p.id)}"><a class="jb-img" ${closed ? '' : `href="${u}"`} tabindex="-1" aria-hidden="true">${jbFb()}${pic ? `<img src="${esc(pic)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</a><span class="jb-chip jb-s-${st.k}">${esc(st.t)}</span><span class="jb-chip jb-loc">${esc(ulPlace(p))}</span>
-<div class="jb-bd"><h3>${closed ? esc(p.title) : `<a href="${u}">${esc(p.title)}</a>`}</h3>${txt ? `<p class="jb-txt">${esc(txt)}</p>` : ''}${fx.length ? `<p class="jb-facts">${fx.map(esc).join(' · ')}</p>` : ''}<p class="jb-pay${pay ? '' : ' jb-np'}">${esc(pay || T.nopay)}</p>${closed ? `<p class="jb-end">${T.ended}</p>` : ''}
+  return `<article class="jb-card${closed ? ' jb-closed' : ''}" data-jb-id="${esc(p.id)}"><a class="jb-img" ${closed ? '' : `href="${u}"`} tabindex="-1" aria-hidden="true">${jbFb()}${pic ? `<img src="${esc(pic)}" alt="" loading="lazy" decoding="async" data-vacancy-photo data-backup="${esc(vacancyAlternate(p))}">` : ""}${field ? `<img data-illustration="${esc(field)}" loading="lazy" alt="" hidden>` : ""}</a><span class="jb-chip jb-s-${st.k}">${esc(st.t)}</span><span class="jb-chip jb-loc">${esc(localText(ulPlace(p)))}</span>
+<div class="jb-bd"><h3>${closed ? esc(localText(p.title)) : `<a href="${u}">${esc(localText(p.title))}</a>`}</h3>${txt ? `<p class="jb-txt">${esc(txt)}</p>` : ''}${fx.length ? `<p class="jb-facts">${fx.map(x=>esc(localText(x))).join(' · ')}</p>` : ''}<p class="jb-pay${pay ? '' : ' jb-np'}">${esc(pay || T.nopay)}</p>${closed ? `<p class="jb-end">${T.ended}</p>` : ''}
 <div class="jb-act">${closed || p.full ? `<button class="btn btn-p btn-s" type="button" disabled>${closed ? T.closed : T.full}</button>` : `<button type="button" class="btn btn-p btn-s" data-jb-details>${T.view}</button><button type="button" class="btn btn-g btn-s" data-jb-apply>${T.apply}</button>`}${closed ? '' : `<button type="button" class="jb-ic" data-save="v:${esc(p.id)}" aria-pressed="false" aria-label="${T.save}">${HEART}</button><button type="button" class="jb-ic" data-jb-share aria-label="${T.share}">${jbIc('share')}</button><a class="jb-ic" href="${wa}" target="_blank" rel="noopener" aria-label="${T.wa}">${jbIc('wa')}</a>`}</div><p class="jb-by">${T.by}</p></div></article>`;
 }
 const JB_X = {
@@ -2772,50 +4862,36 @@ const JB_MON = p => { const m = p.meta || {}; return (m.salMin || m.salMax) && m
 async function jbInit(root = document) {
   const box = $('[data-jb]', root); if (!box || box.dataset.on) return; box.dataset.on = '1'; await new Promise(r => setTimeout(r, 0));
   const Q = new URLSearchParams(location.search), S = { q: Q.get('q') || '', where: Q.get('where') === 'ab' ? 'ab' : 'rw', show: Math.max(1, parseInt(Q.get('show'), 10) || 1) };
-  const archive = Q.get('closed') === '1';
-  const labels = () => ({
-    en: ['Closed vacancies · Last 90 days', 'View open jobs', 'No closed vacancies match your search.'],
-    rw: ['Imyanya yafunzwe mu minsi 90 ishize', 'Reba imyanya ifunguye', 'Nta mwanya wafunzwe uhuye n’ibyo washakishije.'],
-    fr: ['Offres closes · 90 derniers jours', 'Voir les offres ouvertes', 'Aucune offre close ne correspond à votre recherche.']
-  }[lang] || ['Closed vacancies · Last 90 days', 'View open jobs', 'No closed vacancies match your search.']);
   let ALL = [], T = jbT(); const sk = `<div class="jb-grid" aria-hidden="true">${'<div class="jb-card jb-sk"></div>'.repeat(6)}</div>`;
   const inWhere = p => (S.where === 'ab') === (p.country !== 'RW');
   const items = () => { const q = S.q.trim().toLowerCase();
     return ALL.filter(p => { const m = p.meta || {};
-      return inWhere(p) && (!q || (p.title + ' ' + ulPlace(p) + ' ' + (p.text || '') + ' ' + (m.desc || '')).toLowerCase().includes(q));
+      return inWhere(p) && (!q || ([p.title,m.desc,p.text,ulPlace(p)].map(x=>localText(x)).join(' ')+' '+p.title + ' ' + ulPlace(p) + ' ' + (p.text || '') + ' ' + (m.desc || '')).toLowerCase().includes(q));
     }).sort((a, b) => b.created - a.created) };
-  const sync = () => { const u = new URLSearchParams(); if (archive) u.set("closed", "1"); if (S.q) u.set('q', S.q); if (S.where === 'ab') u.set('where', 'ab'); if (S.show > 1) u.set('show', S.show); const s = u.toString(); history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash) };
-  const shell = () => { T = jbT(); box.innerHTML = `<p class="jb-more"><a class="btn btn-g btn-s" data-jb-history href="#vacancies"></a></p><div class="jb-tools"><label class="cx-search jb-search"><span class="sr">${T.ph}</span><input type="search" data-jb-q value="${esc(S.q)}" placeholder="${esc(T.ph)}" autocomplete="off"></label><div class="jb-seg" role="group"><button type="button" data-jb-where="rw">${T.rw}</button><button type="button" data-jb-where="ab">${T.ab}</button></div></div><p class="jb-count" data-jb-n role="status" aria-live="polite"></p><div data-jb-out></div>` };
+  const sync = () => { const u = new URLSearchParams(); if (S.q) u.set('q', S.q); if (S.where === 'ab') u.set('where', 'ab'); if (S.show > 1) u.set('show', S.show); const s = u.toString(); history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '') + location.hash) };
+  const shell = () => { T = jbT(); box.innerHTML = `<div class="jb-tools"><label class="cx-search jb-search"><span class="sr">${T.ph}</span><input type="search" data-jb-q value="${esc(S.q)}" placeholder="${esc(T.ph)}" autocomplete="off"></label><div class="jb-seg" role="group"><button type="button" data-jb-where="rw">${T.rw}</button><button type="button" data-jb-where="ab">${T.ab}</button></div></div><p class="jb-count" data-jb-n role="status" aria-live="polite"></p><div data-jb-out></div>` };
   const paint = () => {
     const l = items(), filtered = l.slice(0, S.show * 12);
     const nBox = $('[data-jb-n]', box), ulBox = $('[data-jb-out]', box);
-    const [historyLabel, openLabel, noHistory] = labels();
-    const link = $('[data-jb-history]', box);
-    const params = new URLSearchParams();
-    if (!archive) params.set('closed', '1');
-    if (S.where === 'ab') params.set('where', 'ab');
-    if (S.q) params.set('q', S.q);
-    link.href = location.pathname + (params.size ? '?' + params : '') + '#vacancies';
-    link.textContent = archive ? openLabel : historyLabel;
-    nBox.textContent = archive ? historyLabel + ' (' + l.length + ')' : T.n(l.length);
-    ulBox.innerHTML = filtered.length ? `<div class="jb-grid">${filtered.map(jbCard).join('')}</div>${l.length > filtered.length ? `<p class="jb-more"><button class="btn btn-g" type="button" data-jb-more>${T.more}</button></p>` : ''}` : archive ? `<div class="empty">${noHistory}</div>` : `<div class="empty">${T.none} <button class="btn btn-p btn-s" type="button" data-inq style="margin-left:8px">${esc(T.reset === 'Reset' ? 'Message us' : 'WhatsApp')}</button></div>`;
+    nBox.textContent = T.n(l.length);
+    ulBox.innerHTML = filtered.length ? `<div class="jb-grid">${filtered.map(jbCard).join('')}</div>${l.length > filtered.length ? `<p class="jb-more"><button class="btn btn-g" type="button" data-jb-more>${T.more}</button></p>` : ''}` : `<div class="empty">${T.none} <button class="btn btn-p btn-s" type="button" data-inq style="margin-left:8px">${esc(T.reset === 'Reset' ? 'Message us' : 'WhatsApp')}</button></div>`;
     $$('[data-jb-where]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jbWhere === S.where)));
-    syncSaved(box); sync();
+    syncSaved(box); illustrate(box); sync();
   };
   const load = async () => {
     T = jbT(); box.innerHTML = sk;
-    try { ALL = (await vacancyFeed(archive)).filter(archive ? p => p.expires <= Date.now() : accepting) }
+    try { ALL = (await vacancyFeed()).filter(accepting) }
     catch (e) { box.innerHTML = `<div class="empty" role="alert">${T.err} <button class="btn btn-p btn-s" type="button" data-jb-retry>${T.retry}</button></div>`; return }
     shell(); paint();
   };
   let tm; box.addEventListener('input', e => { const t = e.target; if (!t.matches('[data-jb-q]')) return; S.q = t.value; S.show = 1; clearTimeout(tm); tm = setTimeout(paint, 140) });
   box.addEventListener('click', e => {
     const t = e.target, by = k => t.closest('[' + k + ']'), card = t.closest('[data-jb-id]'), p = card && ALL.find(x => x.id === card.dataset.jbId);
-    if (by('data-jb-history')) { e.preventDefault(); e.stopPropagation(); location.assign(by('data-jb-history').href); return }
     if (by('data-jb-retry')) load();
     else if (by('data-jb-where')) { S.where = by('data-jb-where').dataset.jbWhere; S.show = 1; paint() } else if (by('data-jb-more')) { S.show++; paint() }
     else if (by('data-jb-apply') && p) openApply(p); else if (by('data-jb-details') && p) jvOpen({ kind: 'urgent', post: p }, () => openApply(p)); else if (by('data-jb-share') && p) urgShare(p);
   });
+  box.refreshLanguage = () => { if ($("[data-jb-out]",box)) { shell();paint() } };
   load();
 }
 // ---------------- seasonal branding (Christmas) ----------------
@@ -2838,19 +4914,20 @@ function initWorkRail(root) {
   const input = box.querySelector('[data-work-query]'), mode = box.querySelector('[data-roles]');
   const play = box.querySelector('[data-motion]'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let roles = false, paused = reduced.matches;
-  const toggle = value => { paused = value; play.textContent = paused ? 'Play' : 'Pause' };
+  const toggle = value => { paused = value; play.textContent = paused ? word('play','Play') : word('pause','Pause') };
   toggle(paused);
   function paint() {
     const q = input.value.toLowerCase().trim(), cards = [];
     for (const field of fields) {
-      const name = field.dataset.field, all = name.toLowerCase().includes(q);
+      const name = field.dataset.field, all = (name+' '+field.textContent).toLowerCase().includes(q);
       if (!roles && (!q || all)) { cards.push(field); continue }
       for (const title of (EJ_POS[name] || '').split('|').filter(Boolean)) {
-        if (!all && !title.toLowerCase().includes(q)) continue;
+        const translated=word('role.'+title,title);
+        if (!all && !(translated+' '+title).toLowerCase().includes(q)) continue;
         const card = field.cloneNode(true);
-        card.querySelector('h3').textContent = title;
-        card.querySelector('p').textContent = name;
-        card.querySelector('.work-foot').textContent = 'View role in field →';
+        card.querySelectorAll('[data-i18n]').forEach(n=>n.removeAttribute('data-i18n')); card.querySelector('h3').textContent = translated;
+        card.querySelector('p').textContent = field.querySelector('h3').textContent;
+        card.querySelector('.work-foot').textContent = word('viewrole','View role')+' →';
         card.href += '?role=' + encodeURIComponent(title) + '#role-list';
         cards.push(card);
       }
@@ -2860,7 +4937,8 @@ function initWorkRail(root) {
     box.querySelector('[data-no-work]').hidden = !!cards.length;
     box.querySelector('.work-nav').hidden = cards.length < 2;
   }
-  mode.onclick = () => { roles = !roles; mode.setAttribute('aria-pressed',String(roles)); mode.textContent = roles ? 'Show fields' : 'All roles'; paint() };
+  mode.onclick = () => { roles = !roles; mode.setAttribute('aria-pressed',String(roles)); mode.textContent = roles ? word('fields','Show fields') : word('allroles','All roles'); paint() };
+  box.refreshLanguage=()=>{fields.forEach(el=>{for(const n of el.querySelectorAll('[data-i18n]')){n.dataset.en ??= n.textContent; n.textContent=word(n.dataset.i18n,n.dataset.en)}}); toggle(paused); mode.textContent=roles?word('fields','Show fields'):word('allroles','All roles');paint()};
   input.oninput = paint;
   function move(dir) {
     if (!row.firstElementChild) return;
@@ -2880,7 +4958,7 @@ function initWorkRail(root) {
   }, 4800);
 }
 
-function initPage(root = document) { initWorkRail(root); xmSeason(); xmWrap(root); jbInit(root).catch(e => console.error('jobs board:', e)); jbSavedSync(); initBoost(root).catch(() => {}); ejFpFill(root); initReveal(root); hxRow(); jvDeep(); ntRemember(); initScenes(root); initContact(root); initCareers(root); initFields(root); initFilm(root); initJobs(root); initMatch(root); initSteps(root); initPaths(root); initChecklist(root); initBuilder(root); initUrgent(root); initAbroad(root); initTraining(root); if (window.ME && $('[data-me-root]', root)) ME.init(root); slInit(root); syncSaved(root); applyLang(root); markNav(); initShimmer(root); initStatement(root); initOpenNow(root); initEms(root); initStatus(root); stPaint(); initAccount(root); acPaint(); try { initMotion(root) } catch (e) {} }
+function initPage(root = document) { initWorkRail(root); initLiveField(root); xmSeason(); xmWrap(root); jbInit(root).catch(e => console.error('jobs board:', e)); jbSavedSync(); initBoost(root).catch(() => {}); ejFpFill(root); initReveal(root); hxRow(); jvDeep(); ntRemember(); initScenes(root); initContact(root); initCareers(root); initFields(root); initFilm(root); initJobs(root); initMatch(root); initSteps(root); initPaths(root); initChecklist(root); initBuilder(root); initUrgent(root); initAbroad(root); initTraining(root); if (window.ME && $('[data-me-root]', root)) ME.init(root); slInit(root); syncSaved(root); applyLang(root); markNav(); initShimmer(root); initStatement(root); initOpenNow(root); initEms(root); initStatus(root); stPaint(); initAccount(root); acPaint(); try { initMotion(root) } catch (e) {} }
 // ---- the Rwanda | Abroad switch feels like a real switch: it gives when pressed, the thumb follows your finger, and it springs to the side you let go on ----
 (() => {
   let D = null;
@@ -2974,7 +5052,7 @@ function abFly(w, to) {
 function abPrefetch() { const o = $('[data-ab-sw] [data-sw]:not([aria-current])'); if (!o) return; const go = () => fetchPage(o.href).catch(() => {}); 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1500) }
 function markNav() {
   const p = bare(location.pathname);
-  $$('.nav-links a').forEach(a => { const h = bare(a.pathname); (h !== '/' && p.startsWith(h)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current') });
+  $$('.nav-links a').forEach(a => { const h = bare(a.pathname); (h === '/' ? p === '/' : p.startsWith(h)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current') });
   setTimeout(abPrefetch, 1200); requestAnimationFrame(navDrop);
   $$('[data-ab-sw]').forEach(w => { const ab = p.startsWith('/abroad/'); w.dataset.on = ab ? 'ab' : 'rw'; $$('[data-sw]', w).forEach(o => (o.dataset.sw === 'ab') === ab ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current')) });
 }
@@ -3077,7 +5155,7 @@ document.addEventListener('touchstart', pre, { passive: true });
 // The application goes to the Hub's "Open jobs inquiry" rooms; the team calls the person back.
 const OA_T = {
   en: { ch: ['You', 'Where & when', 'Background', 'Documents'], h: 'Apply', hg: 'Send us your application', first: 'First name', last: 'Last name', phone: 'Phone number', hasWa: 'This number has WhatsApp', wa: 'WhatsApp number', email: 'Email', gender: 'Gender', f: 'Female', m: 'Male', born: 'Date of birth', age: n => `Age ${n}`, id: 'National ID number', member: 'I’m a member of Elite Jobs Rwanda', memberP: 'Optional — tick it if you already joined us.',
-    live: 'Where do you live?', work: 'Where do you want to work?', district: 'District', sector: 'Sector', anySector: 'Any sector in this district', shift: 'Shift — choose one', shifts: { day: 'Day', night: 'Night', full: 'Full-time', contract: 'Contract' }, avail: 'When are you available?', avails: { today: 'Today', d2: 'In 2 days', w1: 'After a week', w2: 'After 2 weeks', m1: 'After a month', anytime: 'Anytime' }, callt: 'When should we call you?', calltP: 'We call Monday – Saturday, 9:00 – 17:00 (Kigali time).', callts: { am: 'Morning · 9–12', mid: 'Midday · 12–14', pm: 'Afternoon · 14–17', any: 'Any time' }, salary: 'Salary you expect (RWF per month)', salPick: 'Choose a range', salNote: 'Ranges for this kind of job.',
+    live: 'Where do you live?', work: 'Where do you want to work?', district: 'District', sector: 'Sector', anySector: 'Any sector in this district', shift: 'Shift — choose one', shifts: { day: 'Day', night: 'Night', full: "Full-time", contract: "Contract" }, avail: 'When are you available?', avails: { today: 'Today', d2: 'In 2 days', w1: 'After a week', w2: 'After 2 weeks', m1: 'After a month', anytime: 'Anytime' }, callt: 'When should we call you?', calltP: 'We call Monday – Saturday, 9:00 – 17:00 (Kigali time).', callts: { am: 'Morning · 9–12', mid: 'Midday · 12–14', pm: 'Afternoon · 14–17', any: 'Any time' }, salary: 'Salary you expect (RWF per month)', salPick: 'Choose a range', salNote: 'Ranges for this kind of job.',
     edu: 'Education', edus: { none: 'No formal school', primary: 'Primary', olevel: 'O-Level (S3)', alevel: 'A-Level (S6)', tvet: 'TVET certificate', diploma: 'Diploma (A1)', bachelor: 'Bachelor’s (A0)', master: 'Master’s or higher' }, school: 'School or field (optional)', exp: 'Work experience', expP: 'Your last jobs, newest first — up to 3.', at: 'Workplace', role: 'Your role', from: 'From', to: 'Until', still: 'I still work here', addJob: 'Add another job', noexp: 'No work experience yet', remove: 'Remove',
     photos: '3 photos of you', photosP: 'Clear photos of you: your face visible, no screenshots, no ID cards or documents. Taking them now with the camera is best.', take: 'Take photo', pick: 'Choose', cv: 'Your CV', cvP: 'Optional — PDF, Word or a photo, up to 1.9 MB.', cvR: 'Needed for this job — PDF, Word or a photo, up to 1.9 MB.', cert: 'Certificate or diploma', certP: 'Optional and private — only our reviewers can open it.', file: 'Choose file', consent: 'This is true, and Elite Jobs Rwanda may use it to find me work.',
     next: 'Continue', back: 'Back', send: 'Send application', sending: 'Sending…', ok: 'Application sent', okp: n => `We’ll call you on ${n}. Keep your phone near you.`, again: 'We already have your application for this — we’ll call you soon.', close: 'Close', err: 'It didn’t send. Check your connection and try again.',
@@ -3256,10 +5334,35 @@ function jvFind(title, hint) {
     EJ_POS_ALL.forEach(x => { const w = ejNorm(x.n).split(' ').map(ejStem); if (w.every(k => t.includes(' ' + k + ' ')) && (!best || w.length > best.w)) best = { x, w: w.length } }); hit = best && best.x }
   return { name: hit ? hit.n : String(title || '').trim(), field: hit ? hit.c : (hint || 'Other') };
 }
+// Localized preparation guidance is kept separate from facts supplied by the employer.
+function localGuide(g, hint, where){
+  const say=(fr,rw)=>lang==='fr'?fr:rw;
+  const slug=hint || (window.CAREERS||[]).find(c=>c.n===where.field)?.u || 'other';
+  const asks=[0,1,2].map(i=>word('ask.'+slug+'.'+i,'')).filter(Boolean);
+  const desc=word('desc.'+slug,'');
+  const role=localText(where.name);
+  const pick=(list,fallback)=>list.every(x=>Object.hasOwn(COPY,x)) ? list.map(localText):fallback;
+  g.overview=role+' — '+(desc||say('Consultez les missions indiquées par le recruteur.','Reba inshingano zatanzwe n’umukoresha.'));
+  g.responsibilities=pick(g.responsibilities,[desc || role, say('Respecter les règles de sécurité du poste','Kubahiriza amabwiriza y’umutekano ku kazi')]);
+  g.mustHave=pick(g.mustHave,asks.length?asks:[say('Vérifier les critères de cette annonce','Genzura ibisabwa ku mwanya')]);
+  g.niceToHave=pick(g.niceToHave,[say('Références professionnelles','Abatanga amakuru ku kazi wakoze')]);
+  g.qualifications=Object.hasOwn(COPY,g.qualifications)?localText(g.qualifications):say('Confirmez les diplômes requis avec le recruteur.','Baza umukoresha impamyabumenyi zisabwa.');
+  g.skills=pick(g.skills,[localText('Communication'),localText('Teamwork'),localText('Problem solving')]);
+  g.day=pick(g.day,[say('Confirmer les priorités du jour','Kumenya ibyihutirwa by’umunsi'),desc||role,say('Vérifier le travail avant de terminer','Kugenzura ibyakozwe mbere yo gusoza')]);
+  g.conditions=pick(g.conditions,[say('Vérifiez le lieu, les horaires et la rémunération avant de vous engager.','Banza wemeze aho ukorera, amasaha n’umushahara.')]);
+  g.interview=g.interview.map(x=>({q:localText(x.q),a:localText(x.a)})).filter((x,i)=>x.q!==g.interview[i].q&&x.a!==g.interview[i].a);
+  if(!g.interview.length)g.interview=[{q:localText('Why do you want this job?'),a:say('Donnez un exemple lié au poste.','Tanga urugero rujyanye n’akazi.')}];
+  g.tips=pick(g.tips,[say('Arrivez à l’avance et préparez un exemple concret.','Hagera kare, utegure urugero rufatika.')]);
+  g.wear=Object.hasOwn(COPY,g.wear)?localText(g.wear):say('Tenue propre et adaptée au poste.','Imyenda isukuye ijyanye n’akazi.');
+  g.bring=[say('Carte d’identité ou passeport','Indangamuntu cyangwa pasiporo'),say('CV et certificats disponibles','Umwirondoro n’ibyemezo ufite')];
+  g.callAsks=[say('Disponibilités et trajet','Igihe uboneka n’urugendo'),say('Expérience et salaire souhaité','Uburambe n’umushahara wifuza')];
+  g.path=pick(g.path,[role,say('Perfectionnement','Kongera ubumenyi'),say('Encadrement','Kuyobora itsinda')]);
+}
+
 function jvMoney(m, T) {
   if (!m) return ''; const f = v => Number(v).toLocaleString('en-US');
-  const per = { month: '/ month', day: '/ day', hour: '/ hour', week: '/ week', year: '/ year', shift: '/ shift' }[m.per] || '';
-  const c = curOf(m), s = m.salMin && m.salMax ? `${f(m.salMin)}–${f(m.salMax)} ${c}` : m.salMax ? `up to ${f(m.salMax)} ${c}` : m.salMin ? `from ${f(m.salMin)} ${c}` : '';
+  const per = jbT().per[m.per] || '';
+  const c = curOf(m), s = m.salMin && m.salMax ? `${f(m.salMin)}–${f(m.salMax)} ${c}` : m.salMax ? `≤ ${f(m.salMax)} ${c}` : m.salMin ? `≥ ${f(m.salMin)} ${c}` : '';
   return s ? `${s} ${per}${m.neg ? ' · ' + T.neg : ''}` : (m.neg ? T.neg : '');
 }
 // ctx: { title, kind: 'position'|'job'|'urgent', job?, post? } — go() opens the application form
@@ -3268,28 +5371,30 @@ async function jvOpen(ctx, go) {
   const T = jvT(), p = ctx.post, m = (p && p.meta) || {}, job = ctx.job;
   const titles = p && p.positions && p.positions.length ? p.positions.map(x => typeof x === 'string' ? x : (x.t || x.title || x.n || '')).filter(Boolean) : [];
   const base = titles[0] || ctx.title || (p && (p.role || p.title)) || '';
-  const fieldHint = p ? JV_CAT[m.cat] : job ? ((window.CAREERS || []).find(c => c.u === job.k) || {}).n : '';
+  const fieldHint = p ? ((window.CAREERS||[]).find(c=>c.u===postField(p))?.n || JV_CAT[m.cat]) : job ? ((window.CAREERS || []).find(c => c.u === job.k) || {}).n : '';
   const where = jvFind(base, fieldHint), g = G.build(where.name, where.field);
+  const fieldLabel=p&&postField(p)?word('field.'+postField(p),where.field):localText(where.field);
+  if(lang!=='en') localGuide(g, p && postField(p), where);
   const rules = (p && p.rules) || {}, gender = p ? rules.gender : (job && job.g) || '';
   const place = ((p && (m.loc || p.place)) || (job && job.l) || 'Kigali') + (p && p.country && p.country !== 'RW' ? ', ' + ctryName(p.country) : '');
-  const photo = (job && job.i) ? job.i + '?auto=format&fit=crop&w=1200&q=70' : (p && p.img) || '';
-  const title = p ? p.title : g.title;
+  const photo = (job && job.i) ? job.i + '?auto=format&fit=crop&w=1200&q=70' : (p && (p.img || urgPic(p))) || '';
+  const title = localText(p ? p.title : g.title);
   // App Store–style info strip: only real facts
   const info = [];
   if (p && p.expires) info.push(['ends', T.ends.replace(/ in$| dans$| mu$/i, '') , leftTxt(p.expires - Date.now()), 'hot']);
-  { const k = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'K' : String(v), per = { month: '/ month', day: '/ day', hour: '/ hour', week: '/ week', year: '/ year', shift: '/ shift' }[m.per] || '';
+  { const k = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'K' : String(v), per = jbT().per[m.per] || '';
     const sp = m.salMin && m.salMax ? k(m.salMin) + '–' + k(m.salMax) : m.salMax ? '≤ ' + k(m.salMax) : m.salMin ? k(m.salMin) + '+' : '';
     if (sp) info.push(['pay', T.pay, sp + ' ' + curOf(m) + ' ' + per]); else if (m.neg) info.push(['pay', T.pay, T.neg]); }
-  info.push(['lvl', 'Level', T.lvl[g.level] || g.level]);
+  info.push(['lvl', localText('Level'), T.lvl[g.level] || g.level]);
   if (m.openings > 0) info.push(['open', T.open.replace(/^./, c => c.toUpperCase()), String(m.openings)]);
-  if (m.type) info.push(['type', 'Type', m.type]);
-  info.push(['where', 'Where', place]);
+  if (m.type) info.push(['type', localText('Type'), localText(m.type)]);
+  info.push(['where', localText('Where'), localText(place)]);
   const flags = [];
   if (gender === 'f' || gender === 'm') flags.push(gender === 'f' ? T.w : T.m);
   if (rules.cv) flags.push(T.cv); if (rules.dip) flags.push(T.dip);
   const rows = (a, cls) => `<ul class="jv-group${cls ? ' ' + cls : ''}">${a.map(x => `<li><i aria-hidden="true"></i><span>${esc(x)}</span></li>`).join('')}</ul>`;
   const head = (k, ic, txt) => `<div class="jv-sh"><span class="jv-tile t-${k}" aria-hidden="true">${JV_ICONS[ic]}</span><h3>${esc(txt)}</h3></div>`;
-  const emp = p ? [m.desc || p.text ? `<p class="jv-p">${esc(m.desc || p.text)}</p>` : '', (m.duties || []).length ? `<h4>${esc(T.duty || 'What you will do')}</h4>${rows(m.duties)}` : '', (m.req || []).length ? `<h4>${esc(T.req)}</h4>${rows(m.req)}` : '', (m.ben || []).length ? `<h4>${esc(T.ben)}</h4><div class="jv-tags">${m.ben.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : '', m.exp || m.edu ? `<p class="jv-mini">${[m.exp, m.edu].filter(Boolean).map(esc).join(' · ')}</p>` : ''].join('') : '';
+  const emp = p ? [m.desc || p.text ? `<p class="jv-p">${esc(localText(m.desc || p.text))}</p>` : '', (m.duties || []).length ? `<h4>${esc(T.duty || 'What you will do')}</h4>${rows(m.duties)}` : '', (m.req || []).length ? `<h4>${esc(T.req)}</h4>${rows(m.req)}` : '', (m.ben || []).length ? `<h4>${esc(T.ben)}</h4><div class="jv-tags">${m.ben.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : '', m.exp || m.edu ? `<p class="jv-mini">${[m.exp, m.edu].filter(Boolean).map(esc).join(' · ')}</p>` : ''].join('') : '';
   const saveId = job ? job.id : (!p && ctx.kind === 'position') ? (() => { const c = (window.CAREERS || []).find(x => x.n === where.field); return c ? 'p:' + c.u + '|' + where.name : '' })() : '';
   // dictionary entry: the same numbered order for every job
   const also = EJ_POS_ALL.filter(x => x.n.toLowerCase() !== where.name.toLowerCase() && g.famId >= 0 && G.build(x.n, x.c).famId === g.famId).map(x => x.n);
@@ -3308,12 +5413,13 @@ async function jvOpen(ctx, go) {
     <p class="jv-bart" aria-hidden="true">${esc(title)}</p>
     <div class="jv-acts">${saveId ? `<button type="button" class="jv-ic" data-save="${esc(saveId)}" aria-pressed="false" aria-label="${esc(T.save)}">${HEART}</button>` : ''}<button type="button" class="jv-ic" data-jv-share aria-label="${esc(T.share)}">${JV_SHARE}</button></div></header>
   <div class="jv-scroll">
-   <section class="jv-hero${photo ? ' has-ph' : ''}">${photo ? `<img src="${esc(photo)}" alt="" decoding="async">` : '<span class="jv-orb" aria-hidden="true"></span>'}
+   <section class="jv-hero${photo ? ' has-ph' : ''}">${photo ? `<img src="${esc(photo)}" alt="" data-vacancy-photo data-backup="${esc(vacancyAlternate(p))}" decoding="async">` : '<span class="jv-orb" aria-hidden="true"></span>'}
     <div class="jv-ht"><h2 id="jv-t">${esc(title)}</h2>
-    <p class="jv-pos"><i>${esc(T.job)}</i> · ${esc(where.field)} · ${esc(T.lvl[g.level] || g.level)}</p>${titles.length > 1 ? `<p class="jv-k2">${titles.map(esc).join(' · ')}</p>` : ''}
+    <p class="jv-pos"><i>${esc(T.job)}</i> · ${esc(fieldLabel)} · ${esc(T.lvl[g.level] || g.level)}</p>${titles.length > 1 ? `<p class="jv-k2">${titles.map(esc).join(' · ')}</p>` : ''}
     ${flags.length ? `<div class="jv-flags">${flags.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}</div></section>
    <div class="jv-info" role="list">${info.map(([k, l, v, hot]) => `<div class="jv-cell${hot ? ' hot' : ''}" role="listitem"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('')}</div>
    <nav class="jv-nav" aria-label="${esc(T.contents)}"><div class="jv-navin">${S.map(([k, l], n) => `<a href="#jv-${k}" data-jv-go="${k}"><b>${n + 1}</b>${esc(l)}</a>`).join('')}</div></nav>
+   ${p?.kind==="flyer" && p.img ? `<img class="jv-poster" src="${esc(p.img)}" alt="${esc(title)}">` : ""}
    ${emp ? `<section class="jv-card jv-emp"><div class="jv-sh"><span class="jv-tile t-emp" aria-hidden="true">${JV_ICONS.brief}</span><h3>${esc(T.employer)}</h3></div>${emp}</section>` : ''}
    ${sec('def', `<p class="jv-lead">${esc(g.overview)}</p>${also.length ? `<div class="jv-also"><h4>${esc(T.also)}</h4><div class="jv-tags">${also.slice(0, 8).map(x => `<button type="button" data-jv-rel="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}`)}
    ${sec('duties', senses(g.responsibilities))}
@@ -3326,14 +5432,15 @@ async function jvOpen(ctx, go) {
      <p class="jv-mini">${esc(T.matchP)}</p>
      <div class="jv-group jv-fit">${g.mustHave.map((x, i) => `<label><span>${esc(x)}</span><input type="checkbox" role="switch" data-jv-fit="${i}"><i class="jv-sw" aria-hidden="true"></i></label>`).join('')}</div>`)}
    ${sec('iv', `<p class="jv-mini">${esc(T.ivP)}</p><div class="jv-qs">${g.interview.map(x => `<details class="jv-q"><summary><span>${esc(x.q)}</span><i aria-hidden="true">${JV_CHEV}</i></summary><p>${esc(x.a)}</p></details>`).join('')}</div>
-     <h4>Tips</h4>${rows(g.tips, 'soft')}<h4>${esc(T.wear)}</h4><p class="jv-p">${esc(g.wear)}</p>`)}
+     <h4>${esc(localText("Tips"))}</h4>${rows(g.tips, 'soft')}<h4>${esc(T.wear)}</h4><p class="jv-p">${esc(g.wear)}</p>`)}
    ${sec('how', `<ol class="jv-time steps">${T.steps.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ol><h4>${esc(T.call)}</h4>${rows(g.callAsks, 'soft')}<h4>${esc(T.bring)}</h4>${rows(g.bring, 'soft')}`)}
    ${sec('path', `<div class="jv-path">${g.path.map((x, i) => `<span${i === g.path.length - 1 ? ' class="top"' : ''}>${esc(x)}</span>`).join('<i aria-hidden="true"></i>')}</div>`)}
    ${rel.length ? sec('rel', `<p class="jv-mini">${esc(T.relP)}</p><div class="jv-group jv-links">${rel.map(x => `<button type="button" data-jv-rel="${esc(x)}"><span>${esc(x)}</span>${JV_CHEV}</button>`).join('')}</div>`) : ''}
    <p class="jv-note">${esc(T.note)}</p>
   </div>
   <footer class="jv-foot"><button type="button" class="jv-apply" data-jv-apply><span>${esc(T.apply)}</span>${JV_ARROW}</button></footer>`;
-  JV = { go, ctx, title, g, url: job ? location.origin + '/jobs/' + job.id + '/' : p ? shUrl(p) : location.origin + '/p/' + encodeURIComponent(String(title).replace(/ /g, '-')) };   // every job shares its own link, never the whole field
+  localizeUI(el);
+  JV = { go, ctx, title, g, url: job ? location.origin + '/jobs/' + job.id + '/' : p ? shUrl(p) : location.origin + '/p/' + encodeURIComponent(String(g.title).replace(/ /g, '-')) };   // every job shares its own link, never the whole field
   syncSaved(el);
   const sc = $('.jv-scroll', el), hero = $('.jv-hero', el);
   sc.onscroll = () => { el.classList.toggle('scrolled', sc.scrollTop > hero.offsetHeight - 70) };
@@ -3593,7 +5700,7 @@ document.addEventListener('click', e => {
   if (b.matches('[data-wa-text]')) { buzz(10); return whatsapp(b.dataset.waText) }
   if (b.matches('[data-call]')) { buzz(); return call() }
   if (b.matches('[data-theme-btn]')) { buzz(); return toggleTheme() }
-  if (b.matches('[data-lang-btn]')) { buzz(); lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set('ej-lang', lang); applyLang(); initOpenNow(document); { const ab = $('[data-abroad]'); if (ab && ABR) abPaint(ab) } try { history.replaceState(history.state, '', loc(location.href)) } catch (e) {} return }
+  if (b.matches('[data-lang-btn]')) { buzz(); lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length]; store.set('ej-lang', lang); applyLang(); window.ORG?.refreshLanguage?.(); $$('[data-work],[data-live-field],[data-jb]').forEach(b=>b.refreshLanguage?.()); if($('[data-urgent]'))initUrgent(document); initOpenNow(document); { const ab = $('[data-abroad]'); if (ab && ABR) abPaint(ab) } try { history.replaceState(history.state, '', loc(location.href)) } catch (e) {} return }
   if (b.matches('[data-menu]')) { const d = $('#drawer'), on = !d.classList.contains('on'); d.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); if (on) $('a', d).focus(); return }
   if (b.matches('[data-close]')) { closeSheet(); closeDrawer(); closeSpot() }
   if (b.matches('[data-install]')) return install();
@@ -3876,7 +5983,8 @@ function ejFp(tok) { const m = ejFpS().map || {}, x = /^fp:([a-z]+:[a-z-]+):(\d+
 function ejFpFill(root) {
   return ejFieldPics().then(() => { (root || document).querySelectorAll('img[data-fp]').forEach(im => {
     const u = ejFp(im.dataset.fp); im.removeAttribute('srcset');
-    if (!u) { (im.closest('.uj-pic, .sk-ph span') || im).remove(); return; }
+    if (!ejOkPh(u)) { (im.closest('.uj-pic, .sk-ph span') || im).remove(); return; }
+    if(im.classList.contains('work-photo')){ im.style.opacity='0'; im.hidden=false; im.onload=()=>{im.style.opacity='1'}; im.onerror=()=>im.remove() }
     if (im.hasAttribute('data-src')) im.dataset.src = u; else im.src = u;
     im.removeAttribute('data-fp'); }); });
 }
@@ -3927,7 +6035,7 @@ const EJ_POS = {
 const EJ_POS_ALL = (() => { const m = new Map(); for (const [c, v] of Object.entries(EJ_POS)) for (const n of v.split('|')) { const k = n.toLowerCase(); if (!m.has(k)) m.set(k, { n, c }); } return [...m.values()].sort((a, b) => a.n.localeCompare(b.n)); })();
 /*LIQUID:END*/
 // the bridge My Elite (me.js) uses: the helpers and account pieces of this app, nothing more
-window.EJ = { get lang() { return lang }, $, $$, esc, buzz, store, acApi, acCache,
+window.EJ = { localizeUI, get lang() { return lang }, $, $$, esc, buzz, store, acApi, acCache,
   matchData, loadUrgent, onComplete, getSaved, setSaved, syncSaved, toggleSave, ctryName, hx: HX, openApp, get countries() { return CT().LIST || [] }, get urgent() { return { rw: URG || [], abroad: ABR || [] } },
   openUrgent(id) { const p = (URG || []).concat(ABR || []).find(x => x.id === id); if (p) jvOpen({ kind: 'urgent', post: p }, () => openApply(p)); return !!p } };
 })();

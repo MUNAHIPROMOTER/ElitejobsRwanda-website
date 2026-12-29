@@ -67,12 +67,14 @@ test('save persists, share opens, apply opens the existing flow', async () => {
   await close();
 });
 
-test('a closed vacancy is muted and cannot be applied to', async () => {
+test('an expired feed entry cannot be applied to, even through an old archive link', async () => {
   const { page, close } = await newPage({ width: 1280 });
-  await page.route('**/api/urgent?closed=1', r => r.fulfill({ json: { posts: [{ id: 'old1', title: 'Ended Cashier', place: 'Kigali', created: Date.now() - 9e8, expires: Date.now() - 864e5, kind: 'card', meta: {}, positions: [], country: 'RW' }] } }));
-  await page.goto('/jobs/?closed=1'); await page.waitForSelector('.jb-card.jb-closed');
-  const c = page.locator('.jb-card.jb-closed'); assert.match(await c.innerText(), /Closed[\s\S]*This opportunity has ended/);
-  assert.equal(await c.locator('[data-jb-apply]').count(), 0); assert.ok(await c.locator('button[disabled]').isVisible()); await close();
+  await page.route('**/api/urgent', r => r.fulfill({ json: { posts: [{ id: 'old1', title: 'Ended Cashier', place: 'Kigali', created: Date.now() - 9e8, expires: Date.now() - 864e5, kind: 'card', meta: {}, positions: [], country: 'RW' }] } }));
+  await page.goto('/jobs/?closed=1');
+  await page.waitForSelector('[data-jb-out] .empty');
+  assert.equal(await page.locator('[data-jb-history], [data-jb-id="old1"], [data-jb-apply]').count(),0);
+  assert.doesNotMatch(page.url(), /closed=1/);
+  await close();
 });
 
 test('the page says plainly that the 12 standard roles are not vacancies', async () => {

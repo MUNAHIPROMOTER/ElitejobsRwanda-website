@@ -354,10 +354,24 @@ const ORG = {
     this.view = 'apps';
   },
 
+  refreshLanguage() {
+    if(!this.root?.isConnected || !['login','signup','forgot','reset'].includes(this.view))return;
+    const fields=[...this.root.querySelectorAll('input,select')];
+    this.paint();
+    this.root.querySelectorAll('input,select').forEach((el,i)=>{
+      const old=fields[i];
+      if(old?.name===el.name && el.type!=='file'){
+        el.value=old.value;
+        if(el.type==='checkbox')el.checked=old.checked;
+      }
+    });
+  },
+
   paint() {
     const box = this.root; if (!box) return;
     const viewFn = this['view_' + this.view];
     box.innerHTML = viewFn ? viewFn.call(this) : this.view_login();
+    EJ.localizeUI?.(box);
   },
 
   // -------- Views --------
