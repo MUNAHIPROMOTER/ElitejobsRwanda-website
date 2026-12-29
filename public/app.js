@@ -3632,7 +3632,7 @@ function acAuth() {
       ${acGo('verify',create ? acT('go_up') : acT('go_code'))}</form>
       <button data-ac="email-again" data-ac-wait class="ac-link" ${AC.until>Date.now()?'disabled':''}>${acT('resend')}</button>${back}`;
   }
-  const photo = up ? 'job-seekers' : 'bk-arena';
+  const photo = up ? ($('script[data-portrait]')?.dataset.portrait || 'job-seekers') : 'bk-arena';
   return `${acApplyNote()}<div class="ej-access">
     <aside class="ej-scene"><img src="/img/hero/${photo}-${up?'1200':'1115'}.avif" alt="">
       <div><span class="ej-kicker">Elite Jobs Rwanda</span>

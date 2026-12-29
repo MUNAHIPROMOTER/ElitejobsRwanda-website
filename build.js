@@ -217,7 +217,7 @@ ${body}
 <script>window.SITE=${JSON.stringify({ whatsapp: site.whatsapp, phones: site.phones, email: site.email })};window.JOBS=${JSON.stringify(jobs.map(j => ({ id: j.id, t: j.title, c: catName(j.category), s: j.summary, l: j.location, i: /^\/api\/media\//.test(j.image || "") ? j.image : "", g: j.gender || "", k: j.category || "", ...(j.salmax !== undefined ? { sm: j.salmax } : {}) })))};window.CAREERS=${JSON.stringify(careers.map(c => ({ n: c.name, u: c.slug })))}</script>
 <button class="msg-dock" type="button" data-inq="" aria-label="Message us"><i aria-hidden="true"></i>${I.msg}<span data-i18n="cta.msg">Message us</span></button>
 <script src="/countries.js?v=${VERSION}" defer></script>
-<script src="/app.${VERSION}.js?v=${VERSION}" defer></script>${pageId === 'me' ? `\n<script src="/me.${VERSION}.js?v=${VERSION}" defer></script>` : ''}${pageId === 'account' ? `\n<script src="/org.${VERSION}.js?v=${VERSION}" defer></script>` : ''}
+<script src="/app.${VERSION}.js?v=${VERSION}" data-portrait="${portrait}" defer></script>${pageId === 'me' ? `\n<script src="/me.${VERSION}.js?v=${VERSION}" defer></script>` : ''}${pageId === 'account' ? `\n<script src="/org.${VERSION}.js?v=${VERSION}" defer></script>` : ''}
 <!--/email_off--></body>
 </html>`;
 }
@@ -312,7 +312,7 @@ function heroPic(name, widths, w, h, attrs, sizes) {
   return '<picture>' + src + '<img src="/img/hero/' + name + '-' + widths[widths.length - 1] + '.' + last + '" srcset="' + set(last) + '" sizes="' + sizes + '" alt="" width="' + w + '" height="' + h + '" decoding="async" ' + attrs + '></picture>';
 }
 function heroMedia(name) {
-  const p = heroPic(name, [640, 1200], 1200, 900, name === 'job-seekers' ? 'fetchpriority="high"' : 'loading="lazy"', '(max-width:900px) 92vw, 46vw');
+  const p = heroPic(name, [640, 1200], 1200, 900, name === 'job-seekers' ? 'fetchpriority="high"' : 'loading="lazy"', '(max-width:900px) 92vw, 46vw').replaceAll('/img/hero/job-seekers-', '/img/hero/'+portrait+'-');
   return p ? '<div class="ej-media">' + p + '</div>' : '<div class="ej-media empty" aria-hidden="true"></div>';
 }
 function heroBg() { const p = heroPic('bk-arena', [640, 1115], 1115, 627, 'fetchpriority="high"', '100vw'); return p ? '<div class="ej-bgimg" aria-hidden="true">' + p + '</div>' : ''; }
@@ -363,7 +363,7 @@ function home() {
 
 ${urgentBlock()}
 ${workRail()}
-<div class="wrap pathways"><section><img loading="lazy" src="/img/hero/job-seekers-640.avif" alt=""><div><small data-i18n="nav.training">Training</small><h2 data-i18n="learn">Build practical skills</h2><p data-i18n="learnp">Compare courses, dates and fees before choosing a training session.</p><a class="btn" href="/training/"><span data-i18n="learnb">Explore training</span> <span aria-hidden="true">→</span></a></div></section><section><img loading="lazy" src="/img/hero/employers-640.avif" alt=""><div><small data-i18n="nav.employers">For employers</small><h2 data-i18n="hire">Recruit for your team</h2><p data-i18n="hirep">Describe the role, location and skills you need. Our Kigali team will help you find candidates.</p><a class="btn" href="/employers/"><span data-i18n="hireb">Request staff</span> <span aria-hidden="true">→</span></a></div></section></div>
+<div class="wrap pathways"><section><img loading="lazy" src="/img/hero/${portrait}-640.avif" alt=""><div><small data-i18n="nav.training">Training</small><h2 data-i18n="learn">Build practical skills</h2><p data-i18n="learnp">Compare courses, dates and fees before choosing a training session.</p><a class="btn" href="/training/"><span data-i18n="learnb">Explore training</span> <span aria-hidden="true">→</span></a></div></section><section><img loading="lazy" src="/img/hero/employers-640.avif" alt=""><div><small data-i18n="nav.employers">For employers</small><h2 data-i18n="hire">Recruit for your team</h2><p data-i18n="hirep">Describe the role, location and skills you need. Our Kigali team will help you find candidates.</p><a class="btn" href="/employers/"><span data-i18n="hireb">Request staff</span> <span aria-hidden="true">→</span></a></div></section></div>
 <section class="sec" aria-labelledby="c-h"><div class="wrap">${contactBlock('c-h')}</div></section>`;
   return page({ rel: 'index.html', pageId: 'home', canonical: '/', title: `${site.name} — Jobs in Kigali, Rwanda`, desc: `Open jobs in Kigali: ${jobs.slice(0, 6).map(j => j.title.toLowerCase()).join(', ')} and more. Apply in minutes on WhatsApp, by phone or by email.`, body,
     ld: [orgLd, { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }] });
@@ -648,7 +648,7 @@ function trainingPage() {
   // Training & courses: the list comes from the Hub (Admin, IT and the Training coach keep it); people register from their own account
   const step = (n, t, p) => `<li class="tr-step"><b class="tr-sn">${n}</b><h3 data-i18n="tr.s${n}">${t}</h3><p data-i18n="tr.s${n}p">${p}</p></li>`;
   const body = `<section class="tr-page" data-training aria-labelledby="tr-h"><div class="wrap">
-  <div class="tr-hero"><img class="course-cover" src="/img/hero/job-seekers-640.avif" alt="" width="640" height="480"><p class="tr-eye" data-i18n="tr.eye">Training &amp; courses</p>
+  <div class="tr-hero"><img class="course-cover" src="/img/hero/${portrait}-640.avif" alt="" width="640" height="480"><p class="tr-eye" data-i18n="tr.eye">Training &amp; courses</p>
     <h1 id="tr-h" data-i18n="tr.h">Learn the skill. Get the job.</h1>
     <p data-i18n="tr.p">Short, practical courses for the work employers ask us for. Register in a minute — a person from our team calls you to confirm your place.</p>
     <div class="tr-cta"><a class="btn tr-b1" href="#tr-list" data-i18n="tr.c1">See the courses</a></div></div>
@@ -1029,7 +1029,12 @@ function urgentTemplate() {
 fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(path.join(ROOT, 'public'), OUT);
 { const cssPath = path.join(OUT, 'site.css'); const css = fs.readFileSync(cssPath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ').replace(/\s*([{};])\s*/g, '$1').replace(/;}/g, '}').replace(/ {2,}/g, ' ').trim(); fs.writeFileSync(cssPath, css); }
-const VERSION = crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'public/site.css')) + fs.readFileSync(path.join(ROOT, 'public/app.js')) + fs.readFileSync(path.join(ROOT, 'public/me.js')) + fs.readFileSync(path.join(ROOT, 'public/org.js')) + JSON.stringify(jobs) + JSON.stringify(site) + JSON.stringify(careers) + JSON.stringify(guides)).digest('hex').slice(0, 10);
+// Version both portrait widths together so a cached srcset never mixes the two edits.
+const portraitWidths = [640,1200];
+const portrait = 'job-seekers-' + crypto.createHash('sha256').update(Buffer.concat(
+  portraitWidths.map(w => fs.readFileSync(path.join(ROOT, 'public/img/hero/job-seekers-'+w+'.avif')))
+)).digest('hex').slice(0,10);
+const VERSION = crypto.createHash('sha1').update(portrait + fs.readFileSync(path.join(ROOT, 'public/site.css')) + fs.readFileSync(path.join(ROOT, 'public/app.js')) + fs.readFileSync(path.join(ROOT, 'public/me.js')) + fs.readFileSync(path.join(ROOT, 'public/org.js')) + JSON.stringify(jobs) + JSON.stringify(site) + JSON.stringify(careers) + JSON.stringify(guides)).digest('hex').slice(0, 10);
 const pages = {
   'index.html': home(),
   'urgent/index.html': page({ pageId: 'urgent-board', canonical: '/urgent/', title: 'Urgent Hiring in Rwanda', desc: 'Browse current vacancies in Rwanda and review the requirements before applying.', body: urgentBlock().replace('<h2 id="u-h"', '<h1 id="u-h"').replace('</h2>', '</h1>') + `<section class="sec"><div class="wrap">${contactBlock('c-h')}</div></section>` }), 'film/index.html': filmPage(), 'jobs/index.html': jobsPage(), 'employers/index.html': employersPage(), 'contact/index.html': contactPage(), 'training/index.html': trainingPage(),
@@ -1134,6 +1139,10 @@ write('manifest.webmanifest', JSON.stringify({
   // lets the site know when it is already installed on this phone or computer
   related_applications: [{ platform: 'webapp', url: site.url + '/manifest.webmanifest' }]
 }, null, 2));
+for (const width of portraitWidths) {
+  const dir=path.join(OUT,'img/hero');
+  fs.copyFileSync(path.join(dir,'job-seekers-'+width+'.avif'),path.join(dir,portrait+'-'+width+'.avif'));
+}
 // the service worker gets the build version, so each publish refreshes the cache
 fs.copyFileSync(path.join(OUT, 'site.css'), path.join(OUT, `site.${VERSION}.css`)); fs.copyFileSync(path.join(OUT, 'app.js'), path.join(OUT, `app.${VERSION}.js`)); fs.copyFileSync(path.join(OUT, 'me.js'), path.join(OUT, `me.${VERSION}.js`)); fs.copyFileSync(path.join(OUT, 'org.js'), path.join(OUT, `org.${VERSION}.js`));
 write('sw.js', fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8').replace('__VERSION__', VERSION).replace('__PRECACHE__', JSON.stringify(['/', '/?source=app', '/jobs/', '/abroad/', '/training/', '/saved/', '/contact/', '/employers/', '/offline', '/icons/icon-192.png', '/img/globe.svg', ...require(path.join(ROOT, 'public/countries.js')).LIST.map(c => `/flags/${c.code.toLowerCase()}.svg`), `/site.${VERSION}.css?v=${VERSION}`, `/app.${VERSION}.js?v=${VERSION}`, '/fonts/Geist-Variable.woff2', '/img/logo.svg?v=b2', '/img/logo-mark.svg'])));
